@@ -1,6 +1,6 @@
 {
   "mode": "rss",
-  "snapshotDate": "2026-11-28",
+  "snapshotDate": "2026-11-29",
   "sourceUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC_O34vySXuFXrXhbSy1Z23g",
   "channelUrl": "https://www.youtube.com/@keirindragon",
   "promotion": {
@@ -10,6 +10,27 @@
     "thumbnailUrl": "https://i.ytimg.com/vi/fiz99QP0YIQ/hq2.jpg"
   },
   "videos": [
+    {
+      "id": "jNJYGUs_V60",
+      "title": "佐藤慎太郎選手、飲み会のあとに「タクシー代欲しいやつは俺んとこ来い」と札束をばらまいた!?",
+      "publishedAt": "2026-11-29T09:00:03.000Z",
+      "videoUrl": "https://www.youtube.com/shorts/jNJYGUs_V60",
+      "thumbnailUrl": "https://i3.ytimg.com/vi/jNJYGUs_V60/hqdefault.jpg"
+    },
+    {
+      "id": "Y3Ezw2UhiIc",
+      "title": "後閑信一さん、もし競輪選手になっていなかったら「星桃次郎になりたかったんだよ」",
+      "publishedAt": "2026-11-29T07:00:08.000Z",
+      "videoUrl": "https://www.youtube.com/shorts/Y3Ezw2UhiIc",
+      "thumbnailUrl": "https://i2.ytimg.com/vi/Y3Ezw2UhiIc/hqdefault.jpg"
+    },
+    {
+      "id": "glpMfPP23Hs",
+      "title": "【11/28】関東追込の跡目問題!? 芦澤大輔選手スペシャル 第2弾｜競輪祭のウラ話｜競輪ドラゴン",
+      "publishedAt": "2026-11-28T23:57:54.000Z",
+      "videoUrl": "https://www.youtube.com/watch?v=glpMfPP23Hs",
+      "thumbnailUrl": "https://i4.ytimg.com/vi/glpMfPP23Hs/hqdefault.jpg"
+    },
     {
       "id": "-4tpZJ2PxLE",
       "title": "後閑信一さん、引退後に1日8000円の現場へ「競輪バカになりたくなかったんですよ」",
@@ -30,27 +51,6 @@
       "publishedAt": "2026-11-28T07:00:12.000Z",
       "videoUrl": "https://www.youtube.com/shorts/Sb1uPou5s9k",
       "thumbnailUrl": "https://i4.ytimg.com/vi/Sb1uPou5s9k/hqdefault.jpg"
-    },
-    {
-      "id": "wqFr_44_Fks",
-      "title": "三宅伸さん、5日間ほど1500キロカロリーに抑えて「5、6キロなんかすぐですね」",
-      "publishedAt": "2026-11-27T13:00:01.000Z",
-      "videoUrl": "https://www.youtube.com/shorts/wqFr_44_Fks",
-      "thumbnailUrl": "https://i4.ytimg.com/vi/wqFr_44_Fks/hqdefault.jpg"
-    },
-    {
-      "id": "glpMfPP23Hs",
-      "title": "【11/28】関東追込の跡目問題!? 芦澤大輔選手スペシャル 第2弾｜競輪祭のウラ話｜競輪ドラゴン",
-      "publishedAt": "2026-11-27T12:57:06.000Z",
-      "videoUrl": "https://www.youtube.com/watch?v=glpMfPP23Hs",
-      "thumbnailUrl": "https://i4.ytimg.com/vi/glpMfPP23Hs/hqdefault.jpg"
-    },
-    {
-      "id": "H9JdNBRZlas",
-      "title": "後閑信一さん、塾をクビになった少年はママチャリで「抜くことに快感を得ちゃったんだよ」",
-      "publishedAt": "2026-11-27T11:00:20.000Z",
-      "videoUrl": "https://www.youtube.com/shorts/H9JdNBRZlas",
-      "thumbnailUrl": "https://i1.ytimg.com/vi/H9JdNBRZlas/hqdefault.jpg"
     }
   ]
 }
