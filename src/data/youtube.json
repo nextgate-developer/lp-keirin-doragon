@@ -1,6 +1,6 @@
 {
   "mode": "rss",
-  "snapshotDate": "2026-11-29",
+  "snapshotDate": "2026-11-30",
   "sourceUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC_O34vySXuFXrXhbSy1Z23g",
   "channelUrl": "https://www.youtube.com/@keirindragon",
   "promotion": {
@@ -10,6 +10,34 @@
     "thumbnailUrl": "https://i.ytimg.com/vi/fiz99QP0YIQ/hq2.jpg"
   },
   "videos": [
+    {
+      "id": "bXvcnM5q3TI",
+      "title": "後閑信一さん、落車で肋骨が全部折れて3か月ソファー生活「かみさんってすげえんだな」",
+      "publishedAt": "2026-11-30T11:00:02.000Z",
+      "videoUrl": "https://www.youtube.com/shorts/bXvcnM5q3TI",
+      "thumbnailUrl": "https://i3.ytimg.com/vi/bXvcnM5q3TI/hqdefault.jpg"
+    },
+    {
+      "id": "0B42i8Ytv1M",
+      "title": "ガールズOGの福田礼佳さん、祖母と孫で女子競輪選手は初 会うたびに言われた「先行しろ」",
+      "publishedAt": "2026-11-30T09:00:27.000Z",
+      "videoUrl": "https://www.youtube.com/shorts/0B42i8Ytv1M",
+      "thumbnailUrl": "https://i1.ytimg.com/vi/0B42i8Ytv1M/hqdefault.jpg"
+    },
+    {
+      "id": "CUWgB5ps384",
+      "title": "平原康多さん、寝るときのエアコンは夏場でも「冷房の26ですね」 スタジオでは暑がりの共演者に苦労",
+      "publishedAt": "2026-11-30T07:00:35.000Z",
+      "videoUrl": "https://www.youtube.com/shorts/CUWgB5ps384",
+      "thumbnailUrl": "https://i4.ytimg.com/vi/CUWgB5ps384/hqdefault.jpg"
+    },
+    {
+      "id": "cRM9CGQjDBU",
+      "title": "平原康多さん 本音トーク14連発 Part1 神山雄一郎さんを超えるのは「俺は古性優作が唯一」【競輪ドラゴン】",
+      "publishedAt": "2026-11-30T05:00:35.000Z",
+      "videoUrl": "https://www.youtube.com/watch?v=cRM9CGQjDBU",
+      "thumbnailUrl": "https://i4.ytimg.com/vi/cRM9CGQjDBU/hqdefault.jpg"
+    },
     {
       "id": "r_UEGPGvKvA",
       "title": "後閑信一さん、昔の競輪場で投げられたのは傘やコーヒー 顔見せでは赤ペンも「転がされたりさ」",
@@ -23,34 +51,6 @@
       "publishedAt": "2026-11-29T09:00:03.000Z",
       "videoUrl": "https://www.youtube.com/shorts/jNJYGUs_V60",
       "thumbnailUrl": "https://i3.ytimg.com/vi/jNJYGUs_V60/hqdefault.jpg"
-    },
-    {
-      "id": "Y3Ezw2UhiIc",
-      "title": "後閑信一さん、もし競輪選手になっていなかったら「星桃次郎になりたかったんだよ」",
-      "publishedAt": "2026-11-29T07:00:08.000Z",
-      "videoUrl": "https://www.youtube.com/shorts/Y3Ezw2UhiIc",
-      "thumbnailUrl": "https://i2.ytimg.com/vi/Y3Ezw2UhiIc/hqdefault.jpg"
-    },
-    {
-      "id": "glpMfPP23Hs",
-      "title": "【11/28】関東追込の跡目問題!? 芦澤大輔選手スペシャル 第2弾｜競輪祭のウラ話｜競輪ドラゴン",
-      "publishedAt": "2026-11-28T23:57:54.000Z",
-      "videoUrl": "https://www.youtube.com/watch?v=glpMfPP23Hs",
-      "thumbnailUrl": "https://i4.ytimg.com/vi/glpMfPP23Hs/hqdefault.jpg"
-    },
-    {
-      "id": "-4tpZJ2PxLE",
-      "title": "後閑信一さん、引退後に1日8000円の現場へ「競輪バカになりたくなかったんですよ」",
-      "publishedAt": "2026-11-28T11:00:04.000Z",
-      "videoUrl": "https://www.youtube.com/shorts/-4tpZJ2PxLE",
-      "thumbnailUrl": "https://i2.ytimg.com/vi/-4tpZJ2PxLE/hqdefault.jpg"
-    },
-    {
-      "id": "ecIndoB_r5w",
-      "title": "ガールズOGの岩崎ゆみこさん、夫の北野良栄選手は高校まで「本当に人見知り」",
-      "publishedAt": "2026-11-28T09:00:16.000Z",
-      "videoUrl": "https://www.youtube.com/shorts/ecIndoB_r5w",
-      "thumbnailUrl": "https://i2.ytimg.com/vi/ecIndoB_r5w/hqdefault.jpg"
     }
   ]
 }
