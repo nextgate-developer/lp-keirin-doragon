@@ -127,7 +127,7 @@ npm run test:browser
 - GitHub Actionsの `verify.yml` はmain以外へのpush／PRで検証のみ実行し、公開しません。
 - mainへのpushは `deploy.yml` がビルド・入力検証・HTML検証・ブラウザ検証を実行し、すべて成功した場合だけ `dist/` を自動公開します。検証用成果物の保存は失敗時にも試みますが、公開処理は進みません。
 
-静的HTMLはトップ・一覧・11件の詳細・FAQ・アーカイブ・視聴方法、計16ページ（別途404ページと、検索に出さない公式LINEへの中継ページ）を生成します。各ページのtitle・description・canonical・OGP、`sitemap.xml` / `robots.txt` を出力します。FAQ本文はJavaScriptなしでもHTMLに含まれます。検索表示と次回予定の時刻更新、旧ハッシュURLの移動にはJavaScriptを使用します。
+静的HTMLはトップ・一覧・11件の詳細・FAQ・アーカイブ、計15ページ（別途404ページと、検索に出さない公式LINEへの中継ページ、競輪ドラゴンのサイトへ転送するだけの視聴方法のページ）を生成します。各ページのtitle・description・canonical・OGP、`sitemap.xml` / `robots.txt` を出力します。FAQ本文はJavaScriptなしでもHTMLに含まれます。検索表示と次回予定の時刻更新、旧ハッシュURLの移動にはJavaScriptを使用します。
 
 ## YouTubeのRSS自動更新
 

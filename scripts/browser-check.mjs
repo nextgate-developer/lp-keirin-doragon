@@ -76,7 +76,7 @@ try{
     assert.ok(await clips.locator('iframe').getAttribute('title'));
     await open('/');
     assert.ok((await page.locator('[data-next-live-label]').textContent())?.includes('次回'));
-    assert.equal(await page.locator('[data-link="registration"]').first().getAttribute('href'),'https://line.me/R/ti/p/%40683pdsif');
+    assert.equal(await page.locator('[data-link="registration"]').first().getAttribute('href'),'https://keirin-dragon.com/');
     await page.screenshot({path:`test-results/home-${width}.png`,fullPage:true});
     await page.locator('.hero').screenshot({path:`test-results/hero-${width}.png`});
     await page.locator('.about-panel').screenshot({path:`test-results/about-${width}.png`});
@@ -157,7 +157,7 @@ try{
     await page.locator('#faq-q-22 summary').click();
     assert.ok((await page.locator('#faq-q-22').textContent()).includes('American Express'));
     await page.screenshot({path:`test-results/faq-${width}.png`,fullPage:true});
-    for(const route of ['/archives.html','/viewing-guide.html']){
+    for(const route of ['/archives.html']){
       await open(route);await checkWidth();
       if(route==='/archives.html'){
         const archiveClips=page.locator('#archive-clips');
@@ -258,16 +258,14 @@ try{
     assert.equal((await events()).length,beforeFaq+1,'closing FAQ must not emit an event');
     await page.locator('#faq-q-22 summary').click();
     await page.waitForFunction(n=>(window.dataLayer||[]).filter(item=>item?.event==='kd_faq_open').length===n,beforeFaq+2);
-    await check('.faq-related a[href="/viewing-guide.html"]','viewing_guide_click','faq_related','viewing_guide','internal');
+    await check('.faq-related a[href="/topics.html"]','schedule_click','faq_related','topics','internal');
     assert.equal((await events()).at(-1).kd_faq_number,'','FAQ context must not leak into the next click');
-    await open('/viewing-guide.html');
-    await check('.service-register','registration_click','service_registration','registration','external');
     await open('/line.html');
     await check('.lb-app','line_click','line_bridge_app','line','external');
     await check('.lb-web','line_click','line_bridge_web','line','external');
     await open('/archives.html');
     await check('.service-register','registration_click','service_registration','registration','external');
-    await check('.service-nav a[href="/viewing-guide.html"]','viewing_guide_click','service_nav','viewing_guide','internal');
+    await check('.service-nav a[href="/topics.html"]','schedule_click','service_nav','topics','internal');
     const titleFor=video=>Array.from(video.title).slice(0,100).join('');
     const prExtra={kd_video_id:clipsPreview.promotion.id,kd_video_title:titleFor(clipsPreview.promotion)};
     await open('/');

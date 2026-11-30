@@ -1,8 +1,7 @@
 ---
-import Base from '../layouts/Base.astro';
-import KdHead from '../components/KdHead.astro';
-import markup from '../fragments/viewing-guide.html?raw';
-import PageFooter from '../components/PageFooter.astro';
-const [before,after]=markup.split(/<footer class="news-footer">[\s\S]*?<\/footer>/);
+// 視聴方法のページは 12/1 に外した（ライブは競輪ドラゴンの専用サイトで見る）
+// 前に配ったリンクから来た人を、サイトへ送るだけのページ。検索には出さない
 ---
-<Base title="ライブ配信の視聴方法｜競輪ドラゴン" description="公式LINEでの登録から、LINEに届くZoomのリンクでライブに参加するまで、競輪ドラゴンの視聴方法をご案内します。" bodyClass="topics-page service-page kd-page"><KdHead slot="head"/><Fragment set:html={before}/><PageFooter/><Fragment set:html={after}/></Base>
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>競輪ドラゴン</title><link rel="canonical" href="https://keirin-dragon.com/"><meta http-equiv="refresh" content="0; url=https://keirin-dragon.com/"><script is:inline>location.replace('https://keirin-dragon.com/')</script></head>
+<body><p>ライブは競輪ドラゴンの専用サイトで見られます　<a href="https://keirin-dragon.com/">専用サイトを開く</a></p></body></html>
