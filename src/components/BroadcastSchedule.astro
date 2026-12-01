@@ -13,7 +13,7 @@ const { topic } = Astro.props;
       </div>
       <div class="session-what">
         <span class="session-stage">{session.stage}</span>
-        <p><strong>予想対象</strong> {session.target}</p>
+        <p><strong>対象レース</strong> {session.target}</p>
         {session.guest && <p class="session-guest"><strong>{session.guestLabel || 'ゲスト'}</strong> {session.guest}</p>}
       </div>
     </li>)}
