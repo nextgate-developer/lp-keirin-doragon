@@ -1,6 +1,6 @@
 {
   "mode": "rss",
-  "snapshotDate": "2026-11-30",
+  "snapshotDate": "2026-12-02",
   "sourceUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC_O34vySXuFXrXhbSy1Z23g",
   "channelUrl": "https://www.youtube.com/@keirindragon",
   "promotion": {
@@ -10,6 +10,27 @@
     "thumbnailUrl": "https://i.ytimg.com/vi/fiz99QP0YIQ/hq2.jpg"
   },
   "videos": [
+    {
+      "id": "tzNqVVTwgd0",
+      "title": "後閑信一さん、いつも礼儀正しいのはケンカになった時のため「お前から手出さないと始まんねえんだよ」",
+      "publishedAt": "2026-12-01T11:00:17.000Z",
+      "videoUrl": "https://www.youtube.com/shorts/tzNqVVTwgd0",
+      "thumbnailUrl": "https://i1.ytimg.com/vi/tzNqVVTwgd0/hqdefault.jpg"
+    },
+    {
+      "id": "ih8j5lzmBA8",
+      "title": "三宅伸さん、まだ結婚していない娘の結婚式に「タンクトップで出るのが夢なんですよ」",
+      "publishedAt": "2026-12-01T09:00:31.000Z",
+      "videoUrl": "https://www.youtube.com/shorts/ih8j5lzmBA8",
+      "thumbnailUrl": "https://i2.ytimg.com/vi/ih8j5lzmBA8/hqdefault.jpg"
+    },
+    {
+      "id": "5_kjlXDgVXA",
+      "title": "佐藤慎太郎選手、A級で初優勝した記念に買った時計を「30年ぐらい使ってるかな」",
+      "publishedAt": "2026-12-01T07:00:20.000Z",
+      "videoUrl": "https://www.youtube.com/shorts/5_kjlXDgVXA",
+      "thumbnailUrl": "https://i2.ytimg.com/vi/5_kjlXDgVXA/hqdefault.jpg"
+    },
     {
       "id": "bXvcnM5q3TI",
       "title": "後閑信一さん、落車で肋骨が全部折れて3か月ソファー生活「かみさんってすげえんだな」",
@@ -30,27 +51,6 @@
       "publishedAt": "2026-11-30T07:00:35.000Z",
       "videoUrl": "https://www.youtube.com/shorts/CUWgB5ps384",
       "thumbnailUrl": "https://i4.ytimg.com/vi/CUWgB5ps384/hqdefault.jpg"
-    },
-    {
-      "id": "cRM9CGQjDBU",
-      "title": "平原康多さん 本音トーク14連発 Part1 神山雄一郎さんを超えるのは「俺は古性優作が唯一」【競輪ドラゴン】",
-      "publishedAt": "2026-11-30T05:00:35.000Z",
-      "videoUrl": "https://www.youtube.com/watch?v=cRM9CGQjDBU",
-      "thumbnailUrl": "https://i4.ytimg.com/vi/cRM9CGQjDBU/hqdefault.jpg"
-    },
-    {
-      "id": "r_UEGPGvKvA",
-      "title": "後閑信一さん、昔の競輪場で投げられたのは傘やコーヒー 顔見せでは赤ペンも「転がされたりさ」",
-      "publishedAt": "2026-11-29T11:00:40.000Z",
-      "videoUrl": "https://www.youtube.com/shorts/r_UEGPGvKvA",
-      "thumbnailUrl": "https://i3.ytimg.com/vi/r_UEGPGvKvA/hqdefault.jpg"
-    },
-    {
-      "id": "jNJYGUs_V60",
-      "title": "佐藤慎太郎選手、飲み会のあとに「タクシー代欲しいやつは俺んとこ来い」と札束をばらまいた!?",
-      "publishedAt": "2026-11-29T09:00:03.000Z",
-      "videoUrl": "https://www.youtube.com/shorts/jNJYGUs_V60",
-      "thumbnailUrl": "https://i3.ytimg.com/vi/jNJYGUs_V60/hqdefault.jpg"
     }
   ]
 }
