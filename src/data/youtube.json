@@ -1,6 +1,6 @@
 {
   "mode": "rss",
-  "snapshotDate": "2026-12-03",
+  "snapshotDate": "2026-12-04",
   "sourceUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC_O34vySXuFXrXhbSy1Z23g",
   "channelUrl": "https://www.youtube.com/@keirindragon",
   "promotion": {
@@ -10,6 +10,34 @@
     "thumbnailUrl": "https://i.ytimg.com/vi/fiz99QP0YIQ/hq2.jpg"
   },
   "videos": [
+    {
+      "id": "OVDpmEBWcuI",
+      "title": "後閑信一さん、神山雄一郎さんは後楽園遊園地で「5、6回 永遠に乗ってるんですよ」",
+      "publishedAt": "2026-12-04T07:00:36.000Z",
+      "videoUrl": "https://www.youtube.com/shorts/OVDpmEBWcuI",
+      "thumbnailUrl": "https://i4.ytimg.com/vi/OVDpmEBWcuI/hqdefault.jpg"
+    },
+    {
+      "id": "GxvmCNcz53I",
+      "title": "【12/3(木)21:30】オランダ王国友好杯（別府GⅢ）2日目の前夜祭｜後閑信一さん｜競輪ドラゴン",
+      "publishedAt": "2026-12-04T01:17:02.000Z",
+      "videoUrl": "https://www.youtube.com/watch?v=GxvmCNcz53I",
+      "thumbnailUrl": "https://i4.ytimg.com/vi/GxvmCNcz53I/hqdefault.jpg"
+    },
+    {
+      "id": "m70fgM0XKPo",
+      "title": "【12/4(金)21:30】オランダ王国友好杯（別府GⅢ）準決勝の前夜祭｜第一部を無料配信｜競輪ドラゴン",
+      "publishedAt": "2026-12-03T14:43:17.000Z",
+      "videoUrl": "https://www.youtube.com/watch?v=m70fgM0XKPo",
+      "thumbnailUrl": "https://i2.ytimg.com/vi/m70fgM0XKPo/hqdefault.jpg"
+    },
+    {
+      "id": "RSFqtkOCHE0",
+      "title": "後閑信一さん、高級マンションのゴミ捨て場に何百万の家具「新品だよ ほとんど」",
+      "publishedAt": "2026-12-03T11:00:40.000Z",
+      "videoUrl": "https://www.youtube.com/shorts/RSFqtkOCHE0",
+      "thumbnailUrl": "https://i3.ytimg.com/vi/RSFqtkOCHE0/hqdefault.jpg"
+    },
     {
       "id": "haGNd42tFXs",
       "title": "後閑信一さん、宇都宮記念で神山雄一郎さんの100勝がかかっていても「抜かないのは失礼だから」",
@@ -23,34 +51,6 @@
       "publishedAt": "2026-12-03T07:00:06.000Z",
       "videoUrl": "https://www.youtube.com/shorts/2DBJURIR7ww",
       "thumbnailUrl": "https://i3.ytimg.com/vi/2DBJURIR7ww/hqdefault.jpg"
-    },
-    {
-      "id": "yWBkAfcGbBU",
-      "title": "【12/3(木)21:30】オランダ王国友好杯（別府GⅢ）2日目の前夜祭｜後閑信一さん｜競輪ドラゴン",
-      "publishedAt": "2026-12-03T02:07:07.000Z",
-      "videoUrl": "https://www.youtube.com/watch?v=yWBkAfcGbBU",
-      "thumbnailUrl": "https://i2.ytimg.com/vi/yWBkAfcGbBU/hqdefault.jpg"
-    },
-    {
-      "id": "ObS76d2KLQI",
-      "title": "【12/2(水)21:30】オランダ王国友好杯（別府GⅢ）初日の前夜祭｜三宅伸さん｜競輪ドラゴン",
-      "publishedAt": "2026-12-03T01:19:44.000Z",
-      "videoUrl": "https://www.youtube.com/watch?v=ObS76d2KLQI",
-      "thumbnailUrl": "https://i4.ytimg.com/vi/ObS76d2KLQI/hqdefault.jpg"
-    },
-    {
-      "id": "NtH3wx2XqMA",
-      "title": "平原康多さん、現役時代にこだわったレーサーパンツの丈「めちゃくちゃ違うんですよ」",
-      "publishedAt": "2026-12-02T11:00:07.000Z",
-      "videoUrl": "https://www.youtube.com/shorts/NtH3wx2XqMA",
-      "thumbnailUrl": "https://i3.ytimg.com/vi/NtH3wx2XqMA/hqdefault.jpg"
-    },
-    {
-      "id": "sLtfzs60IcI",
-      "title": "ガールズOGの岩崎ゆみこさん、ガールズの控室にある秘密のモノ「ガールズケイリンあるあるなんですけど」",
-      "publishedAt": "2026-12-02T09:00:32.000Z",
-      "videoUrl": "https://www.youtube.com/shorts/sLtfzs60IcI",
-      "thumbnailUrl": "https://i4.ytimg.com/vi/sLtfzs60IcI/hqdefault.jpg"
     }
   ]
 }
