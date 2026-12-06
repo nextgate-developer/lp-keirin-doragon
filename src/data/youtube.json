@@ -1,6 +1,6 @@
 {
   "mode": "rss",
-  "snapshotDate": "2026-12-05",
+  "snapshotDate": "2026-12-06",
   "sourceUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC_O34vySXuFXrXhbSy1Z23g",
   "channelUrl": "https://www.youtube.com/@keirindragon",
   "promotion": {
@@ -10,6 +10,34 @@
     "thumbnailUrl": "https://i.ytimg.com/vi/fiz99QP0YIQ/hq2.jpg"
   },
   "videos": [
+    {
+      "id": "C73XoiV2QRY",
+      "title": "芦澤大輔選手とこうちゃんの出会いは20年前「親友という括りでいいと思います」",
+      "publishedAt": "2026-12-06T09:00:13.000Z",
+      "videoUrl": "https://www.youtube.com/shorts/C73XoiV2QRY",
+      "thumbnailUrl": "https://i4.ytimg.com/vi/C73XoiV2QRY/hqdefault.jpg"
+    },
+    {
+      "id": "DvQDOSdVdVA",
+      "title": "三宅伸さん、35年変えていないドコモの番号 当時の携帯は「保証金で10万円払うんですよ」",
+      "publishedAt": "2026-12-06T07:00:19.000Z",
+      "videoUrl": "https://www.youtube.com/shorts/DvQDOSdVdVA",
+      "thumbnailUrl": "https://i1.ytimg.com/vi/DvQDOSdVdVA/hqdefault.jpg"
+    },
+    {
+      "id": "c1679qdSFSo",
+      "title": "他ではまず聞けない！レジェンドも現役選手も素で話す【競輪ドラゴン】",
+      "publishedAt": "2026-12-06T03:00:16.000Z",
+      "videoUrl": "https://www.youtube.com/shorts/c1679qdSFSo",
+      "thumbnailUrl": "https://i4.ytimg.com/vi/c1679qdSFSo/hqdefault.jpg"
+    },
+    {
+      "id": "GIKLUydGNw0",
+      "title": "【12/5(土)21:30】オランダ王国友好杯（別府GⅢ）決勝の前夜祭｜第一部を無料配信｜競輪ドラゴン",
+      "publishedAt": "2026-12-06T01:11:58.000Z",
+      "videoUrl": "https://www.youtube.com/watch?v=GIKLUydGNw0",
+      "thumbnailUrl": "https://i4.ytimg.com/vi/GIKLUydGNw0/hqdefault.jpg"
+    },
     {
       "id": "1PNVP-m1okg",
       "title": "競輪ドラゴンへようこそ｜他ではまず聞けない競輪の話",
@@ -23,34 +51,6 @@
       "publishedAt": "2026-12-05T15:45:40.000Z",
       "videoUrl": "https://www.youtube.com/watch?v=wE8H9J9Te_M",
       "thumbnailUrl": "https://i4.ytimg.com/vi/wE8H9J9Te_M/hqdefault.jpg"
-    },
-    {
-      "id": "WOoPz5ZpXWc",
-      "title": "【12/11(金)21:30】九十九島賞争奪戦（佐世保GⅢ）準決勝の前夜祭｜第一部を無料配信｜競輪ドラゴン",
-      "publishedAt": "2026-12-05T15:45:28.000Z",
-      "videoUrl": "https://www.youtube.com/watch?v=WOoPz5ZpXWc",
-      "thumbnailUrl": "https://i4.ytimg.com/vi/WOoPz5ZpXWc/hqdefault.jpg"
-    },
-    {
-      "id": "UOijIIFAj-g",
-      "title": "【12/10(木)21:30】九十九島賞争奪戦（佐世保GⅢ）2日目の前夜祭｜第一部を無料配信｜競輪ドラゴン",
-      "publishedAt": "2026-12-05T15:45:16.000Z",
-      "videoUrl": "https://www.youtube.com/watch?v=UOijIIFAj-g",
-      "thumbnailUrl": "https://i2.ytimg.com/vi/UOijIIFAj-g/hqdefault.jpg"
-    },
-    {
-      "id": "mVdCFGV6_UU",
-      "title": "【12/9(水)21:30】九十九島賞争奪戦（佐世保GⅢ）初日の前夜祭｜第一部を無料配信｜競輪ドラゴン",
-      "publishedAt": "2026-12-05T15:45:04.000Z",
-      "videoUrl": "https://www.youtube.com/watch?v=mVdCFGV6_UU",
-      "thumbnailUrl": "https://i2.ytimg.com/vi/mVdCFGV6_UU/hqdefault.jpg"
-    },
-    {
-      "id": "P_5rbfWAXlg",
-      "title": "後閑信一さん、神山雄一郎さんに頼まれて4WDを納車したら電話が「旦那 悪いんだけどさ」",
-      "publishedAt": "2026-12-05T11:00:04.000Z",
-      "videoUrl": "https://www.youtube.com/shorts/P_5rbfWAXlg",
-      "thumbnailUrl": "https://i1.ytimg.com/vi/P_5rbfWAXlg/hqdefault.jpg"
     }
   ]
 }
