@@ -1,6 +1,6 @@
 {
   "mode": "rss",
-  "snapshotDate": "2026-12-06",
+  "snapshotDate": "2026-12-07",
   "sourceUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC_O34vySXuFXrXhbSy1Z23g",
   "channelUrl": "https://www.youtube.com/@keirindragon",
   "promotion": {
@@ -10,6 +10,27 @@
     "thumbnailUrl": "https://i.ytimg.com/vi/fiz99QP0YIQ/hq2.jpg"
   },
   "videos": [
+    {
+      "id": "9_MWILigkO0",
+      "title": "三宅伸さん、自分のショートを見て気になったのは岡山弁「小生意気に聞こえないですか？」",
+      "publishedAt": "2026-12-07T11:00:09.000Z",
+      "videoUrl": "https://www.youtube.com/shorts/9_MWILigkO0",
+      "thumbnailUrl": "https://i2.ytimg.com/vi/9_MWILigkO0/hqdefault.jpg"
+    },
+    {
+      "id": "xMqnXlT48Rs",
+      "title": "後閑信一さん、20歳下の後輩とうまく話すには「20個とか離れてるっていう感覚がダメ」",
+      "publishedAt": "2026-12-07T09:00:32.000Z",
+      "videoUrl": "https://www.youtube.com/shorts/xMqnXlT48Rs",
+      "thumbnailUrl": "https://i1.ytimg.com/vi/xMqnXlT48Rs/hqdefault.jpg"
+    },
+    {
+      "id": "3a7timdeKXQ",
+      "title": "平原康多さん、入院中に見えた配信の姿は「水素吸ってるだけです」 選手の時から使う30万の機械",
+      "publishedAt": "2026-12-07T07:00:39.000Z",
+      "videoUrl": "https://www.youtube.com/shorts/3a7timdeKXQ",
+      "thumbnailUrl": "https://i4.ytimg.com/vi/3a7timdeKXQ/hqdefault.jpg"
+    },
     {
       "id": "6QFxVh8V_IE",
       "title": "後閑信一さん、スマホは今もiPhone X「誰からも電話かかってこないの」",
@@ -30,27 +51,6 @@
       "publishedAt": "2026-12-06T07:00:19.000Z",
       "videoUrl": "https://www.youtube.com/shorts/DvQDOSdVdVA",
       "thumbnailUrl": "https://i1.ytimg.com/vi/DvQDOSdVdVA/hqdefault.jpg"
-    },
-    {
-      "id": "c1679qdSFSo",
-      "title": "他ではまず聞けない！レジェンドも現役選手も素で話す【競輪ドラゴン】",
-      "publishedAt": "2026-12-06T03:00:16.000Z",
-      "videoUrl": "https://www.youtube.com/shorts/c1679qdSFSo",
-      "thumbnailUrl": "https://i4.ytimg.com/vi/c1679qdSFSo/hqdefault.jpg"
-    },
-    {
-      "id": "GIKLUydGNw0",
-      "title": "【12/5(土)21:30】オランダ王国友好杯（別府GⅢ）決勝の前夜祭｜第一部を無料配信｜競輪ドラゴン",
-      "publishedAt": "2026-12-06T01:11:58.000Z",
-      "videoUrl": "https://www.youtube.com/watch?v=GIKLUydGNw0",
-      "thumbnailUrl": "https://i4.ytimg.com/vi/GIKLUydGNw0/hqdefault.jpg"
-    },
-    {
-      "id": "1PNVP-m1okg",
-      "title": "競輪ドラゴンへようこそ｜他ではまず聞けない競輪の話",
-      "publishedAt": "2026-12-05T16:42:47.000Z",
-      "videoUrl": "https://www.youtube.com/watch?v=1PNVP-m1okg",
-      "thumbnailUrl": "https://i2.ytimg.com/vi/1PNVP-m1okg/hqdefault.jpg"
     }
   ]
 }
