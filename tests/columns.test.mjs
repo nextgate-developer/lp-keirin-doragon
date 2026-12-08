@@ -88,8 +88,8 @@ test('loaded D1 column gp-winners passes validation without forbidden words', ()
   const d1 = columns.find((c) => c.slug === 'gp-winners');
   assert.ok(d1, 'gp-winners column must exist');
   assert.equal(d1.kind, 'データ');
-  assert.equal(d1.publishedAt, '');
-  assert.equal(d1.reviewer, '');
+  assert.match(d1.publishedAt, /^\d{4}-\d{2}-\d{2}$/);
+  assert.ok(d1.reviewer.length > 0);
   assert.ok(!d1.bodyMarkdown.includes('歴代の優勝者の一覧'));
   assert.ok(!d1.bodyMarkdown.includes('予想'));
   assert.equal(d1.ctaHeading, 'もっと深く知りたい人へ');
