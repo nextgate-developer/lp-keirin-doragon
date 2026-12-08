@@ -2,17 +2,16 @@
 import Base from '../layouts/Base.astro';
 import KdHead from '../components/KdHead.astro';
 import PageFooter from '../components/PageFooter.astro';
-import FloatingRegistration from '../components/FloatingRegistration.astro';
 import { newsColumns, dataColumns } from '../lib/data.mjs';
 ---
 <Base
   title="競輪コラム一覧｜競輪ドラゴン"
   description="競輪の出来事や独自データを分かりやすくまとめた競輪ドラゴンの無料コラム一覧です。"
-  bodyClass="column-page kd-page"
+  bodyClass="topics-page column-page kd-page"
 >
   <KdHead slot="head"/>
   <a class="skip-link" href="#main-content">本文へ進む</a>
-  <div class="news-shell" data-floating-page>
+  <div class="news-shell">
     <main id="main-content">
       <nav class="breadcrumbs" aria-label="パンくず">
         <a href="/">トップ</a><span aria-hidden="true">/</span><span>コラム一覧</span>
@@ -64,5 +63,4 @@ import { newsColumns, dataColumns } from '../lib/data.mjs';
     </main>
     <PageFooter/>
   </div>
-  <FloatingRegistration always/>
 </Base>

@@ -239,25 +239,10 @@ body.kd-page .column-meta-footer>div+div{border-top:1px solid var(--k-rule)}
 body.kd-page .column-meta-footer dt{flex:0 0 76px;color:var(--k-mute);font-weight:900}
 body.kd-page .column-meta-footer dd{margin:0;flex:1;color:var(--k-ink)}
 
-/* トップの出来事コラム枠（出来事の記事があるときだけ表示） */
-body.kd-top .home-columns{padding:24px 14px;background:var(--k-yellow);border-top:2px solid var(--k-ink);border-bottom:2px solid var(--k-ink)}
-body.kd-top .home-columns-panel{padding:16px 14px;border:2px solid var(--k-ink);border-radius:10px;background:#fff;color:var(--k-ink)}
-body.kd-top .home-columns-eyebrow{margin:0 0 2px;color:var(--k-red);font-family:var(--k-num);font-size:14px;letter-spacing:.06em}
-body.kd-top .home-columns-head h2{margin:0 0 12px;font-family:var(--k-disp);font-weight:400;font-size:20px;line-height:1.45;color:var(--k-ink)}
-body.kd-top .home-columns-list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
-body.kd-top .home-column-card{border:2px solid var(--k-ink);border-radius:8px;background:#fff}
-body.kd-top .home-column-card a{display:flex;flex-direction:column;gap:4px;padding:12px;color:var(--k-ink);text-decoration:none}
-body.kd-top .home-column-meta{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;color:var(--k-mute)}
-body.kd-top .home-column-kind{padding:1px 7px;border-radius:4px;background:var(--k-navy);color:var(--k-yellow);font-size:10.5px;font-weight:900}
-body.kd-top .home-column-title{font-family:var(--k-disp);font-weight:400;font-size:16px;line-height:1.45}
-body.kd-top .home-column-desc{font-size:12.5px;line-height:1.6;color:var(--k-mute)}
-body.kd-top .home-columns-action{margin-top:12px}
-body.kd-top .home-columns-more{display:flex;align-items:center;justify-content:center;min-height:44px;border:2px solid var(--k-ink);border-radius:8px;background:var(--k-navy);color:#fff;font-size:14px;font-weight:900;text-decoration:none}
-
 /* 足元：トップと同じ紺。追従バーが出るページは、その分だけ下を空ける */
 body.kd-page .news-footer{flex-direction:column;align-items:flex-start;gap:2px;margin:28px -10px 0;padding:16px 14px 22px;border-top:2px solid var(--k-ink);background:var(--k-navy);color:var(--k-night-mute)}
 body.kd-page .news-footer-links{display:flex;flex-wrap:wrap;gap:4px 18px}
-body.kd-page .news-footer a{display:inline-flex;align-items:center;min-height:40px;color:#fff;font-size:13px;font-weight:700}
+body.kd-page .news-footer a{display:inline-flex;align-items:center;min-height:40px;color:#fff;font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:5px}
 body.kd-page .news-footer>small{color:var(--k-night-mute)}
 body.kd-page .news-shell[data-floating-registration] .news-footer{padding-bottom:112px}
 /* 色の面で終わるページは、面と足元の間に白を挟まない */

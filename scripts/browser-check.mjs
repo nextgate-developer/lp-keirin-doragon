@@ -277,6 +277,9 @@ try{
     await open('/line.html');
     await check('.lb-app','line_click','line_bridge_app','line','external');
     await check('.lb-web','line_click','line_bridge_web','line','external');
+    await open('/column/gp-winners.html');
+    await check('.column-cta-line','line_click','column_cta','line','internal',{kd_page_path:'/column/gp-winners.html'});
+    await check('.column-cta-register','registration_click','column_cta','registration','external',{kd_page_path:'/column/gp-winners.html'});
     await open('/archives.html');
     await check('.service-register','registration_click','service_registration','registration','external');
     await check('.service-nav a[href="/topics.html"]','schedule_click','service_nav','topics','internal');
@@ -334,6 +337,14 @@ try{
     assert.deepEqual(externalRequests.filter(url=>!/^https:\/\/i(?:[1-4])?\.ytimg\.com\//.test(url)),[],'only thumbnails and approved font resources may be requested before playback');
     await archivePage.locator('.archive-watch').click();
     assert.equal(await archivePage.locator('.archive-player iframe').getAttribute('src'),'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=0&rel=0');
+    await archivePage.setViewportSize({width:390,height:900});
+    await archivePage.goto(base+'/');await archivePage.waitForLoadState('networkidle');
+    assert.equal(await archivePage.locator('#columns [data-home-column="sample-news"]').count(),1);
+    assert.ok(await archivePage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'horizontal overflow on propagation home 390');
+    await archivePage.locator('#columns').screenshot({path:'test-results/propagation-home-columns-390.png'});
+    await archivePage.goto(base+'/column.html');await archivePage.waitForLoadState('networkidle');
+    assert.ok(await archivePage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'horizontal overflow on propagation column.html 390');
+    await archivePage.screenshot({path:'test-results/propagation-column-list-390.png',fullPage:true});
     await archivePage.close();
   }
   console.log('Browser checks passed: 390/1440px, responsive layout, direct access/reload, old links, search, FAQ, dialog, assets, no-JS body and all medium-priority tracking events (one push per action, local disabled, FAQ keyboard/close and privacy checks).');

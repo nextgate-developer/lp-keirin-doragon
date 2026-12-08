@@ -13,6 +13,7 @@ for(const route of routes){
   assert.ok($('meta[name="description"]').attr('content'),route+': description missing');
   assert.equal($('link[rel="canonical"]').attr('href'),new URL(route==='index.html'?'/':'/'+route,site.site).href);
   for(const name of ['og:title','og:description','og:url','og:image'])assert.ok($(`meta[property="${name}"]`).attr('content'),route+': '+name);
+  assert.equal($('meta[property="og:type"]').attr('content'),route.startsWith('column/')?'article':'website',route+': og:type mismatch');
   assert.equal($('template[data-route]').length,0,route+': legacy templates remain');
   const ids=$('[id]').toArray().map(el=>$(el).attr('id'));
   assert.equal(new Set(ids).size,ids.length,route+': duplicate HTML ids');
@@ -74,9 +75,13 @@ for(const c of columns){
   const crumbLd=lds.find(x=>x['@type']==='BreadcrumbList');
   assert.ok(articleLd,`${c.slug}: Article JSON-LD missing`);
   assert.equal(articleLd.headline,c.title);
-  assert.ok(articleLd.datePublished&&articleLd.dateModified&&articleLd.image,`${c.slug}: Article dates/image missing`);
+  assert.equal(articleLd.datePublished,`${c.datePublishedIso}T00:00:00+09:00`);
+  assert.equal(articleLd.dateModified,`${c.dateModifiedIso}T00:00:00+09:00`);
+  assert.ok(articleLd.image,`${c.slug}: Article image missing`);
   assert.equal(articleLd.author?.['@type'],'Organization');
+  assert.equal(articleLd.author?.logo,undefined);
   assert.equal(articleLd.publisher?.['@type'],'Organization');
+  assert.ok(articleLd.publisher?.logo?.url,`${c.slug}: publisher logo missing`);
   assert.ok(crumbLd&&crumbLd.itemListElement?.length===3,`${c.slug}: BreadcrumbList JSON-LD missing`);
   assert.ok(!lds.some(x=>x['@type']==='FAQPage'),`${c.slug}: FAQPage JSON-LD must not be included`);
   const expectedLoc=new URL(`/column/${c.slug}.html`,site.site).href;

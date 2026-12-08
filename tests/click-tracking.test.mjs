@@ -7,11 +7,12 @@ test('registration/live/LINE remain distinct despite one shared destination', ()
   assert.deepEqual(actions.map(a => a.name), ['registration_click', 'live_click', 'line_click']);
 });
 test('medium-priority paths and placeholders are included, legal/archive/default navigation excluded', () => {
-  for (const path of ['/topics.html', '/faq.html', '/viewing-guide.html', '/topics/2026-10-21-kumamoto.html']) {
+  for (const path of ['/topics.html', '/faq.html', '/viewing-guide.html', '/line.html', '/topics/2026-10-21-kumamoto.html']) {
     assert.ok(classifyClick({ pathname: path, internal: true }));
   }
+  assert.deepEqual(classifyClick({ pathname: '/line.html', internal: true }), { name: 'line_click', target: 'line' });
   for (const key of ['events', 'movie', 'previewMovie', 'youtube', 'x']) assert.ok(classifyClick({ key, internal: false }));
-  for (const path of ['/', '/archives.html', '/assets/pdf/terms-20261005.pdf']) assert.equal(classifyClick({ pathname: path, internal: true }), null);
+  for (const path of ['/', '/archives.html', '/column.html', '/assets/pdf/terms-20261005.pdf']) assert.equal(classifyClick({ pathname: path, internal: true }), null);
   assert.equal(classifyClick({ pathname: '/faq.html', internal: false }), null);
 });
 test('payload clears optional data and omits query strings and fragments', () => {

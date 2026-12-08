@@ -8,6 +8,7 @@ const trackedPaths = {
   '/topics.html': ['schedule_click', 'topics'],
   '/faq.html': ['faq_click', 'faq'],
   '/viewing-guide.html': ['viewing_guide_click', 'viewing_guide'],
+  '/line.html': ['line_click', 'line'],
 };
 const mounted = new WeakMap();
 
@@ -55,7 +56,9 @@ function placementFor(element) {
     ['.movie-teaser-link', 'contents_preview'], ['[data-next-live]', 'next_live'],
     ['.live', 'live_section'], ['.topics-home', 'top_topics'],
     ['.topic-list-card', 'topic_list'], ['.breadcrumbs', 'breadcrumbs'],
-    ['.topic-detail', 'topic_detail'], ['.faq-related', 'faq_related'],
+    ['.topic-detail', 'topic_detail'], ['.column-article', 'column_detail'],
+    ['.column-list-wrap', 'column_list'], ['.home-columns', 'top_columns'],
+    ['.faq-related', 'faq_related'],
     ['.service-nav', 'service_nav'], ['.footer-nav', 'footer_nav'],
     ['.service-help', 'viewing_help'],
   ]) {

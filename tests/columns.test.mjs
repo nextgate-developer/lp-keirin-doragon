@@ -40,6 +40,14 @@ test('parseColumnMarkdown parses frontmatter, tables, and answer callout', () =>
   assert.ok(parsed.bodyHtml.includes('class="column-table-wrap"'));
   assert.ok(parsed.bodyHtml.includes('<table class="column-table">'));
   assert.ok(!parsed.bodyHtml.includes('<h1>'));
+  assert.equal(parsed.ctaHeading, 'もっと深く知りたい人へ');
+  assert.ok(parsed.ctaLead.includes('毎晩21:30から'));
+});
+
+test('renderMarkdown supports escaped pipes in GFM tables', () => {
+  const html = renderMarkdown('| 項目 | 備考 |\n|---|---|\n| A\\|B | 値 |');
+  assert.ok(html.includes('<td>A|B</td>'));
+  assert.ok(html.includes('<td>値</td>'));
 });
 
 test('renderMarkdown auto-links https URLs safely and escapes raw HTML', () => {
@@ -56,12 +64,24 @@ test('withUtm appends utm_source and utm_content for relative and absolute URLs'
   );
 });
 
-test('validateContent rejects forbidden word 予想 in columns', () => {
-  const bad = parseColumnMarkdown(
+test('validateContent rejects forbidden word 予想, inverted dates, and non-Roman race grades in columns', () => {
+  const badWord = parseColumnMarkdown(
     '---\n種類: データ\n題: テスト\n説明文: 説明\n公開日:\n更新日: 2026-12-08\n書いた人: 編集部\n確かめた人:\n---\n\nこれは予想の記事です。',
     '2026-12-08-bad.md'
   );
-  assert.throws(() => validateContent({ site, topics, faq, archives, columns: [bad] }), /forbidden word 予想/);
+  assert.throws(() => validateContent({ site, topics, faq, archives, columns: [badWord] }), /forbidden word 予想/);
+
+  const badDates = parseColumnMarkdown(
+    '---\n種類: データ\n題: テスト\n説明文: 説明\n公開日: 2026-12-10\n更新日: 2026-12-08\n書いた人: 編集部\n確かめた人:\n---\n\n本文です。',
+    '2026-12-08-dates.md'
+  );
+  assert.throws(() => validateContent({ site, topics, faq, archives, columns: [badDates] }), /更新日 must not precede 公開日/);
+
+  const badGrade = parseColumnMarkdown(
+    '---\n種類: データ\n題: テスト\n説明文: 説明\n公開日:\n更新日: 2026-12-08\n書いた人: 編集部\n確かめた人:\n---\n\nG1を勝った選手です。',
+    '2026-12-08-grade.md'
+  );
+  assert.throws(() => validateContent({ site, topics, faq, archives, columns: [badGrade] }), /Roman numerals/);
 });
 
 test('loaded D1 column gp-winners passes validation without forbidden words', () => {
@@ -72,4 +92,6 @@ test('loaded D1 column gp-winners passes validation without forbidden words', ()
   assert.equal(d1.reviewer, '');
   assert.ok(!d1.bodyMarkdown.includes('歴代の優勝者の一覧'));
   assert.ok(!d1.bodyMarkdown.includes('予想'));
+  assert.equal(d1.ctaHeading, 'もっと深く知りたい人へ');
+  assert.ok(d1.ctaLead.startsWith('競輪ドラゴンでは、グランプリを走ってきた'));
 });

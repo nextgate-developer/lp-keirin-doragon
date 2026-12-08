@@ -2,6 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const ALLOWED_KINDS = new Set(['出来事', 'データ']);
+const DEFAULT_CTA_HEADING = 'もっと深く知りたい人へ';
+const DEFAULT_CTA_LEAD = '競輪ドラゴンでは、レジェンドたちと毎晩21:30から競輪を語る配信を続けています。まずは無料の公式LINEで配信の案内を受け取ってみてください。';
 
 function escapeHtml(text) {
   return String(text)
@@ -59,8 +61,8 @@ function renderInline(text) {
 function splitTableRow(line) {
   let trimmed = line.trim();
   if (trimmed.startsWith('|')) trimmed = trimmed.slice(1);
-  if (trimmed.endsWith('|')) trimmed = trimmed.slice(0, -1);
-  return trimmed.split('|').map((cell) => cell.trim());
+  if (trimmed.endsWith('|') && !trimmed.endsWith('\\|')) trimmed = trimmed.slice(0, -1);
+  return trimmed.split(/(?<!\\)\|/).map((cell) => cell.replaceAll('\\|', '|').trim());
 }
 
 function isTableSeparator(line) {
@@ -216,6 +218,8 @@ export function parseColumnMarkdown(rawText, filename) {
   const updatedAt = String(meta['更新日'] || '').trim();
   const author = String(meta['書いた人'] || '').trim();
   const reviewer = String(meta['確かめた人'] || '').trim();
+  const ctaHeading = String(meta['案内見出し'] || '').trim() || DEFAULT_CTA_HEADING;
+  const ctaLead = String(meta['案内文'] || '').trim() || DEFAULT_CTA_LEAD;
   const rawSources = meta['出どころ'];
   const sources = Array.isArray(rawSources)
     ? rawSources
@@ -241,6 +245,8 @@ export function parseColumnMarkdown(rawText, filename) {
     dateModifiedIso,
     author,
     reviewer,
+    ctaHeading,
+    ctaLead,
     sources,
     bodyMarkdown: bodyWithoutH1,
     bodyHtml,

@@ -7,6 +7,8 @@
 更新日: 2026-12-08
 書いた人: 競輪ドラゴン編集部（株式会社Nextgate）
 確かめた人:
+案内見出し: もっと深く知りたい人へ
+案内文: 競輪ドラゴンでは、グランプリを走ってきたレジェンドたちと競輪を語る配信を続けています。まずは無料の公式LINEで配信の案内を受け取ってみてください。
 出どころ:
   - KEIRIN.JP（JKA） https://keirin.jp/
   - 立川競輪場「歴代優勝者 KEIRINグランプリ」 https://www.tachikawakeirin.jp/winners/gp.html

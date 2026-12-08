@@ -53,6 +53,7 @@ export function validateContent({topics,faq,archives,site,columns=[]}) {
     require(nonempty(a.title)&&date(a.publishedAt)&&https(a.videoUrl),'Archive title, date, HTTPS URL required');
     require(a.description===undefined||typeof a.description==='string','Archive description must be text');
   }
+  const stripUrls=text=>String(text||'').replace(/https?:\/\/\S+/g,'');
   const columnSlugs=new Set();
   for(const c of columns){
     const name='column '+(c.slug||c.filename);
@@ -63,8 +64,11 @@ export function validateContent({topics,faq,archives,site,columns=[]}) {
     require(date(c.fileDate),name+': filename must start with valid YYYY-MM-DD-');
     require(c.publishedAt===''||date(c.publishedAt),name+': 公開日 must be empty or YYYY-MM-DD');
     require(c.updatedAt===''||date(c.updatedAt),name+': 更新日 must be empty or YYYY-MM-DD');
+    require(!c.publishedAt||!c.updatedAt||c.updatedAt>=c.publishedAt,name+': 更新日 must not precede 公開日');
     require(nonempty(c.bodyMarkdown),name+': body is required');
-    require(!c.title.includes('予想')&&!c.description.includes('予想')&&!c.bodyMarkdown.includes('予想'),name+': forbidden word 予想 found');
+    const allText=[c.title,c.description,c.bodyMarkdown,c.ctaHeading||'',c.ctaLead||''].join('\n');
+    require(!allText.includes('予想'),name+': forbidden word 予想 found');
+    require(!/\bG(?:[123]|I{1,3})\b/.test(stripUrls(allText)),name+': race grade must use Roman numerals (GⅠ/GⅡ/GⅢ)');
   }
   if(errors.length)throw new Error(errors.join('\n'));
   return {topics:topics.length,sessions:topics.reduce((n,t)=>n+t.sessions.length,0),faq:numbers.size,archives:archives.length,columns:columns.length};

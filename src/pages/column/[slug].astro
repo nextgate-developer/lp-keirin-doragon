@@ -2,7 +2,6 @@
 import Base from '../../layouts/Base.astro';
 import KdHead from '../../components/KdHead.astro';
 import PageFooter from '../../components/PageFooter.astro';
-import FloatingRegistration from '../../components/FloatingRegistration.astro';
 import { columns, site } from '../../lib/data.mjs';
 import { loadSiteConfig, withUtm } from '../../lib/site-config.mjs';
 
@@ -22,10 +21,14 @@ const registrationHref = withUtm(siteConfig.registration || 'https://keirin-drag
   content: column.slug,
 });
 
-const organization = {
+const authorOrganization = {
   '@type': 'Organization',
   name: '競輪ドラゴン（株式会社Nextgate）',
   url: site.site,
+};
+
+const publisherOrganization = {
+  ...authorOrganization,
   logo: {
     '@type': 'ImageObject',
     url: logoUrl,
@@ -37,12 +40,12 @@ const articleJsonLd = JSON.stringify({
   '@type': 'Article',
   headline: column.title,
   description: column.description,
-  datePublished: column.datePublishedIso,
-  dateModified: column.dateModifiedIso,
+  datePublished: `${column.datePublishedIso}T00:00:00+09:00`,
+  dateModified: `${column.dateModifiedIso}T00:00:00+09:00`,
   mainEntityOfPage: canonicalUrl,
   image: ogImageUrl,
-  author: organization,
-  publisher: organization,
+  author: authorOrganization,
+  publisher: publisherOrganization,
 }).replaceAll('<', '\\u003c');
 
 const breadcrumbJsonLd = JSON.stringify({
@@ -58,13 +61,14 @@ const breadcrumbJsonLd = JSON.stringify({
 <Base
   title={`${column.title}｜競輪ドラゴン`}
   description={column.description}
-  bodyClass="column-page column-detail-page kd-page"
+  bodyClass="topics-page column-page column-detail-page kd-page"
+  ogType="article"
 >
   <KdHead slot="head"/>
   <script type="application/ld+json" slot="head" is:inline set:html={articleJsonLd}></script>
   <script type="application/ld+json" slot="head" is:inline set:html={breadcrumbJsonLd}></script>
   <a class="skip-link" href="#main-content">本文へ進む</a>
-  <div class="news-shell" data-floating-page>
+  <div class="news-shell">
     <main id="main-content">
       <nav class="breadcrumbs" aria-label="パンくず">
         <a href="/">トップ</a><span aria-hidden="true">/</span><a href="/column.html">コラム一覧</a><span aria-hidden="true">/</span><span>{column.title}</span>
@@ -82,8 +86,8 @@ const breadcrumbJsonLd = JSON.stringify({
         <div class="column-body" set:html={column.bodyHtml}></div>
 
         <section class="column-cta" aria-label="競輪ドラゴンのご案内">
-          <p class="column-cta-heading">競輪ドラゴンで、もっと深く楽しむ</p>
-          <p class="column-cta-lead">グランプリを走ってきたレジェンドたちと競輪を語る配信を続けています。まずは無料の公式LINEで配信の案内を受け取ってみてください。</p>
+          <p class="column-cta-heading">{column.ctaHeading}</p>
+          <p class="column-cta-lead">{column.ctaLead}</p>
           <div class="column-cta-buttons">
             <a class="column-cta-line" href={lineHref} data-track-placement="column_cta">公式LINEに登録する（無料）</a>
             <a
@@ -110,5 +114,4 @@ const breadcrumbJsonLd = JSON.stringify({
     </main>
     <PageFooter/>
   </div>
-  <FloatingRegistration always/>
 </Base>
