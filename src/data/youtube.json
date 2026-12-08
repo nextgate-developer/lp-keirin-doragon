@@ -1,6 +1,6 @@
 {
   "mode": "rss",
-  "snapshotDate": "2026-12-07",
+  "snapshotDate": "2026-12-08",
   "sourceUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC_O34vySXuFXrXhbSy1Z23g",
   "channelUrl": "https://www.youtube.com/@keirindragon",
   "promotion": {
@@ -11,46 +11,46 @@
   },
   "videos": [
     {
+      "id": "20CcONh-tW0",
+      "title": "芦澤大輔選手、一番熱い競輪の話はGⅠの打ち上げ「鉄は熱いうちに打て」",
+      "publishedAt": "2026-12-08T13:00:21.000Z",
+      "videoUrl": "https://www.youtube.com/shorts/20CcONh-tW0",
+      "thumbnailUrl": "https://i3.ytimg.com/vi/20CcONh-tW0/hqdefault.jpg"
+    },
+    {
+      "id": "dy2gVPj7ICk",
+      "title": "後閑信一さん、現役時代に一番つらかったこと「僕 明日 何レースですかって聞く惨めさ」",
+      "publishedAt": "2026-12-08T11:00:19.000Z",
+      "videoUrl": "https://www.youtube.com/shorts/dy2gVPj7ICk",
+      "thumbnailUrl": "https://i1.ytimg.com/vi/dy2gVPj7ICk/hqdefault.jpg"
+    },
+    {
+      "id": "Pmblhmz1JAk",
+      "title": "ガールズOGの岩崎ゆみこさん、競輪学校に入って母親に聞かれた化粧水は「え？使ってないよ」",
+      "publishedAt": "2026-12-08T09:00:39.000Z",
+      "videoUrl": "https://www.youtube.com/shorts/Pmblhmz1JAk",
+      "thumbnailUrl": "https://i1.ytimg.com/vi/Pmblhmz1JAk/hqdefault.jpg"
+    },
+    {
+      "id": "cCz0gWiPWdc",
+      "title": "【オープン記念企画 第2弾・告知】矢作芳人調教師×アジフライ777｜KEIRINグランプリの出場選手をジョッキーに例えたら？【競輪ドラゴン】",
+      "publishedAt": "2026-12-08T07:00:36.000Z",
+      "videoUrl": "https://www.youtube.com/watch?v=cCz0gWiPWdc",
+      "thumbnailUrl": "https://i4.ytimg.com/vi/cCz0gWiPWdc/hqdefault.jpg"
+    },
+    {
+      "id": "PNMYHY6Et5g",
+      "title": "後閑信一さん、平原康多さんとイニシャルDの山を毎日登った練習「お前 何しに来たの？」",
+      "publishedAt": "2026-12-08T07:00:02.000Z",
+      "videoUrl": "https://www.youtube.com/shorts/PNMYHY6Et5g",
+      "thumbnailUrl": "https://i1.ytimg.com/vi/PNMYHY6Et5g/hqdefault.jpg"
+    },
+    {
       "id": "9_MWILigkO0",
       "title": "三宅伸さん、自分のショートを見て気になったのは岡山弁「小生意気に聞こえないですか？」",
       "publishedAt": "2026-12-07T11:00:09.000Z",
       "videoUrl": "https://www.youtube.com/shorts/9_MWILigkO0",
       "thumbnailUrl": "https://i2.ytimg.com/vi/9_MWILigkO0/hqdefault.jpg"
-    },
-    {
-      "id": "xMqnXlT48Rs",
-      "title": "後閑信一さん、20歳下の後輩とうまく話すには「20個とか離れてるっていう感覚がダメ」",
-      "publishedAt": "2026-12-07T09:00:32.000Z",
-      "videoUrl": "https://www.youtube.com/shorts/xMqnXlT48Rs",
-      "thumbnailUrl": "https://i1.ytimg.com/vi/xMqnXlT48Rs/hqdefault.jpg"
-    },
-    {
-      "id": "3a7timdeKXQ",
-      "title": "平原康多さん、入院中に見えた配信の姿は「水素吸ってるだけです」 選手の時から使う30万の機械",
-      "publishedAt": "2026-12-07T07:00:39.000Z",
-      "videoUrl": "https://www.youtube.com/shorts/3a7timdeKXQ",
-      "thumbnailUrl": "https://i4.ytimg.com/vi/3a7timdeKXQ/hqdefault.jpg"
-    },
-    {
-      "id": "6QFxVh8V_IE",
-      "title": "後閑信一さん、スマホは今もiPhone X「誰からも電話かかってこないの」",
-      "publishedAt": "2026-12-06T11:00:32.000Z",
-      "videoUrl": "https://www.youtube.com/shorts/6QFxVh8V_IE",
-      "thumbnailUrl": "https://i3.ytimg.com/vi/6QFxVh8V_IE/hqdefault.jpg"
-    },
-    {
-      "id": "C73XoiV2QRY",
-      "title": "芦澤大輔選手とこうちゃんの出会いは20年前「親友という括りでいいと思います」",
-      "publishedAt": "2026-12-06T09:00:13.000Z",
-      "videoUrl": "https://www.youtube.com/shorts/C73XoiV2QRY",
-      "thumbnailUrl": "https://i4.ytimg.com/vi/C73XoiV2QRY/hqdefault.jpg"
-    },
-    {
-      "id": "DvQDOSdVdVA",
-      "title": "三宅伸さん、35年変えていないドコモの番号 当時の携帯は「保証金で10万円払うんですよ」",
-      "publishedAt": "2026-12-06T07:00:19.000Z",
-      "videoUrl": "https://www.youtube.com/shorts/DvQDOSdVdVA",
-      "thumbnailUrl": "https://i1.ytimg.com/vi/DvQDOSdVdVA/hqdefault.jpg"
     }
   ]
 }
