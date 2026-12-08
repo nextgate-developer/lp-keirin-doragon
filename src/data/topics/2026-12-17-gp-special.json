@@ -1,0 +1,26 @@
+{
+  "slug": "2026-12-17-gp-special",
+  "title": "GP直前スペシャル配信",
+  "category": "配信予定",
+  "grade": "GP",
+  "venue": "いわき平",
+  "featuredOrder": 10,
+  "tentative": false,
+  "note": "吉田拓矢選手は21:00ごろ登場。20:45〜21:15ごろはYouTubeで第一部を無料配信します。",
+  "facts": [
+    {
+      "label": "KEIRINグランプリ2026",
+      "value": "12/30（水）いわき平"
+    }
+  ],
+  "sessions": [
+    {
+      "startsAt": "2026-12-17T20:45:00+09:00",
+      "endsAt": "2026-12-17T22:00:00+09:00",
+      "approximate": false,
+      "stage": "GP直前スペシャル配信",
+      "target": "KEIRINグランプリ（12/30）",
+      "guest": "吉田拓矢"
+    }
+  ]
+}
