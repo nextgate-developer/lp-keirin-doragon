@@ -1,4 +1,4 @@
-export function validateContent({topics,faq,archives,site}) {
+export function validateContent({topics,faq,archives,site,columns=[]}) {
   const errors=[];
   const require=(condition,message)=>{if(!condition)errors.push(message);};
   const nonempty=value=>typeof value==='string' && value.trim().length>0;
@@ -53,6 +53,19 @@ export function validateContent({topics,faq,archives,site}) {
     require(nonempty(a.title)&&date(a.publishedAt)&&https(a.videoUrl),'Archive title, date, HTTPS URL required');
     require(a.description===undefined||typeof a.description==='string','Archive description must be text');
   }
+  const columnSlugs=new Set();
+  for(const c of columns){
+    const name='column '+(c.slug||c.filename);
+    require(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(c.slug),name+': invalid slug');
+    require(!columnSlugs.has(c.slug),name+': duplicate slug');columnSlugs.add(c.slug);
+    require(c.kind==='出来事'||c.kind==='データ',name+': 種類 must be 出来事 or データ');
+    require(nonempty(c.title)&&nonempty(c.description)&&nonempty(c.author),name+': 題, 説明文, 書いた人 are required');
+    require(date(c.fileDate),name+': filename must start with valid YYYY-MM-DD-');
+    require(c.publishedAt===''||date(c.publishedAt),name+': 公開日 must be empty or YYYY-MM-DD');
+    require(c.updatedAt===''||date(c.updatedAt),name+': 更新日 must be empty or YYYY-MM-DD');
+    require(nonempty(c.bodyMarkdown),name+': body is required');
+    require(!c.title.includes('予想')&&!c.description.includes('予想')&&!c.bodyMarkdown.includes('予想'),name+': forbidden word 予想 found');
+  }
   if(errors.length)throw new Error(errors.join('\n'));
-  return {topics:topics.length,sessions:topics.reduce((n,t)=>n+t.sessions.length,0),faq:numbers.size,archives:archives.length};
+  return {topics:topics.length,sessions:topics.reduce((n,t)=>n+t.sessions.length,0),faq:numbers.size,archives:archives.length,columns:columns.length};
 }

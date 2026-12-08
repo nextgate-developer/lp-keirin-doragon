@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import KdHead from '../components/KdHead.astro';
+import PageFooter from '../components/PageFooter.astro';
+import FloatingRegistration from '../components/FloatingRegistration.astro';
+import { newsColumns, dataColumns } from '../lib/data.mjs';
+---
+<Base
+  title="競輪コラム一覧｜競輪ドラゴン"
+  description="競輪の出来事や独自データを分かりやすくまとめた競輪ドラゴンの無料コラム一覧です。"
+  bodyClass="column-page kd-page"
+>
+  <KdHead slot="head"/>
+  <a class="skip-link" href="#main-content">本文へ進む</a>
+  <div class="news-shell" data-floating-page>
+    <main id="main-content">
+      <nav class="breadcrumbs" aria-label="パンくず">
+        <a href="/">トップ</a><span aria-hidden="true">/</span><span>コラム一覧</span>
+      </nav>
+      <div class="news-title">
+        <p class="eyebrow">COLUMN</p>
+        <h1>競輪コラム</h1>
+        <p>競輪の話題や、編集部が独自に集計したデータ記事をまとめています。</p>
+      </div>
+
+      <div class="column-list-wrap">
+        {newsColumns.length > 0 && (
+          <section class="column-news-section" aria-labelledby="column-news-heading">
+            <h2 id="column-news-heading" class="column-section-heading">新着・出来事</h2>
+            <ul class="column-news-list">
+              {newsColumns.map((col) => (
+                <li class="column-card" data-column-card={col.slug} data-column-kind={col.kind}>
+                  <a href={`/column/${col.slug}.html`}>
+                    <div class="column-card-meta">
+                      <span class="column-kind-badge">{col.kind}</span>
+                      {col.datePublishedIso && <time datetime={col.datePublishedIso}>{col.datePublishedIso}</time>}
+                    </div>
+                    <h3>{col.title}</h3>
+                    <p>{col.description}</p>
+                    <span class="column-card-more">記事を読む →</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {dataColumns.length > 0 && (
+          <section class="column-data-section" aria-labelledby="column-data-heading">
+            <h2 id="column-data-heading" class="column-data-heading">データで見る競輪</h2>
+            <ul class="column-data-list">
+              {dataColumns.map((col) => (
+                <li data-column-card={col.slug} data-column-kind={col.kind}>
+                  <a href={`/column/${col.slug}.html`}>
+                    <span class="column-data-title">{col.title}</span>
+                    {col.dateModifiedIso && <time datetime={col.dateModifiedIso}>更新 {col.dateModifiedIso}</time>}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </div>
+    </main>
+    <PageFooter/>
+  </div>
+  <FloatingRegistration always/>
+</Base>

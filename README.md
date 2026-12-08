@@ -42,6 +42,7 @@ npm run preview
 |変更対象|編集箇所|
 |---|---|
 |配信日程・出演者・大会情報|`src/data/topics/*.json`（大会ごとに1ファイル）|
+|記事（コラム）|`src/data/columns/<日付>-<短い英字>.md`（1記事1ファイル。先頭に `種類: 出来事` または `種類: データ`、題・説明文・公開日・更新日・書いた人・確かめた人・出どころ。一覧は `src/pages/column.astro`、記事は `src/pages/column/[slug].astro`、トップの出来事枠は `src/components/ColumnTeasers.astro`）|
 |FAQ|`src/data/faq.json`|
 |公開動画アーカイブ|`src/data/archives.json`|
 |サイトの基本メタ情報・JavaScript無効時のトップTopic見出し|`src/data/site.json`|

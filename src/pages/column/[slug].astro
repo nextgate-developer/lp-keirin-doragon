@@ -1,0 +1,114 @@
+---
+import Base from '../../layouts/Base.astro';
+import KdHead from '../../components/KdHead.astro';
+import PageFooter from '../../components/PageFooter.astro';
+import FloatingRegistration from '../../components/FloatingRegistration.astro';
+import { columns, site } from '../../lib/data.mjs';
+import { loadSiteConfig, withUtm } from '../../lib/site-config.mjs';
+
+export function getStaticPaths() {
+  return columns.map((column) => ({ params: { slug: column.slug }, props: { column } }));
+}
+
+const { column } = Astro.props;
+const siteConfig = loadSiteConfig();
+const canonicalUrl = new URL(`/column/${column.slug}.html`, site.site).href;
+const listUrl = new URL('/column.html', site.site).href;
+const ogImageUrl = new URL(site.ogImage, site.site).href;
+const logoUrl = new URL('/assets/images/brand-logo-final-0929-640.1ed54c38f5ff.webp', site.site).href;
+const lineHref = withUtm('/line.html', { source: 'column', content: column.slug });
+const registrationHref = withUtm(siteConfig.registration || 'https://keirin-dragon.com/', {
+  source: 'column',
+  content: column.slug,
+});
+
+const organization = {
+  '@type': 'Organization',
+  name: '競輪ドラゴン（株式会社Nextgate）',
+  url: site.site,
+  logo: {
+    '@type': 'ImageObject',
+    url: logoUrl,
+  },
+};
+
+const articleJsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: column.title,
+  description: column.description,
+  datePublished: column.datePublishedIso,
+  dateModified: column.dateModifiedIso,
+  mainEntityOfPage: canonicalUrl,
+  image: ogImageUrl,
+  author: organization,
+  publisher: organization,
+}).replaceAll('<', '\\u003c');
+
+const breadcrumbJsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'トップ', item: new URL('/', site.site).href },
+    { '@type': 'ListItem', position: 2, name: 'コラム一覧', item: listUrl },
+    { '@type': 'ListItem', position: 3, name: column.title, item: canonicalUrl },
+  ],
+}).replaceAll('<', '\\u003c');
+---
+<Base
+  title={`${column.title}｜競輪ドラゴン`}
+  description={column.description}
+  bodyClass="column-page column-detail-page kd-page"
+>
+  <KdHead slot="head"/>
+  <script type="application/ld+json" slot="head" is:inline set:html={articleJsonLd}></script>
+  <script type="application/ld+json" slot="head" is:inline set:html={breadcrumbJsonLd}></script>
+  <a class="skip-link" href="#main-content">本文へ進む</a>
+  <div class="news-shell" data-floating-page>
+    <main id="main-content">
+      <nav class="breadcrumbs" aria-label="パンくず">
+        <a href="/">トップ</a><span aria-hidden="true">/</span><a href="/column.html">コラム一覧</a><span aria-hidden="true">/</span><span>{column.title}</span>
+      </nav>
+      <article class="column-article">
+        <header class="column-article-header">
+          <div class="topic-meta">
+            <span class="category">{column.kind}</span>
+            {column.publishedAt && <span>公開 {column.publishedAt}</span>}
+            {column.updatedAt && <span>更新 {column.updatedAt}</span>}
+          </div>
+          <h1>{column.title}</h1>
+        </header>
+
+        <div class="column-body" set:html={column.bodyHtml}></div>
+
+        <section class="column-cta" aria-label="競輪ドラゴンのご案内">
+          <p class="column-cta-heading">競輪ドラゴンで、もっと深く楽しむ</p>
+          <p class="column-cta-lead">グランプリを走ってきたレジェンドたちと競輪を語る配信を続けています。まずは無料の公式LINEで配信の案内を受け取ってみてください。</p>
+          <div class="column-cta-buttons">
+            <a class="column-cta-line" href={lineHref} data-track-placement="column_cta">公式LINEに登録する（無料）</a>
+            <a
+              class="column-cta-register"
+              href={registrationHref}
+              data-link="registration"
+              data-utm-source="column"
+              data-utm-content={column.slug}
+              data-track-placement="column_cta"
+            >会員登録はこちら</a>
+          </div>
+          <p class="column-age-note">車券の購入は20歳から。</p>
+        </section>
+
+        <dl class="column-meta-footer" aria-label="記事の情報">
+          <div><dt>書いた人</dt><dd>{column.author}</dd></div>
+          <div><dt>確かめた人</dt><dd>{column.reviewer || '—'}</dd></div>
+          <div><dt>公開日</dt><dd>{column.publishedAt || '—'}</dd></div>
+          <div><dt>更新日</dt><dd>{column.updatedAt || '—'}</dd></div>
+        </dl>
+
+        <a class="back-to-list" href="/column.html">← コラム一覧へ戻る</a>
+      </article>
+    </main>
+    <PageFooter/>
+  </div>
+  <FloatingRegistration always/>
+</Base>

@@ -1,0 +1,30 @@
+---
+const { columns = [] } = Astro.props;
+---
+{columns.length > 0 && (
+  <section class="home-columns section" id="columns" aria-labelledby="home-columns-heading">
+    <div class="home-columns-panel">
+      <div class="home-columns-head">
+        <p class="home-columns-eyebrow">COLUMN</p>
+        <h2 id="home-columns-heading">競輪コラム</h2>
+      </div>
+      <ul class="home-columns-list">
+        {columns.map((col) => (
+          <li class="home-column-card" data-home-column={col.slug}>
+            <a href={`/column/${col.slug}.html`}>
+              <span class="home-column-meta">
+                <span class="home-column-kind">{col.kind}</span>
+                {col.datePublishedIso && <time datetime={col.datePublishedIso}>{col.datePublishedIso}</time>}
+              </span>
+              <span class="home-column-title">{col.title}</span>
+              <span class="home-column-desc">{col.description}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="home-columns-action">
+        <a class="home-columns-more" href="/column.html">コラム一覧を見る</a>
+      </div>
+    </div>
+  </section>
+)}

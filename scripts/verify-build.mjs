@@ -2,9 +2,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import { load } from 'cheerio';
-import { topics,faq,site,featured } from '../src/lib/data-node.mjs';
+import { topics,faq,site,featured,columns,newsColumns,dataColumns } from '../src/lib/data-node.mjs';
 import { displayTime,sessionDay,allSessions } from '../src/lib/schedule.mjs';
-const routes=['index.html','topics.html','faq.html','archives.html',...topics.map(t=>'topics/'+t.slug+'.html')];
+const routes=['index.html','topics.html','faq.html','archives.html','column.html',...topics.map(t=>'topics/'+t.slug+'.html'),...columns.map(c=>'column/'+c.slug+'.html')];
 {const vg=fs.readFileSync('dist/viewing-guide.html','utf8');assert.ok(vg.includes('https://keirin-dragon.com/')&&vg.includes('noindex'),'viewing-guide.html must forward to the site');}
 for(const route of routes){
   const html=fs.readFileSync('dist/'+route,'utf8'),$=load(html);
@@ -51,6 +51,48 @@ for(const topic of topics){
 }
 assert.equal(load(fs.readFileSync('dist/faq.html','utf8'))('.faq-item').length,faq.reduce((n,g)=>n+g.questions.length,0));
 assert.equal((fs.readFileSync('dist/sitemap.xml','utf8').match(/<loc>/g)||[]).length,routes.length);
+const sitemapXml=fs.readFileSync('dist/sitemap.xml','utf8');
+assert.ok(sitemapXml.includes('<loc>'+new URL('/column.html',site.site).href+'</loc>'),'sitemap missing /column.html');
+// トップの Organization JSON-LD（1回だけ）
+const homeJsonLd=home('script[type="application/ld+json"]').toArray().map(el=>JSON.parse(home(el).text()));
+const orgLd=homeJsonLd.filter(x=>x['@type']==='Organization');
+assert.equal(orgLd.length,1,'index.html must include Organization JSON-LD once');
+assert.ok(orgLd[0].name&&orgLd[0].logo&&Array.isArray(orgLd[0].sameAs)&&orgLd[0].sameAs.length>=3,'Organization JSON-LD incomplete');
+// トップには「出来事」だけ表示し、「データ」は出さない
+for(const c of dataColumns)assert.equal(home(`[data-home-column="${c.slug}"]`).length,0,`data column ${c.slug} must not appear on homepage`);
+for(const c of newsColumns.slice(0,3))assert.equal(home(`[data-home-column="${c.slug}"]`).length,1,`news column ${c.slug} missing on homepage`);
+// コラム一覧と各記事ページの検査
+const colList=load(fs.readFileSync('dist/column.html','utf8'));
+assert.equal(colList('meta[name="robots"]').length,0,'column.html must not be noindex');
+for(const c of columns){
+  const colPath='dist/column/'+c.slug+'.html';
+  const colHtml=fs.readFileSync(colPath,'utf8');
+  const col=load(colHtml);
+  assert.equal(col('meta[name="robots"]').length,0,`${c.slug} must not be noindex`);
+  const lds=col('script[type="application/ld+json"]').toArray().map(el=>JSON.parse(col(el).text()));
+  const articleLd=lds.find(x=>x['@type']==='Article');
+  const crumbLd=lds.find(x=>x['@type']==='BreadcrumbList');
+  assert.ok(articleLd,`${c.slug}: Article JSON-LD missing`);
+  assert.equal(articleLd.headline,c.title);
+  assert.ok(articleLd.datePublished&&articleLd.dateModified&&articleLd.image,`${c.slug}: Article dates/image missing`);
+  assert.equal(articleLd.author?.['@type'],'Organization');
+  assert.equal(articleLd.publisher?.['@type'],'Organization');
+  assert.ok(crumbLd&&crumbLd.itemListElement?.length===3,`${c.slug}: BreadcrumbList JSON-LD missing`);
+  assert.ok(!lds.some(x=>x['@type']==='FAQPage'),`${c.slug}: FAQPage JSON-LD must not be included`);
+  const expectedLoc=new URL(`/column/${c.slug}.html`,site.site).href;
+  assert.ok(sitemapXml.includes(`<loc>${expectedLoc}</loc><lastmod>${c.dateModifiedIso}</lastmod>`),`sitemap missing ${c.slug} with lastmod`);
+  const lineBtn=col('.column-cta-line').attr('href')||'';
+  const regBtn=col('.column-cta-register').attr('href')||'';
+  assert.equal(lineBtn,`/line.html?utm_source=column&utm_content=${c.slug}`,`${c.slug}: LINE CTA UTM mismatch`);
+  assert.ok(regBtn.includes('utm_source=column')&&regBtn.includes(`utm_content=${c.slug}`),`${c.slug}: registration CTA UTM missing`);
+  assert.ok(!col('.column-article').text().includes('予想'),`${c.slug}: forbidden word 予想 found in rendered article`);
+  assert.ok(col('.column-meta-footer').text().includes('書いた人')&&col('.column-meta-footer').text().includes('確かめた人'),`${c.slug}: author/reviewer meta missing`);
+  if(c.kind==='データ'){
+    assert.equal(colList(`.column-data-section [data-column-card="${c.slug}"]`).length,1,`data column ${c.slug} must be in column-data-section`);
+  }else{
+    assert.equal(colList(`.column-news-section [data-column-card="${c.slug}"]`).length,1,`news column ${c.slug} must be in column-news-section`);
+  }
+}
 assert.equal(load(fs.readFileSync('dist/archives.html','utf8'))('.archive-grid').length,1);
 assert.equal(load(fs.readFileSync('dist/404.html','utf8'))('meta[name="robots"]').attr('content'),'noindex,follow');
 // 公式LINEへの中継ページ（X広告用）：検索に出さず、サイトマップに載せず、2つのボタンを別々に数える

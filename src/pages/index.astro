@@ -2,38 +2,63 @@
 import Base from '../layouts/Base.astro';
 import KdHead from '../components/KdHead.astro';
 import TopicTeasers from '../components/TopicTeasers.astro';
+import ColumnTeasers from '../components/ColumnTeasers.astro';
 import FloatingRegistration from '../components/FloatingRegistration.astro';
 import LiveClipsPreview from '../components/LiveClipsPreview.astro';
 import PromoVideoPreview from '../components/PromoVideoPreview.astro';
-import { site,topics as allTopics } from '../lib/data.mjs';
+import { site, topics as allTopics, newsColumns } from '../lib/data.mjs';
+import { loadSiteConfig } from '../lib/site-config.mjs';
 import '../styles/home-2026-11.css';
 import hero from '../fragments/home-hero.html?raw';
 import topics from '../fragments/home-topics.html?raw';
-const sections=import.meta.glob('../fragments/home-*.html',{query:'?raw',import:'default',eager:true});
-const heading=`<span class="topic-heading-full">${site.topicsHeading.full}</span><span class="topic-heading-mobile">${site.topicsHeading.mobile}</span>`;
+const sections = import.meta.glob('../fragments/home-*.html', { query: '?raw', import: 'default', eager: true });
+const heading = `<span class="topic-heading-full">${site.topicsHeading.full}</span><span class="topic-heading-mobile">${site.topicsHeading.mobile}</span>`;
 // トップのお知らせカード（home-special.html）は data-show-until を過ぎてからのビルドでは出さない（開いたままの画面は scripts/home-special.js が隠す）
-const special=sections['../fragments/home-special.html']||'';
-const specialUntil=special.match(/data-show-until="([^"]+)"/)?.[1];
-const showSpecial=Boolean(special)&&!(specialUntil&&Date.now()>=Date.parse(specialUntil));
-const [before,after]=topics.replace('<!-- TOPICS_HEADING -->',heading).split('<!-- TOPIC_TEASERS -->');
-const topicNames=JSON.stringify(Object.fromEntries(allTopics.map(topic=>[
-  `/topics/${topic.slug}.html`,
-  {full:topic.teaserTitle||`${topic.grade} ${topic.title}`,mobile:topic.shortTitle||topic.teaserTitle||`${topic.grade} ${topic.title}`},
-]))).replaceAll('<','\\u003c');
+const special = sections['../fragments/home-special.html'] || '';
+const specialUntil = special.match(/data-show-until="([^"]+)"/)?.[1];
+const showSpecial = Boolean(special) && !(specialUntil && Date.now() >= Date.parse(specialUntil));
+const [before, after] = topics.replace('<!-- TOPICS_HEADING -->', heading).split('<!-- TOPIC_TEASERS -->');
+const topicNames = JSON.stringify(
+  Object.fromEntries(
+    allTopics.map((topic) => [
+      `/topics/${topic.slug}.html`,
+      {
+        full: topic.teaserTitle || `${topic.grade} ${topic.title}`,
+        mobile: topic.shortTitle || topic.teaserTitle || `${topic.grade} ${topic.title}`,
+      },
+    ])
+  )
+).replaceAll('<', '\\u003c');
+
+const siteConfig = loadSiteConfig();
+const sameAs = [siteConfig.x, siteConfig.youtube, siteConfig.line].filter(
+  (u) => typeof u === 'string' && /^https:\/\//i.test(u)
+);
+const organizationJsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: '競輪ドラゴン（株式会社Nextgate）',
+  url: site.site,
+  logo: new URL('/assets/images/brand-logo-final-0929-640.1ed54c38f5ff.webp', site.site).href,
+  sameAs,
+}).replaceAll('<', '\\u003c');
 ---
 <Base bodyClass="kd-top">
   <KdHead slot="head"/>
+  <script type="application/ld+json" slot="head" is:inline set:html={organizationJsonLd}></script>
   <div class="kd-asset-bg-sky-background lp-canvas">
     <a class="skip-link" href="#about">サービス紹介へ進む</a>
     <main class="lp" id="top">
       <Fragment set:html={hero}/>
-      {showSpecial&&<Fragment set:html={special}/>}
+      {showSpecial && <Fragment set:html={special}/>}
       <PromoVideoPreview/>
       <Fragment set:html={before}/><TopicTeasers/><Fragment set:html={after}/>
       <script id="kd-home-topics-data" type="application/json" is:inline set:html={topicNames}></script>
-      {['about','live'].map(name=><Fragment set:html={sections[`../fragments/home-${name}.html`]}/>)}
+      {['about', 'live'].map((name) => <Fragment set:html={sections[`../fragments/home-${name}.html`]}/>)}
       <LiveClipsPreview/>
-      {['contents','people','registration','footer'].map(name=><Fragment set:html={sections[`../fragments/home-${name}.html`]}/>)}
+      <Fragment set:html={sections['../fragments/home-contents.html']}/>
+      <ColumnTeasers columns={newsColumns.slice(0, 3)}/>
+      {['people', 'registration', 'footer'].map((name) => <Fragment set:html={sections[`../fragments/home-${name}.html`]}/>)}
     </main>
     <FloatingRegistration/>
   </div>

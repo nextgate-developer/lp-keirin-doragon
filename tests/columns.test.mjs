@@ -1,0 +1,75 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { parseColumnMarkdown, renderMarkdown } from '../src/lib/columns.mjs';
+import { withUtm } from '../src/lib/site-config.mjs';
+import { validateContent } from '../src/lib/validation.mjs';
+import { site, topics, faq, archives, columns } from '../src/lib/data-node.mjs';
+
+test('parseColumnMarkdown parses frontmatter, tables, and answer callout', () => {
+  const md = [
+    '---',
+    '種類: データ',
+    '題: テスト記事',
+    '説明文: テストの説明です。',
+    '狙う言葉: 競輪 テスト',
+    '公開日:',
+    '更新日: 2026-12-08',
+    '書いた人: 競輪ドラゴン編集部（株式会社Nextgate）',
+    '確かめた人:',
+    '出どころ:',
+    '  - KEIRIN.JP https://keirin.jp/',
+    '---',
+    '',
+    '# テスト記事',
+    '',
+    '**この記事の答え**',
+    '最初の答えです。',
+    '',
+    '| 地区 | 回数 |',
+    '|---|---|',
+    '| 中部 | 9 |',
+  ].join('\n');
+
+  const parsed = parseColumnMarkdown(md, '2026-12-08-sample-slug.md');
+  assert.equal(parsed.slug, 'sample-slug');
+  assert.equal(parsed.kind, 'データ');
+  assert.equal(parsed.publishedAt, '');
+  assert.equal(parsed.updatedAt, '2026-12-08');
+  assert.equal(parsed.dateModifiedIso, '2026-12-08');
+  assert.ok(parsed.bodyHtml.includes('class="column-answer"'));
+  assert.ok(parsed.bodyHtml.includes('class="column-table-wrap"'));
+  assert.ok(parsed.bodyHtml.includes('<table class="column-table">'));
+  assert.ok(!parsed.bodyHtml.includes('<h1>'));
+});
+
+test('renderMarkdown auto-links https URLs safely and escapes raw HTML', () => {
+  const html = renderMarkdown('公式 https://keirin.jp/ と <script>alert(1)</script>');
+  assert.ok(html.includes('<a href="https://keirin.jp/" target="_blank" rel="noopener noreferrer">https://keirin.jp/</a>'));
+  assert.ok(!html.includes('<script>'));
+});
+
+test('withUtm appends utm_source and utm_content for relative and absolute URLs', () => {
+  assert.equal(withUtm('/line.html', { source: 'column', content: 'gp-winners' }), '/line.html?utm_source=column&utm_content=gp-winners');
+  assert.equal(
+    withUtm('https://keirin-dragon.com/', { source: 'column', content: 'gp-winners' }),
+    'https://keirin-dragon.com/?utm_source=column&utm_content=gp-winners'
+  );
+});
+
+test('validateContent rejects forbidden word 予想 in columns', () => {
+  const bad = parseColumnMarkdown(
+    '---\n種類: データ\n題: テスト\n説明文: 説明\n公開日:\n更新日: 2026-12-08\n書いた人: 編集部\n確かめた人:\n---\n\nこれは予想の記事です。',
+    '2026-12-08-bad.md'
+  );
+  assert.throws(() => validateContent({ site, topics, faq, archives, columns: [bad] }), /forbidden word 予想/);
+});
+
+test('loaded D1 column gp-winners passes validation without forbidden words', () => {
+  const d1 = columns.find((c) => c.slug === 'gp-winners');
+  assert.ok(d1, 'gp-winners column must exist');
+  assert.equal(d1.kind, 'データ');
+  assert.equal(d1.publishedAt, '');
+  assert.equal(d1.reviewer, '');
+  assert.ok(!d1.bodyMarkdown.includes('歴代の優勝者の一覧'));
+  assert.ok(!d1.bodyMarkdown.includes('予想'));
+});

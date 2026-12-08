@@ -21,7 +21,7 @@ const server=http.createServer((req,res)=>{
 });
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const base='http://127.0.0.1:'+server.address().port;
-const browser=await chromium.launch();
+const browser=await chromium.launch().catch(()=>chromium.launch({channel:'chrome'}));
 fs.mkdirSync('test-results',{recursive:true});
 try{
   for(const width of [320,375,393]){
@@ -157,6 +157,20 @@ try{
     await page.locator('#faq-q-22 summary').click();
     assert.ok((await page.locator('#faq-q-22').textContent()).includes('American Express'));
     await page.screenshot({path:`test-results/faq-${width}.png`,fullPage:true});
+    await open('/column.html');await checkWidth();
+    await page.screenshot({path:`test-results/column-list-${width}.png`,fullPage:true});
+    await open('/column/gp-winners.html');await checkWidth();
+    assert.equal(await page.locator('.column-cta-line').getAttribute('href'),'/line.html?utm_source=column&utm_content=gp-winners');
+    assert.equal(await page.locator('.column-cta-register').getAttribute('href'),'https://keirin-dragon.com/?utm_source=column&utm_content=gp-winners');
+    await page.screenshot({path:`test-results/column-gp-winners-${width}.png`,fullPage:true});
+    if(width===390){
+      await page.evaluate(()=>window.scrollTo(0,0));
+      await page.screenshot({path:'test-results/column-gp-winners-390-top.png'});
+      await page.locator('.column-table-wrap').first().scrollIntoViewIfNeeded();
+      await page.screenshot({path:'test-results/column-gp-winners-390-table.png'});
+      await page.locator('.column-cta').scrollIntoViewIfNeeded();
+      await page.screenshot({path:'test-results/column-gp-winners-390-cta.png'});
+    }
     for(const route of ['/archives.html']){
       await open(route);await checkWidth();
       if(route==='/archives.html'){

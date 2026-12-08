@@ -26,6 +26,14 @@
       let destination = safeURL(configured);
       if (key === 'support' && (!destination || !/^https:\/\//i.test(destination))) destination = null;
       if (destination) {
+        if ((link.dataset.utmSource || link.dataset.utmContent) && /^https:\/\//i.test(destination)) {
+          try {
+            const u = new URL(destination);
+            if (link.dataset.utmSource) u.searchParams.set('utm_source', link.dataset.utmSource);
+            if (link.dataset.utmContent) u.searchParams.set('utm_content', link.dataset.utmContent);
+            destination = u.href;
+          } catch (_) {}
+        }
         link.removeAttribute('data-coming-soon');
         link.removeAttribute('aria-haspopup');
         link.removeAttribute('aria-controls');
