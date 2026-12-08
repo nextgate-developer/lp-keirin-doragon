@@ -1,29 +1,19 @@
-<aside class="kd-special" id="special" aria-labelledby="special-title" data-show-until="2026-11-16T22:00:00+09:00" data-track-placement="special_broadcast">
+<aside class="kd-special" id="special" aria-labelledby="special-title" data-show-until="2026-12-15T00:00:00+09:00" data-track-placement="special_offkai">
     <!-- トップのお知らせカード（最初の画面のすぐ下）。見た目は src/styles/home-2026-11.css の「お知らせカード」。
          data-show-until の日時を過ぎると出なくなる（ビルドでは index.astro、開いたままの画面では scripts/home-special.js）。
          次のお知らせは、このファイルの文と data-show-until を書き換える。配信の回そのものは topics/*.json にも入れる。
-         ふだん出演者の顔写真は置かないが、11/16の回だけ社長の判断でゲストの写真を入れた（assets/images/rd/special-1116-sato-*.webp）。
-         次のお知らせでは .kd-special-photo の img を外す（写真なしでも組みは崩れない） -->
+         12/16 オフ会：申し込みは12/14まで。公式LINEを友だち追加すると案内のカードが届く（行き先は site-config の events と同じ中継ページ）。
+         場所・参加費は決まっている事実でもLPには書かない（12/8） -->
     <div class="kd-special-card">
       <div class="kd-special-head">
         <div class="kd-special-lead">
-          <h2 class="kd-special-title" id="special-title"><span>競輪祭G<span class="kd-special-roman">Ⅰ</span>前々検日</span><span>スペシャル配信決定！</span></h2>
+          <h2 class="kd-special-title" id="special-title"><span>競輪ドラゴン</span><span>オフ会を開きます！</span></h2>
         </div>
-        <!-- 慎太郎さんの吹き出し（石田さん 11/14「名前の空いたスペースに慎太郎さんから吹き出しつけて「ガハハ！」。淡泊にならないように」「ガハハはLPによくあるフォントで良い」） -->
-        <p class="kd-special-bubble" aria-hidden="true"><svg viewBox="0 0 230 112" preserveAspectRatio="none"><path d="M96.0 8.0 L108.8 18.6 L127.5 11.0 L132.8 23.4 L155.1 19.7 L152.4 32.3 L175.7 33.0 L165.2 44.3 L224.0 44.0 L169.6 58.0 L186.6 66.7 L165.2 71.7 L175.7 83.0 L152.4 83.7 L155.1 96.3 L132.8 92.6 L127.5 105.0 L108.8 97.4 L96.0 108.0 L83.2 97.4 L64.5 105.0 L59.2 92.6 L36.9 96.3 L39.6 83.7 L16.3 83.0 L26.8 71.7 L5.4 66.7 L22.4 58.0 L5.4 49.3 L26.8 44.3 L16.3 33.0 L39.6 32.3 L36.9 19.7 L59.2 23.4 L64.5 11.0 L83.2 18.6 Z"/></svg><span>ガハハ！</span></p>
-        <img class="kd-special-photo" src="/assets/images/rd/special-1116-sato-720.webp" srcset="/assets/images/rd/special-1116-sato-360.webp 360w, /assets/images/rd/special-1116-sato-720.webp 720w" sizes="(min-width:600px) 310px, 68vw" width="720" height="846" alt="拳を握ってガッツポーズをする佐藤慎太郎選手" loading="lazy" decoding="async">
-        <!-- 名前は左下に大きく（石田さん 11/14「名前デカく、金、赤などでゴージャスな…位置は左下に」「「現役選手が初登場！」の文字を追加」、11/15 色は「案1」）。
-             縁は3枚の同じ文字を重ねて作る（黒の太い縁→金の縁→赤い字）。読み上げはいちばん上の1枚だけ -->
-        <p class="kd-special-guest"><span class="kd-special-debut">現役選手が初登場！</span><span class="kd-special-name"><span class="kd-sn kd-sn-ink" aria-hidden="true">佐藤慎太郎<small>選手</small></span><span class="kd-sn kd-sn-red" aria-hidden="true">佐藤慎太郎<small>選手</small></span><span class="kd-sn kd-sn-gold">佐藤慎太郎<small>選手</small></span></span></p>
       </div>
       <div class="kd-special-body">
-        <p class="kd-special-when"><time datetime="2026-11-16T21:00+09:00"><span class="kd-special-day">11/16</span><span class="kd-special-dow">月</span><span class="kd-special-time">21:00〜22:00</span></time></p>
-        <p class="kd-special-catch"><span>現役レジェンド</span><span><mark>佐藤慎太郎</mark>選手が<mark>登場</mark></span><span>直接話せるチャンス！</span></p>
-        <!-- YouTubeの第一部（石田さん 11/15「すべて『YouTubeで第一部を無料配信！』に」「視覚に入る順番は『YouTube』→『無料配信』→『第一部』」）。
-             data-link を付けると site-config の youtube（チャンネル）に置き換わるので付けない。11/16が終わったらカードごと消える -->
-        <a class="kd-special-yt" href="https://www.youtube.com/live/UmRQVmHDWZA" data-track-video-action="external" data-track-video-id="UmRQVmHDWZA" data-track-video-kind="youtube_video" data-track-video-title="11/16 佐藤慎太郎選手スペシャル配信" data-track-placement="special_broadcast_youtube"><b>YouTube</b><span>で</span><em>第一部</em><span>を</span><mark>無料配信</mark><span>！</span></a>
-        <a class="kd-special-cta" data-link="line" aria-label="公式LINEから参加する" role="button" tabindex="0" data-coming-soon="line" aria-haspopup="dialog" aria-controls="coming-soon-dialog">公式LINEから参加する</a>
-        <p class="kd-special-note">Zoomのリンクは公式LINEに届きます<br><strong><time datetime="2026-11-30">11月30日</time>までは無料</strong>なのでこの機会にのぞいてみてください！</p>
+        <p class="kd-special-when"><time datetime="2026-12-16"><span class="kd-special-day">12/16</span><span class="kd-special-dow">水</span><span class="kd-special-time">申し込みは12/14まで</span></time></p>
+        <a class="kd-special-cta" data-link="events" href="/line.html?utm_source=lp_events" data-track-placement="special_offkai">公式LINEで案内を受け取る</a>
+        <p class="kd-special-note">公式LINEを友だち追加するとオフ会の案内が届きます</p>
       </div>
     </div>
   </aside>

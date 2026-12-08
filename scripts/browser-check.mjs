@@ -80,7 +80,9 @@ try{
     await page.screenshot({path:`test-results/home-${width}.png`,fullPage:true});
     await page.locator('.hero').screenshot({path:`test-results/hero-${width}.png`});
     await page.locator('.about-panel').screenshot({path:`test-results/about-${width}.png`});
-    await page.locator('[data-coming-soon="events"]').click();
+    // 12/8 からトップの Coming soon の行き先は無くなった。ダイアログの動きだけ、仮の押しどころを足して確かめる
+    await page.evaluate(()=>{const a=document.createElement('a');a.id='kd-test-soon';a.setAttribute('role','button');a.setAttribute('tabindex','0');a.setAttribute('data-coming-soon','test');a.textContent='test';document.body.append(a);});
+    await page.locator('#kd-test-soon').click();
     await page.locator('#coming-soon-dialog').waitFor({state:'visible'});
     await page.keyboard.press('Escape');
     assert.equal(await page.locator('#coming-soon-dialog').evaluate(el=>el.open),false);
@@ -152,10 +154,10 @@ try{
     await page.screenshot({path:`test-results/detail-${width}.png`,fullPage:true});
     await open('/#/topics/'+topics[0].slug+'.html');
     await page.waitForURL('**/topics/'+topics[0].slug+'.html');
-    await open('/#/faq.html#faq-q-22');await page.waitForURL('**/faq.html#faq-q-22');
+    await open('/#/faq.html#faq-q-21');await page.waitForURL('**/faq.html#faq-q-21');
     await checkWidth();
-    await page.locator('#faq-q-22 summary').click();
-    assert.ok((await page.locator('#faq-q-22').textContent()).includes('American Express'));
+    await page.locator('#faq-q-21 summary').click();
+    assert.ok((await page.locator('#faq-q-21').textContent()).includes('American Express'));
     await page.screenshot({path:`test-results/faq-${width}.png`,fullPage:true});
     await open('/column.html');await checkWidth();
     await page.screenshot({path:`test-results/column-list-${width}.png`,fullPage:true});
@@ -246,9 +248,9 @@ try{
     await check('.social-link[data-link="line"]','line_click','footer_sns','line','external');
     await check('.social-link[data-link="youtube"]','sns_click','footer_sns','youtube','external');
     await check('.social-link[data-link="x"]','sns_click','footer_sns','x','external');
-    await check('.content-card-event .content-card-label','content_click','contents_cards','events','coming_soon');
-    await check('.movie-card-watch','content_click','contents_movie','movie','coming_soon');
-    await check('.movie-teaser-link','content_click','contents_preview','previewMovie','coming_soon');
+    await check('.content-card-event .content-card-label','content_click','contents_cards','events','internal');
+    await check('.movie-card-watch','content_click','contents_movie','movie','external');
+    await check('.movie-teaser-link','content_click','contents_preview','previewMovie','external');
     await check('.topic-button','schedule_click','top_topics','topics','internal');
     await check('.live-schedule-link','schedule_click','live_section','topics','internal');
     if(featured.length)await check('.topic-teasers li:first-child a','topic_click','top_topics','topic','internal',{kd_topic_slug:featured[0].slug});
@@ -263,14 +265,14 @@ try{
     await check('.article-more','topic_click','topic_list','topic','internal',{kd_topic_slug:topics[0].slug});
     await open('/faq.html');
     const beforeFaq=(await events()).length;
-    await page.locator('#faq-q-22 summary').focus();await page.keyboard.press('Enter');
+    await page.locator('#faq-q-21 summary').focus();await page.keyboard.press('Enter');
     await page.waitForFunction(n=>(window.dataLayer||[]).filter(item=>item?.event==='kd_faq_open').length===n,beforeFaq+1);
     const faqEvent=(await events()).at(-1);
-    assert.equal(faqEvent.kd_faq_number,22);assert.equal(faqEvent.kd_placement,'faq_question');
-    assert.equal(faqEvent.kd_faq_category,await page.locator('#faq-q-22').evaluate(el=>el.closest('.faq-group').id));
+    assert.equal(faqEvent.kd_faq_number,21);assert.equal(faqEvent.kd_placement,'faq_question');
+    assert.equal(faqEvent.kd_faq_category,await page.locator('#faq-q-21').evaluate(el=>el.closest('.faq-group').id));
     await page.keyboard.press('Enter');await page.waitForTimeout(50);
     assert.equal((await events()).length,beforeFaq+1,'closing FAQ must not emit an event');
-    await page.locator('#faq-q-22 summary').click();
+    await page.locator('#faq-q-21 summary').click();
     await page.waitForFunction(n=>(window.dataLayer||[]).filter(item=>item?.event==='kd_faq_open').length===n,beforeFaq+2);
     await check('.faq-related a[href="/topics.html"]','schedule_click','faq_related','topics','internal');
     assert.equal((await events()).at(-1).kd_faq_number,'','FAQ context must not leak into the next click');

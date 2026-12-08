@@ -14,7 +14,7 @@ test('parseColumnMarkdown parses frontmatter, tables, and answer callout', () =>
     '狙う言葉: 競輪 テスト',
     '公開日:',
     '更新日: 2026-12-08',
-    '書いた人: 競輪ドラゴン編集部（株式会社Nextgate）',
+    '書いた人: 競輪ドラゴン編集部（株式会社ネクストゲート）',
     '確かめた人:',
     '出どころ:',
     '  - KEIRIN.JP https://keirin.jp/',
