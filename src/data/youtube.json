@@ -1,6 +1,6 @@
 {
   "mode": "rss",
-  "snapshotDate": "2026-12-08",
+  "snapshotDate": "2026-12-09",
   "sourceUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC_O34vySXuFXrXhbSy1Z23g",
   "channelUrl": "https://www.youtube.com/@keirindragon",
   "promotion": {
@@ -10,6 +10,34 @@
     "thumbnailUrl": "https://i.ytimg.com/vi/fiz99QP0YIQ/hq2.jpg"
   },
   "videos": [
+    {
+      "id": "AjVpOSES4gY",
+      "title": "芦澤大輔選手、グランプリ争いの裏に貼られた賞金表「見てる自分も嫌ですよね」",
+      "publishedAt": "2026-12-09T13:00:25.000Z",
+      "videoUrl": "https://www.youtube.com/shorts/AjVpOSES4gY",
+      "thumbnailUrl": "https://i2.ytimg.com/vi/AjVpOSES4gY/hqdefault.jpg"
+    },
+    {
+      "id": "QDH0Ohyw6-Q",
+      "title": "後閑信一さん、現役時代の練習量を聞かれて「1日は200キロです」",
+      "publishedAt": "2026-12-09T11:00:39.000Z",
+      "videoUrl": "https://www.youtube.com/shorts/QDH0Ohyw6-Q",
+      "thumbnailUrl": "https://i2.ytimg.com/vi/QDH0Ohyw6-Q/hqdefault.jpg"
+    },
+    {
+      "id": "WnKjKap54qY",
+      "title": "平原康多さん、通信機能つきがダメな競輪場に持ち込める最新ゲーム機は？ DVDプレイヤーも「もう売ってないんですよ」",
+      "publishedAt": "2026-12-09T09:00:22.000Z",
+      "videoUrl": "https://www.youtube.com/shorts/WnKjKap54qY",
+      "thumbnailUrl": "https://i4.ytimg.com/vi/WnKjKap54qY/hqdefault.jpg"
+    },
+    {
+      "id": "pAT5D7kdn_o",
+      "title": "佐藤慎太郎選手、競輪選手を目指す中1に伝えたいこと「自転車を体の一部のように」",
+      "publishedAt": "2026-12-09T07:00:22.000Z",
+      "videoUrl": "https://www.youtube.com/shorts/pAT5D7kdn_o",
+      "thumbnailUrl": "https://i1.ytimg.com/vi/pAT5D7kdn_o/hqdefault.jpg"
+    },
     {
       "id": "20CcONh-tW0",
       "title": "芦澤大輔選手、一番熱い競輪の話はGⅠの打ち上げ「鉄は熱いうちに打て」",
@@ -23,34 +51,6 @@
       "publishedAt": "2026-12-08T11:00:19.000Z",
       "videoUrl": "https://www.youtube.com/shorts/dy2gVPj7ICk",
       "thumbnailUrl": "https://i1.ytimg.com/vi/dy2gVPj7ICk/hqdefault.jpg"
-    },
-    {
-      "id": "Pmblhmz1JAk",
-      "title": "ガールズOGの岩崎ゆみこさん、競輪学校に入って母親に聞かれた化粧水は「え？使ってないよ」",
-      "publishedAt": "2026-12-08T09:00:39.000Z",
-      "videoUrl": "https://www.youtube.com/shorts/Pmblhmz1JAk",
-      "thumbnailUrl": "https://i1.ytimg.com/vi/Pmblhmz1JAk/hqdefault.jpg"
-    },
-    {
-      "id": "cCz0gWiPWdc",
-      "title": "【オープン記念企画 第2弾・告知】矢作芳人調教師×アジフライ777｜KEIRINグランプリの出場選手をジョッキーに例えたら？【競輪ドラゴン】",
-      "publishedAt": "2026-12-08T07:00:36.000Z",
-      "videoUrl": "https://www.youtube.com/watch?v=cCz0gWiPWdc",
-      "thumbnailUrl": "https://i4.ytimg.com/vi/cCz0gWiPWdc/hqdefault.jpg"
-    },
-    {
-      "id": "PNMYHY6Et5g",
-      "title": "後閑信一さん、平原康多さんとイニシャルDの山を毎日登った練習「お前 何しに来たの？」",
-      "publishedAt": "2026-12-08T07:00:02.000Z",
-      "videoUrl": "https://www.youtube.com/shorts/PNMYHY6Et5g",
-      "thumbnailUrl": "https://i1.ytimg.com/vi/PNMYHY6Et5g/hqdefault.jpg"
-    },
-    {
-      "id": "9_MWILigkO0",
-      "title": "三宅伸さん、自分のショートを見て気になったのは岡山弁「小生意気に聞こえないですか？」",
-      "publishedAt": "2026-12-07T11:00:09.000Z",
-      "videoUrl": "https://www.youtube.com/shorts/9_MWILigkO0",
-      "thumbnailUrl": "https://i2.ytimg.com/vi/9_MWILigkO0/hqdefault.jpg"
     }
   ]
 }
