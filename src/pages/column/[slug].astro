@@ -4,6 +4,7 @@ import KdHead from '../../components/KdHead.astro';
 import PageFooter from '../../components/PageFooter.astro';
 import { columns, site } from '../../lib/data.mjs';
 import { loadSiteConfig, withUtm } from '../../lib/site-config.mjs';
+import { relatedColumns } from '../../lib/columns.mjs';
 
 export function getStaticPaths() {
   return columns.map((column) => ({ params: { slug: column.slug }, props: { column } }));
@@ -11,6 +12,7 @@ export function getStaticPaths() {
 
 const { column } = Astro.props;
 const siteConfig = loadSiteConfig();
+const related = relatedColumns(column, columns, 3);
 const canonicalUrl = new URL(`/column/${column.slug}.html`, site.site).href;
 const listUrl = new URL('/column.html', site.site).href;
 const ogImageUrl = new URL(site.ogImage, site.site).href;
@@ -84,6 +86,22 @@ const breadcrumbJsonLd = JSON.stringify({
         </header>
 
         <div class="column-body" set:html={column.bodyHtml}></div>
+
+        {related.length > 0 && (
+          <nav class="column-related" aria-label="あわせて読みたい">
+            <p class="column-related-heading">あわせて読みたい</p>
+            <ul class="column-related-list">
+              {related.map((r) => (
+                <li>
+                  <a class="column-related-link" href={`/column/${r.slug}.html`} data-track-placement="column_related">
+                    <span class="column-related-kind">{r.kind}</span>
+                    <span class="column-related-title">{r.title}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
 
         <section class="column-cta" aria-label="競輪ドラゴンのご案内">
           <p class="column-cta-heading">{column.ctaHeading}</p>

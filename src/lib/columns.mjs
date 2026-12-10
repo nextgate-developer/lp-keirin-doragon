@@ -262,6 +262,30 @@ export function sortColumns(columns) {
   });
 }
 
+function keywordSet(column) {
+  return new Set(
+    String(column.keywords || '')
+      .split(/[／\/\s、,]+/)
+      .map((w) => w.trim())
+      .filter((w) => w && w !== '競輪'),
+  );
+}
+
+// 記事の下に出す「あわせて読みたい」。狙う言葉が重なる記事 → 同じ種類 → 新しい順。
+export function relatedColumns(column, all, limit = 3) {
+  const mine = keywordSet(column);
+  return sortColumns(all.filter((c) => c.slug !== column.slug))
+    .map((c, order) => {
+      let shared = 0;
+      for (const w of keywordSet(c)) if (mine.has(w)) shared += 1;
+      const score = shared * 2 + (c.kind === column.kind ? 1 : 0);
+      return { c, score, order };
+    })
+    .sort((a, b) => (b.score - a.score) || (a.order - b.order))
+    .slice(0, limit)
+    .map(({ c }) => c);
+}
+
 export function loadColumnsFromDir(dataDir = 'src/data') {
   const dir = path.join(path.resolve(dataDir), 'columns');
   if (!fs.existsSync(dir)) return [];

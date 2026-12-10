@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseColumnMarkdown, renderMarkdown } from '../src/lib/columns.mjs';
+import { parseColumnMarkdown, renderMarkdown, relatedColumns } from '../src/lib/columns.mjs';
 import { withUtm } from '../src/lib/site-config.mjs';
 import { validateContent } from '../src/lib/validation.mjs';
 import { site, topics, faq, archives, columns } from '../src/lib/data-node.mjs';
@@ -94,4 +94,24 @@ test('loaded D1 column gp-winners passes validation without forbidden words', ()
   assert.ok(!d1.bodyMarkdown.includes('予想'));
   assert.equal(d1.ctaHeading, 'もっと深く知りたい人へ');
   assert.ok(d1.ctaLead.startsWith('競輪ドラゴンでは、グランプリを走ってきた'));
+});
+
+test('relatedColumns excludes itself and prefers shared keywords', () => {
+  const mk = (slug, kind, keywords, publishedAt) => ({ slug, kind, keywords, publishedAt, title: slug });
+  const a = mk('a', 'データ', '競輪 最高配当／競輪 万車券', '2026-12-10');
+  const b = mk('b', '出来事', '競輪 万車券 歴代', '2026-12-01');
+  const c = mk('c', 'データ', '競輪 賞金ランキング', '2026-12-09');
+  const d = mk('d', '出来事', '競輪 オフ会', '2026-12-11');
+  const r = relatedColumns(a, [a, b, c, d], 2);
+  assert.deepEqual(r.map((x) => x.slug), ['b', 'c']);
+  assert.equal(relatedColumns(a, [a]).length, 0);
+});
+
+test('every published column gets at least one related link', () => {
+  if (columns.length < 2) return;
+  for (const col of columns) {
+    const r = relatedColumns(col, columns);
+    assert.ok(r.length >= 1, col.slug);
+    assert.ok(r.every((x) => x.slug !== col.slug));
+  }
 });
