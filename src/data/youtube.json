@@ -1,6 +1,6 @@
 {
   "mode": "rss",
-  "snapshotDate": "2026-12-09",
+  "snapshotDate": "2026-12-10",
   "sourceUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC_O34vySXuFXrXhbSy1Z23g",
   "channelUrl": "https://www.youtube.com/@keirindragon",
   "promotion": {
@@ -10,6 +10,20 @@
     "thumbnailUrl": "https://i.ytimg.com/vi/fiz99QP0YIQ/hq2.jpg"
   },
   "videos": [
+    {
+      "id": "pHcX75p86pI",
+      "title": "三宅伸さん、真冬の朝は行きたくない練習も「練習が仕事で レースが集金」",
+      "publishedAt": "2026-12-10T07:00:01.000Z",
+      "videoUrl": "https://www.youtube.com/shorts/pHcX75p86pI",
+      "thumbnailUrl": "https://i1.ytimg.com/vi/pHcX75p86pI/hqdefault.jpg"
+    },
+    {
+      "id": "mVdCFGV6_UU",
+      "title": "【12/9(水)21:30】九十九島賞争奪戦（佐世保GⅢ）初日の前夜祭｜第一部を無料配信｜競輪ドラゴン",
+      "publishedAt": "2026-12-10T01:06:13.000Z",
+      "videoUrl": "https://www.youtube.com/watch?v=mVdCFGV6_UU",
+      "thumbnailUrl": "https://i2.ytimg.com/vi/mVdCFGV6_UU/hqdefault.jpg"
+    },
     {
       "id": "AjVpOSES4gY",
       "title": "芦澤大輔選手、グランプリ争いの裏に貼られた賞金表「見てる自分も嫌ですよね」",
@@ -37,20 +51,6 @@
       "publishedAt": "2026-12-09T07:00:22.000Z",
       "videoUrl": "https://www.youtube.com/shorts/pAT5D7kdn_o",
       "thumbnailUrl": "https://i1.ytimg.com/vi/pAT5D7kdn_o/hqdefault.jpg"
-    },
-    {
-      "id": "20CcONh-tW0",
-      "title": "芦澤大輔選手、一番熱い競輪の話はGⅠの打ち上げ「鉄は熱いうちに打て」",
-      "publishedAt": "2026-12-08T13:00:21.000Z",
-      "videoUrl": "https://www.youtube.com/shorts/20CcONh-tW0",
-      "thumbnailUrl": "https://i3.ytimg.com/vi/20CcONh-tW0/hqdefault.jpg"
-    },
-    {
-      "id": "dy2gVPj7ICk",
-      "title": "後閑信一さん、現役時代に一番つらかったこと「僕 明日 何レースですかって聞く惨めさ」",
-      "publishedAt": "2026-12-08T11:00:19.000Z",
-      "videoUrl": "https://www.youtube.com/shorts/dy2gVPj7ICk",
-      "thumbnailUrl": "https://i1.ytimg.com/vi/dy2gVPj7ICk/hqdefault.jpg"
     }
   ]
 }
