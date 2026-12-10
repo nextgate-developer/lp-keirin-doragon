@@ -1,7 +1,18 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const ALLOWED_KINDS = new Set(['出来事', 'データ']);
+const ALLOWED_KINDS = new Set(['読み物', 'データ']);
+
+// コーナーは「データ」（SEO全振り）と「読み物コラム」の2つ（12/10 石田さん）。旧「出来事」は読み物に入れる。
+export function normalizeKind(raw) {
+  const t = String(raw || '').trim();
+  if (!t) return '';
+  return /読み物|出来事/.test(t) ? '読み物' : (t.includes('データ') ? 'データ' : t);
+}
+
+export function cornerName(kind) {
+  return kind === '読み物' ? '読み物コラム' : kind === 'データ' ? 'データ' : kind;
+}
 const DEFAULT_CTA_HEADING = 'もっと深く知りたい人へ';
 const DEFAULT_CTA_LEAD = '競輪ドラゴンでは、レジェンドたちと毎晩21:30から競輪を語る配信を続けています。まずは無料の公式LINEで配信の案内を受け取ってみてください。';
 
@@ -210,7 +221,7 @@ export function parseColumnMarkdown(rawText, filename) {
 
   const { meta, body } = parseFrontmatter(rawText);
   const slug = (typeof meta.slug === 'string' && meta.slug.trim()) ? meta.slug.trim() : derivedSlug;
-  const kind = String(meta['種類'] || '').trim();
+  const kind = normalizeKind(meta['コーナー'] || meta['種類']);
   const title = String(meta['題'] || '').trim();
   const description = String(meta['説明文'] || '').trim();
   const keywords = String(meta['狙う言葉'] || '').trim();

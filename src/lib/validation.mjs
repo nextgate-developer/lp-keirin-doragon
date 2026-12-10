@@ -59,7 +59,7 @@ export function validateContent({topics,faq,archives,site,columns=[]}) {
     const name='column '+(c.slug||c.filename);
     require(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(c.slug),name+': invalid slug');
     require(!columnSlugs.has(c.slug),name+': duplicate slug');columnSlugs.add(c.slug);
-    require(c.kind==='出来事'||c.kind==='データ',name+': 種類 must be 出来事 or データ');
+    require(c.kind==='読み物'||c.kind==='データ',name+': コーナー（種類） must be 読み物 or データ');
     require(nonempty(c.title)&&nonempty(c.description)&&nonempty(c.author),name+': 題, 説明文, 書いた人 are required');
     require(date(c.fileDate),name+': filename must start with valid YYYY-MM-DD-');
     require(c.publishedAt===''||date(c.publishedAt),name+': 公開日 must be empty or YYYY-MM-DD');

@@ -1,4 +1,5 @@
 ---
+import { cornerName } from '../lib/columns.mjs';
 const { columns = [] } = Astro.props;
 ---
 {columns.length > 0 && (
@@ -13,7 +14,7 @@ const { columns = [] } = Astro.props;
           <li class="home-column-card" data-home-column={col.slug}>
             <a href={`/column/${col.slug}.html`}>
               <span class="home-column-meta">
-                <span class="home-column-kind">{col.kind}</span>
+                <span class="home-column-kind">{cornerName(col.kind)}</span>
                 {col.datePublishedIso && <time datetime={col.datePublishedIso}>{col.datePublishedIso}</time>}
               </span>
               <span class="home-column-title">{col.title}</span>

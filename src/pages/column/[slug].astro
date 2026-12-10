@@ -4,7 +4,7 @@ import KdHead from '../../components/KdHead.astro';
 import PageFooter from '../../components/PageFooter.astro';
 import { columns, site } from '../../lib/data.mjs';
 import { loadSiteConfig, withUtm } from '../../lib/site-config.mjs';
-import { relatedColumns } from '../../lib/columns.mjs';
+import { relatedColumns, cornerName } from '../../lib/columns.mjs';
 
 export function getStaticPaths() {
   return columns.map((column) => ({ params: { slug: column.slug }, props: { column } }));
@@ -78,7 +78,7 @@ const breadcrumbJsonLd = JSON.stringify({
       <article class="column-article">
         <header class="column-article-header">
           <div class="topic-meta">
-            <span class="category">{column.kind}</span>
+            <span class="category">{cornerName(column.kind)}</span>
             {column.publishedAt && <span>公開 {column.publishedAt}</span>}
             {column.updatedAt && <span>更新 {column.updatedAt}</span>}
           </div>
@@ -94,7 +94,7 @@ const breadcrumbJsonLd = JSON.stringify({
               {related.map((r) => (
                 <li>
                   <a class="column-related-link" href={`/column/${r.slug}.html`} data-track-placement="column_related">
-                    <span class="column-related-kind">{r.kind}</span>
+                    <span class="column-related-kind">{cornerName(r.kind)}</span>
                     <span class="column-related-title">{r.title}</span>
                   </a>
                 </li>

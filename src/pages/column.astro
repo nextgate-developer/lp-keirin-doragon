@@ -3,10 +3,11 @@ import Base from '../layouts/Base.astro';
 import KdHead from '../components/KdHead.astro';
 import PageFooter from '../components/PageFooter.astro';
 import { newsColumns, dataColumns } from '../lib/data.mjs';
+import { cornerName } from '../lib/columns.mjs';
 ---
 <Base
   title="競輪コラム一覧｜競輪ドラゴン"
-  description="競輪の出来事や独自データを分かりやすくまとめた競輪ドラゴンの無料コラム一覧です。"
+  description="競輪の気になる話を読み物で、調べたいことを独自データでまとめた競輪ドラゴンの無料コラム一覧です。"
   bodyClass="topics-page column-page kd-page"
 >
   <KdHead slot="head"/>
@@ -19,19 +20,20 @@ import { newsColumns, dataColumns } from '../lib/data.mjs';
       <div class="news-title">
         <p class="eyebrow">COLUMN</p>
         <h1>競輪コラム</h1>
-        <p>競輪の話題や、編集部が独自に集計したデータ記事をまとめています。</p>
+        <p>編集部が気になった競輪の話は「読み物コラム」、調べたいことは「データ」のコーナーにまとめています。</p>
       </div>
 
       <div class="column-list-wrap">
-        {newsColumns.length > 0 && (
-          <section class="column-news-section" aria-labelledby="column-news-heading">
-            <h2 id="column-news-heading" class="column-section-heading">新着・出来事</h2>
+        <section class="column-news-section" aria-labelledby="column-news-heading">
+          <h2 id="column-news-heading" class="column-section-heading">読み物コラム</h2>
+          {newsColumns.length === 0 && <p class="column-empty-note">最初の1本を準備中です</p>}
+          {newsColumns.length > 0 && (
             <ul class="column-news-list">
               {newsColumns.map((col) => (
                 <li class="column-card" data-column-card={col.slug} data-column-kind={col.kind}>
                   <a href={`/column/${col.slug}.html`}>
                     <div class="column-card-meta">
-                      <span class="column-kind-badge">{col.kind}</span>
+                      <span class="column-kind-badge">{cornerName(col.kind)}</span>
                       {col.datePublishedIso && <time datetime={col.datePublishedIso}>{col.datePublishedIso}</time>}
                     </div>
                     <h3>{col.title}</h3>
@@ -41,12 +43,12 @@ import { newsColumns, dataColumns } from '../lib/data.mjs';
                 </li>
               ))}
             </ul>
-          </section>
-        )}
+          )}
+        </section>
 
         {dataColumns.length > 0 && (
           <section class="column-data-section" aria-labelledby="column-data-heading">
-            <h2 id="column-data-heading" class="column-data-heading">データで見る競輪</h2>
+            <h2 id="column-data-heading" class="column-data-heading">データ</h2>
             <ul class="column-data-list">
               {dataColumns.map((col) => (
                 <li data-column-card={col.slug} data-column-kind={col.kind}>

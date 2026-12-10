@@ -11,7 +11,7 @@ export function assembleContent({ site, topics, faq, archives, columns = [] }) {
     faq,
     archives,
     columns: sortedColumns,
-    newsColumns: sortedColumns.filter((c) => c.kind === '出来事'),
+    newsColumns: sortedColumns.filter((c) => c.kind === '読み物'),
     dataColumns: sortedColumns.filter((c) => c.kind === 'データ'),
     featured: topics.filter((t) => t.featuredOrder !== null).sort((a, b) => a.featuredOrder - b.featuredOrder),
     months: [...new Set(topics.flatMap((t) => (Array.isArray(t.sessions) ? t.sessions : []).flatMap((s) => (typeof s.startsAt === 'string' ? [s.startsAt.slice(0, 7)] : []))))].sort(),

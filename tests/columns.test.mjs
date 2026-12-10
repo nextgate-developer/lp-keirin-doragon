@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseColumnMarkdown, renderMarkdown, relatedColumns } from '../src/lib/columns.mjs';
+import { parseColumnMarkdown, renderMarkdown, relatedColumns, normalizeKind, cornerName } from '../src/lib/columns.mjs';
 import { withUtm } from '../src/lib/site-config.mjs';
 import { validateContent } from '../src/lib/validation.mjs';
 import { site, topics, faq, archives, columns } from '../src/lib/data-node.mjs';
@@ -114,4 +114,13 @@ test('every published column gets at least one related link', () => {
     assert.ok(r.length >= 1, col.slug);
     assert.ok(r.every((x) => x.slug !== col.slug));
   }
+});
+
+test('corner: コーナー欄が優先・出来事は読み物に入る', () => {
+  assert.equal(normalizeKind('読み物コラム'), '読み物');
+  assert.equal(normalizeKind('出来事'), '読み物');
+  assert.equal(normalizeKind('データ'), 'データ');
+  assert.equal(cornerName('読み物'), '読み物コラム');
+  const md = ['---', 'コーナー: 読み物コラム', '種類: データ', '題: t', '説明文: d', '---', '', '本文'].join('\n');
+  assert.equal(parseColumnMarkdown(md, '2026-12-12-x.md').kind, '読み物');
 });
