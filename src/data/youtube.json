@@ -1,6 +1,6 @@
 {
   "mode": "rss",
-  "snapshotDate": "2026-12-12",
+  "snapshotDate": "2026-12-13",
   "sourceUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC_O34vySXuFXrXhbSy1Z23g",
   "channelUrl": "https://www.youtube.com/@keirindragon",
   "promotion": {
@@ -10,6 +10,20 @@
     "thumbnailUrl": "https://i.ytimg.com/vi/fiz99QP0YIQ/hq2.jpg"
   },
   "videos": [
+    {
+      "id": "IcoT7EK8HHY",
+      "title": "三宅伸さん、3000レースで落車100回「プロスポーツ過酷最強じゃねえかと思う」",
+      "publishedAt": "2026-12-13T07:00:14.000Z",
+      "videoUrl": "https://www.youtube.com/shorts/IcoT7EK8HHY",
+      "thumbnailUrl": "https://i2.ytimg.com/vi/IcoT7EK8HHY/hqdefault.jpg"
+    },
+    {
+      "id": "wE8H9J9Te_M",
+      "title": "【12/12(土)21:45】九十九島賞争奪戦（佐世保GⅢ）決勝の前夜祭｜第一部を無料配信｜競輪ドラゴン",
+      "publishedAt": "2026-12-13T01:08:42.000Z",
+      "videoUrl": "https://www.youtube.com/watch?v=wE8H9J9Te_M",
+      "thumbnailUrl": "https://i4.ytimg.com/vi/wE8H9J9Te_M/hqdefault.jpg"
+    },
     {
       "id": "QpcLxcjwKHU",
       "title": "【12/20(日)21:30】桜花賞・海老澤清杯（川崎GⅢ）準決勝の前夜祭｜第一部を無料配信｜競輪ドラゴン",
@@ -37,20 +51,6 @@
       "publishedAt": "2026-12-12T07:00:06.000Z",
       "videoUrl": "https://www.youtube.com/shorts/y72_7WzbYCQ",
       "thumbnailUrl": "https://i2.ytimg.com/vi/y72_7WzbYCQ/hqdefault.jpg"
-    },
-    {
-      "id": "WOoPz5ZpXWc",
-      "title": "【12/11(金)21:30】九十九島賞争奪戦（佐世保GⅢ）準決勝の前夜祭｜第一部を無料配信｜競輪ドラゴン",
-      "publishedAt": "2026-12-12T01:05:03.000Z",
-      "videoUrl": "https://www.youtube.com/watch?v=WOoPz5ZpXWc",
-      "thumbnailUrl": "https://i4.ytimg.com/vi/WOoPz5ZpXWc/hqdefault.jpg"
-    },
-    {
-      "id": "SXd8otuL1-M",
-      "title": "【12/19(土)21:30】桜花賞・海老澤清杯（川崎GⅢ）2日目の前夜祭｜第一部を無料配信｜競輪ドラゴン",
-      "publishedAt": "2026-12-11T15:45:08.000Z",
-      "videoUrl": "https://www.youtube.com/watch?v=SXd8otuL1-M",
-      "thumbnailUrl": "https://i4.ytimg.com/vi/SXd8otuL1-M/hqdefault.jpg"
     }
   ]
 }
