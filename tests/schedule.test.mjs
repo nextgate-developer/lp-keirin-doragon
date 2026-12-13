@@ -4,10 +4,23 @@ import { topics,faq,archives,site } from '../src/lib/data-node.mjs';
 import { validateContent } from '../src/lib/validation.mjs';
 import { allSessions,selectSession,displayTime } from '../src/lib/schedule.mjs';
 import { legacyDestination } from '../src/scripts/legacy-links.js';
-test('current data: every session is counted with a valid timestamp',()=>{
+test('every session has a valid end and either a start or a date-only label',()=>{
   const stats=validateContent({topics,faq,archives,site});
   assert.equal(allSessions(topics).length,stats.sessions);
-  assert.ok(stats.sessions>0);assert.ok(allSessions(topics).every(s=>Number.isFinite(s.start)));
+  assert.ok(stats.sessions>0);
+  for(const s of allSessions(topics)){
+    assert.ok(Number.isFinite(s.end));
+    if(s.start===null) assert.ok(s.date && s.time);
+    else assert.ok(Number.isFinite(s.start));
+  }
+});
+test('date-only broadcasts never enter a live window or count down to midnight',()=>{
+  const rows=allSessions([{...topics[0],sessions:[{day:'2026-12-28',timeLabel:'昼配信'}]}]);
+  assert.equal(rows[0].start,null);
+  assert.equal(rows[0].time,'昼配信');
+  for(const time of ['2026-12-27T15:00','2026-12-28T00:00','2026-12-28T14:00'])
+    assert.equal(selectSession(rows,Date.parse(time+':00+09:00')).phase,'date-only');
+  assert.equal(selectSession(rows,Date.parse('2026-12-29T00:00:00+09:00')).phase,'empty');
 });
 test('JST start/end boundaries, next session and all ended',()=>{
   const s=allSessions(topics),first=s[0];

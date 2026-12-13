@@ -31,10 +31,10 @@ if(root&&namesNode&&sessionsNode){
       setText(mobile,'次回の配信予定は準備中です。');
       return;
     }
-    setText(full,name.full+'の前夜祭 毎晩ライブ');
+    setText(full,name.full+(name.suffix?' '+name.suffix:'の前夜祭 毎晩ライブ'));
     if(mobile){
       const first=document.createElement('span'),second=document.createElement('span');
-      first.textContent=name.mobile;second.textContent='前夜祭 毎晩ライブ';
+      first.textContent=name.mobile;second.textContent=name.suffix || '前夜祭 毎晩ライブ';
       mobile.replaceChildren(first,second);
     }
   }

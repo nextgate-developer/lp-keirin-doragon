@@ -3,7 +3,8 @@ import path from 'node:path';
 import { loadColumnsFromDir, sortColumns } from './columns.mjs';
 
 export function assembleContent({ site, topics, faq, archives, columns = [] }) {
-  topics = [...topics].sort((a, b) => String(a.sessions?.[0]?.startsAt || '').localeCompare(String(b.sessions?.[0]?.startsAt || '')));
+  const first=t=>t.sessions?.[0]?.day || t.sessions?.[0]?.startsAt || '';
+  topics = [...topics].sort((a,b)=>String(first(a)).localeCompare(String(first(b))));
   const sortedColumns = sortColumns(columns);
   return {
     site,
@@ -14,7 +15,7 @@ export function assembleContent({ site, topics, faq, archives, columns = [] }) {
     newsColumns: sortedColumns.filter((c) => c.kind === '読み物'),
     dataColumns: sortedColumns.filter((c) => c.kind === 'データ'),
     featured: topics.filter((t) => t.featuredOrder !== null).sort((a, b) => a.featuredOrder - b.featuredOrder),
-    months: [...new Set(topics.flatMap((t) => (Array.isArray(t.sessions) ? t.sessions : []).flatMap((s) => (typeof s.startsAt === 'string' ? [s.startsAt.slice(0, 7)] : []))))].sort(),
+    months: [...new Set(topics.flatMap(t=>(Array.isArray(t.sessions)?t.sessions:[]).map(s=>String(s.day||s.startsAt||'').slice(0,7)).filter(Boolean)))].sort(),
     categories: [...new Set(topics.map((t) => t.category))],
   };
 }

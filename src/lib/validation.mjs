@@ -25,9 +25,14 @@ export function validateContent({topics,faq,archives,site,columns=[]}) {
     let previous=-Infinity;
     for(const [i,s] of (Array.isArray(t.sessions)?t.sessions:[]).entries()){
       const prefix=name+' session '+(i+1);
-      require(timestamp(s.startsAt),prefix+': startsAt must be valid JST timestamp');
-      require(timestamp(s.endsAt),prefix+': endsAt must be valid JST timestamp');
-      const start=Date.parse(s.startsAt),end=Date.parse(s.endsAt);
+      const pending=s.day!==undefined;
+      if(pending){
+        require(date(s.day)&&nonempty(s.timeLabel)&&s.startsAt===undefined&&s.endsAt===undefined,prefix+': invalid date-only session');
+      }else{
+        require(timestamp(s.startsAt),prefix+': startsAt must be valid JST timestamp');
+        require(timestamp(s.endsAt),prefix+': endsAt must be valid JST timestamp');
+      }
+      const start=Date.parse(pending?s.day+'T00:00:00+09:00':s.startsAt),end=pending?start+86400000:Date.parse(s.endsAt);
       require(end>start,prefix+': end must be after start');
       require(start>=previous,prefix+': sessions must be chronological and not overlap');previous=end;
       require(typeof s.approximate==='boolean',prefix+': approximate must be boolean');

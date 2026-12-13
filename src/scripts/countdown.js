@@ -69,7 +69,12 @@ const readSessions=doc=>JSON.parse(doc.getElementById('kd-sessions-data').textCo
       nodes.title.textContent = session.title;
       nodes.link.setAttribute('href', session.route);
       nodes.link.textContent = 'この配信の詳細を見る';
-      if (phase === 'scheduled-window') {
+      if (phase === 'date-only') {
+        nodes.label.textContent = '配信予定日';
+        nodes.countdown.textContent = '';
+        nodes.countdown.hidden = true;
+        nodes.note.textContent = '開始時刻とゲストは決まり次第お知らせします。';
+      } else if (phase === 'scheduled-window') {
         nodes.label.textContent = '配信予定の時間帯です';
         nodes.countdown.textContent = '';
         nodes.countdown.hidden = true;

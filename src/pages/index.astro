@@ -25,6 +25,7 @@ const topicNames = JSON.stringify(
       `/topics/${topic.slug}.html`,
       {
         full: topic.teaserTitle || `${topic.grade} ${topic.title}`,
+        suffix: topic.headingSuffix,
         mobile: topic.shortTitle || topic.teaserTitle || `${topic.grade} ${topic.title}`,
       },
     ])

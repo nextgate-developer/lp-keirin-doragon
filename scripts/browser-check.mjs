@@ -4,7 +4,7 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import { topics,featured,archives } from '../src/lib/data-node.mjs';
-import { allSessions } from '../src/lib/schedule.mjs';
+import { allSessions, sessionTimes } from '../src/lib/schedule.mjs';
 import clipsPreview from '../src/data/youtube.json' with {type:'json'};
 
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.json':'application/json','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.pdf':'application/pdf'};
@@ -94,6 +94,17 @@ try{
       await page.clock.setFixedTime(new Date(time));await open('/');
       assert.equal(await page.locator('[data-next-live]').getAttribute('data-next-live-state'),state);
     }
+    const pending=sessions.find(s=>s.start===null);
+    if(pending){
+      await page.clock.setFixedTime(new Date(pending.date+'T12:00:00+09:00'));await open('/');
+      assert.equal(await page.locator('[data-next-live]').getAttribute('data-next-live-state'),'date-only');
+      assert.equal(await page.locator('[data-next-live-countdown]').isVisible(),false);
+      assert.equal(await page.locator('[data-next-live-time]').textContent(),pending.time);
+      const topic=topics.find(t=>pending.route==='/topics/'+t.slug+'.html');
+      if(topic.headingSuffix) for(const cls of ['.topic-heading-full','.topic-heading-mobile'])
+        assert.ok((await page.locator(cls).textContent()).includes(topic.headingSuffix));
+      await checkWidth();
+    }
     const kumamoto=topics.find(t=>t.slug==='2026-10-21-kumamoto');
     const kumamotoEnd=Math.max(...kumamoto.sessions.map(s=>Date.parse(s.endsAt)));
     const kumamotoCard=page.locator('[data-home-topic]').filter({has:page.locator(`a[href="/topics/${kumamoto.slug}.html"]`)});
@@ -106,7 +117,7 @@ try{
     assert.ok((await page.locator('.topic-heading-full').textContent()).includes('周防国府杯争奪戦'));
     assert.ok((await page.locator('.topic-heading-mobile>span').first().textContent()).includes('周防国府杯争奪戦'));
     await page.clock.setFixedTime(new Date('2026-10-27T12:00:00+09:00'));await open('/');
-    const activeFeatured=featured.filter(t=>t.sessions.some(s=>Date.parse(s.endsAt)>Date.parse('2026-10-27T12:00:00+09:00')));
+    const activeFeatured=featured.filter(t=>t.sessions.some(s=>sessionTimes(s).end>Date.parse('2026-10-27T12:00:00+09:00')));
     assert.equal(await page.locator('[data-home-topic]:visible').count(),Math.min(activeFeatured.length,width<768?3:Infinity),'mobile must count only non-ended topics');
     assert.equal(await page.locator('.promo-watch').count(),0);
     await page.clock.setFixedTime(new Date(sessions.at(-1).end));await open('/');
@@ -135,7 +146,7 @@ try{
     assert.equal(await expiring.isVisible(),true,'topic must remain before final end');
     await page.clock.setFixedTime(new Date(expiry));
     await page.waitForFunction(slug=>Array.from(document.querySelectorAll('[data-topic-card]')).find(c=>c.querySelector('h2 a').getAttribute('href')==='/topics/'+slug+'.html').hidden,topics[0].slug);
-    const remaining=topics.filter(t=>t.sessions.some(s=>Date.parse(s.endsAt)>expiry)).length;
+    const remaining=topics.filter(t=>t.sessions.some(s=>sessionTimes(s).end>expiry)).length;
     assert.equal(await page.locator('[data-topic-card]:visible').count(),remaining);
     assert.equal(await page.locator('[data-topic-count]').textContent(),remaining+'件のトピック');
     await page.locator('input[name="search"]').fill(topics[0].title);
