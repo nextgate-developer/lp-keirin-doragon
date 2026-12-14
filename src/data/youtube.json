@@ -1,6 +1,6 @@
 {
   "mode": "rss",
-  "snapshotDate": "2026-12-13",
+  "snapshotDate": "2026-12-14",
   "sourceUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC_O34vySXuFXrXhbSy1Z23g",
   "channelUrl": "https://www.youtube.com/@keirindragon",
   "promotion": {
@@ -10,6 +10,27 @@
     "thumbnailUrl": "https://i.ytimg.com/vi/fiz99QP0YIQ/hq2.jpg"
   },
   "videos": [
+    {
+      "id": "U7yA_kZkxTk",
+      "title": "【12/21(月)21:30】桜花賞・海老澤清杯（川崎GⅢ）決勝の前夜祭｜第一部を無料配信｜競輪ドラゴン",
+      "publishedAt": "2026-12-13T15:45:09.000Z",
+      "videoUrl": "https://www.youtube.com/watch?v=U7yA_kZkxTk",
+      "thumbnailUrl": "https://i2.ytimg.com/vi/U7yA_kZkxTk/hqdefault.jpg"
+    },
+    {
+      "id": "uxoHa-vZjWA",
+      "title": "芦澤大輔選手、全盛期の競走得点は120点「1開催だけ 1開催だけ」",
+      "publishedAt": "2026-12-13T11:00:14.000Z",
+      "videoUrl": "https://www.youtube.com/shorts/uxoHa-vZjWA",
+      "thumbnailUrl": "https://i2.ytimg.com/vi/uxoHa-vZjWA/hqdefault.jpg"
+    },
+    {
+      "id": "22FoNmv1NEM",
+      "title": "芦澤大輔選手が宿口陽一選手のモノマネ「僕明日練習あるんで帰ります」",
+      "publishedAt": "2026-12-13T09:00:38.000Z",
+      "videoUrl": "https://www.youtube.com/shorts/22FoNmv1NEM",
+      "thumbnailUrl": "https://i3.ytimg.com/vi/22FoNmv1NEM/hqdefault.jpg"
+    },
     {
       "id": "IcoT7EK8HHY",
       "title": "三宅伸さん、3000レースで落車100回「プロスポーツ過酷最強じゃねえかと思う」",
@@ -30,27 +51,6 @@
       "publishedAt": "2026-12-12T15:45:09.000Z",
       "videoUrl": "https://www.youtube.com/watch?v=QpcLxcjwKHU",
       "thumbnailUrl": "https://i2.ytimg.com/vi/QpcLxcjwKHU/hqdefault.jpg"
-    },
-    {
-      "id": "gk1QQkuUrlE",
-      "title": "芦澤大輔選手のお酒「家では飲まない 出かけた先ではしこたま」 こうちゃん「酒柱ですよ」",
-      "publishedAt": "2026-12-12T11:00:08.000Z",
-      "videoUrl": "https://www.youtube.com/shorts/gk1QQkuUrlE",
-      "thumbnailUrl": "https://i4.ytimg.com/vi/gk1QQkuUrlE/hqdefault.jpg"
-    },
-    {
-      "id": "qGaO0_yp99Y",
-      "title": "芦澤大輔選手、後閑信一さんが見ている配信で「もう一番怖いです 本当に」",
-      "publishedAt": "2026-12-12T09:00:35.000Z",
-      "videoUrl": "https://www.youtube.com/shorts/qGaO0_yp99Y",
-      "thumbnailUrl": "https://i2.ytimg.com/vi/qGaO0_yp99Y/hqdefault.jpg"
-    },
-    {
-      "id": "y72_7WzbYCQ",
-      "title": "三宅伸さん、競輪選手のコメント「何かします」に「何する？みたいな」",
-      "publishedAt": "2026-12-12T07:00:06.000Z",
-      "videoUrl": "https://www.youtube.com/shorts/y72_7WzbYCQ",
-      "thumbnailUrl": "https://i2.ytimg.com/vi/y72_7WzbYCQ/hqdefault.jpg"
     }
   ]
 }
