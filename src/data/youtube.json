@@ -1,6 +1,6 @@
 {
   "mode": "rss",
-  "snapshotDate": "2026-12-14",
+  "snapshotDate": "2026-12-15",
   "sourceUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC_O34vySXuFXrXhbSy1Z23g",
   "channelUrl": "https://www.youtube.com/@keirindragon",
   "promotion": {
@@ -10,6 +10,27 @@
     "thumbnailUrl": "https://i.ytimg.com/vi/fiz99QP0YIQ/hq2.jpg"
   },
   "videos": [
+    {
+      "id": "YvK-0PFRHE4",
+      "title": "芦澤大輔選手、令和の絶滅危惧種のマーク屋「私も天然記念物指定にしていただければ」",
+      "publishedAt": "2026-12-14T11:00:00.000Z",
+      "videoUrl": "https://www.youtube.com/shorts/YvK-0PFRHE4",
+      "thumbnailUrl": "https://i2.ytimg.com/vi/YvK-0PFRHE4/hqdefault.jpg"
+    },
+    {
+      "id": "KhClI0VEjgY",
+      "title": "ガールズOGの福田礼佳さん、同期の児玉碧衣選手は記録会の前の日に「見事に転げ落ちて」",
+      "publishedAt": "2026-12-14T09:00:27.000Z",
+      "videoUrl": "https://www.youtube.com/shorts/KhClI0VEjgY",
+      "thumbnailUrl": "https://i4.ytimg.com/vi/KhClI0VEjgY/hqdefault.jpg"
+    },
+    {
+      "id": "pOn5-WOF1l0",
+      "title": "三宅伸さん、締め切り1分前に降りてくる車券「2点で10万円ですからね」",
+      "publishedAt": "2026-12-14T07:00:15.000Z",
+      "videoUrl": "https://www.youtube.com/shorts/pOn5-WOF1l0",
+      "thumbnailUrl": "https://i1.ytimg.com/vi/pOn5-WOF1l0/hqdefault.jpg"
+    },
     {
       "id": "U7yA_kZkxTk",
       "title": "【12/21(月)21:30】桜花賞・海老澤清杯（川崎GⅢ）決勝の前夜祭｜第一部を無料配信｜競輪ドラゴン",
@@ -30,27 +51,6 @@
       "publishedAt": "2026-12-13T09:00:38.000Z",
       "videoUrl": "https://www.youtube.com/shorts/22FoNmv1NEM",
       "thumbnailUrl": "https://i3.ytimg.com/vi/22FoNmv1NEM/hqdefault.jpg"
-    },
-    {
-      "id": "IcoT7EK8HHY",
-      "title": "三宅伸さん、3000レースで落車100回「プロスポーツ過酷最強じゃねえかと思う」",
-      "publishedAt": "2026-12-13T07:00:14.000Z",
-      "videoUrl": "https://www.youtube.com/shorts/IcoT7EK8HHY",
-      "thumbnailUrl": "https://i2.ytimg.com/vi/IcoT7EK8HHY/hqdefault.jpg"
-    },
-    {
-      "id": "wE8H9J9Te_M",
-      "title": "【12/12(土)21:45】九十九島賞争奪戦（佐世保GⅢ）決勝の前夜祭｜第一部を無料配信｜競輪ドラゴン",
-      "publishedAt": "2026-12-13T01:08:42.000Z",
-      "videoUrl": "https://www.youtube.com/watch?v=wE8H9J9Te_M",
-      "thumbnailUrl": "https://i4.ytimg.com/vi/wE8H9J9Te_M/hqdefault.jpg"
-    },
-    {
-      "id": "QpcLxcjwKHU",
-      "title": "【12/20(日)21:30】桜花賞・海老澤清杯（川崎GⅢ）準決勝の前夜祭｜第一部を無料配信｜競輪ドラゴン",
-      "publishedAt": "2026-12-12T15:45:09.000Z",
-      "videoUrl": "https://www.youtube.com/watch?v=QpcLxcjwKHU",
-      "thumbnailUrl": "https://i2.ytimg.com/vi/QpcLxcjwKHU/hqdefault.jpg"
     }
   ]
 }
