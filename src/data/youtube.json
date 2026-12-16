@@ -1,6 +1,6 @@
 {
   "mode": "rss",
-  "snapshotDate": "2026-12-15",
+  "snapshotDate": "2026-12-16",
   "sourceUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC_O34vySXuFXrXhbSy1Z23g",
   "channelUrl": "https://www.youtube.com/@keirindragon",
   "promotion": {
@@ -10,6 +10,34 @@
     "thumbnailUrl": "https://i.ytimg.com/vi/fiz99QP0YIQ/hq2.jpg"
   },
   "videos": [
+    {
+      "id": "QL13iN66Q3g",
+      "title": "芦澤大輔選手が人生初パーマで登場 1時間半後に「これが天然パーマです」",
+      "publishedAt": "2026-12-15T11:00:09.000Z",
+      "videoUrl": "https://www.youtube.com/shorts/QL13iN66Q3g",
+      "thumbnailUrl": "https://i2.ytimg.com/vi/QL13iN66Q3g/hqdefault.jpg"
+    },
+    {
+      "id": "FeOg_IcwgTw",
+      "title": "後閑信一さん「普通断るよ！」GP直前に出演を決めた吉田拓矢選手の「気持ちの器」",
+      "publishedAt": "2026-12-15T10:30:14.000Z",
+      "videoUrl": "https://www.youtube.com/shorts/FeOg_IcwgTw",
+      "thumbnailUrl": "https://i3.ytimg.com/vi/FeOg_IcwgTw/hqdefault.jpg"
+    },
+    {
+      "id": "nx3l-hBLcDA",
+      "title": "芦澤大輔選手の最後のひと言「絶対見てくれよな」 こうちゃん「滑ってましたね 今ね 完全に」",
+      "publishedAt": "2026-12-15T09:00:31.000Z",
+      "videoUrl": "https://www.youtube.com/shorts/nx3l-hBLcDA",
+      "thumbnailUrl": "https://i3.ytimg.com/vi/nx3l-hBLcDA/hqdefault.jpg"
+    },
+    {
+      "id": "p96huLZoCT0",
+      "title": "芦澤大輔選手、常総学院ラグビー部のキャプテンだった高校時代「引っ張られてました」",
+      "publishedAt": "2026-12-15T07:00:30.000Z",
+      "videoUrl": "https://www.youtube.com/shorts/p96huLZoCT0",
+      "thumbnailUrl": "https://i1.ytimg.com/vi/p96huLZoCT0/hqdefault.jpg"
+    },
     {
       "id": "YvK-0PFRHE4",
       "title": "芦澤大輔選手、令和の絶滅危惧種のマーク屋「私も天然記念物指定にしていただければ」",
@@ -23,34 +51,6 @@
       "publishedAt": "2026-12-14T09:00:27.000Z",
       "videoUrl": "https://www.youtube.com/shorts/KhClI0VEjgY",
       "thumbnailUrl": "https://i4.ytimg.com/vi/KhClI0VEjgY/hqdefault.jpg"
-    },
-    {
-      "id": "pOn5-WOF1l0",
-      "title": "三宅伸さん、締め切り1分前に降りてくる車券「2点で10万円ですからね」",
-      "publishedAt": "2026-12-14T07:00:15.000Z",
-      "videoUrl": "https://www.youtube.com/shorts/pOn5-WOF1l0",
-      "thumbnailUrl": "https://i1.ytimg.com/vi/pOn5-WOF1l0/hqdefault.jpg"
-    },
-    {
-      "id": "U7yA_kZkxTk",
-      "title": "【12/21(月)21:30】桜花賞・海老澤清杯（川崎GⅢ）決勝の前夜祭｜第一部を無料配信｜競輪ドラゴン",
-      "publishedAt": "2026-12-13T15:45:09.000Z",
-      "videoUrl": "https://www.youtube.com/watch?v=U7yA_kZkxTk",
-      "thumbnailUrl": "https://i2.ytimg.com/vi/U7yA_kZkxTk/hqdefault.jpg"
-    },
-    {
-      "id": "uxoHa-vZjWA",
-      "title": "芦澤大輔選手、全盛期の競走得点は120点「1開催だけ 1開催だけ」",
-      "publishedAt": "2026-12-13T11:00:14.000Z",
-      "videoUrl": "https://www.youtube.com/shorts/uxoHa-vZjWA",
-      "thumbnailUrl": "https://i2.ytimg.com/vi/uxoHa-vZjWA/hqdefault.jpg"
-    },
-    {
-      "id": "22FoNmv1NEM",
-      "title": "芦澤大輔選手が宿口陽一選手のモノマネ「僕明日練習あるんで帰ります」",
-      "publishedAt": "2026-12-13T09:00:38.000Z",
-      "videoUrl": "https://www.youtube.com/shorts/22FoNmv1NEM",
-      "thumbnailUrl": "https://i3.ytimg.com/vi/22FoNmv1NEM/hqdefault.jpg"
     }
   ]
 }
