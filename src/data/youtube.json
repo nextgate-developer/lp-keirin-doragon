@@ -1,6 +1,6 @@
 {
   "mode": "rss",
-  "snapshotDate": "2026-12-16",
+  "snapshotDate": "2026-12-17",
   "sourceUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC_O34vySXuFXrXhbSy1Z23g",
   "channelUrl": "https://www.youtube.com/@keirindragon",
   "promotion": {
@@ -10,6 +10,13 @@
     "thumbnailUrl": "https://i.ytimg.com/vi/fiz99QP0YIQ/hq2.jpg"
   },
   "videos": [
+    {
+      "id": "BlxGtHtyjPU",
+      "title": "佐藤慎太郎選手 本音トーク13連発 辞めたら一番やりたいのは上半身の筋トレ!?【競輪ドラゴン】",
+      "publishedAt": "2026-12-17T07:00:31.000Z",
+      "videoUrl": "https://www.youtube.com/watch?v=BlxGtHtyjPU",
+      "thumbnailUrl": "https://i3.ytimg.com/vi/BlxGtHtyjPU/hqdefault.jpg"
+    },
     {
       "id": "jMipI5PCKlY",
       "title": "平原康多さん「何軒引っ越してんす、あいつ？」吉田拓矢選手の出世の仕方を理想と語る",
@@ -44,13 +51,6 @@
       "publishedAt": "2026-12-15T09:00:31.000Z",
       "videoUrl": "https://www.youtube.com/shorts/nx3l-hBLcDA",
       "thumbnailUrl": "https://i3.ytimg.com/vi/nx3l-hBLcDA/hqdefault.jpg"
-    },
-    {
-      "id": "p96huLZoCT0",
-      "title": "芦澤大輔選手、常総学院ラグビー部のキャプテンだった高校時代「引っ張られてました」",
-      "publishedAt": "2026-12-15T07:00:30.000Z",
-      "videoUrl": "https://www.youtube.com/shorts/p96huLZoCT0",
-      "thumbnailUrl": "https://i1.ytimg.com/vi/p96huLZoCT0/hqdefault.jpg"
     }
   ]
 }
