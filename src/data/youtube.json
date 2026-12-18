@@ -1,6 +1,6 @@
 {
   "mode": "rss",
-  "snapshotDate": "2026-12-17",
+  "snapshotDate": "2026-12-18",
   "sourceUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC_O34vySXuFXrXhbSy1Z23g",
   "channelUrl": "https://www.youtube.com/@keirindragon",
   "promotion": {
@@ -10,6 +10,20 @@
     "thumbnailUrl": "https://i.ytimg.com/vi/fiz99QP0YIQ/hq2.jpg"
   },
   "videos": [
+    {
+      "id": "asPmC8XqyB8",
+      "title": "【神回】競輪ドラゴン初の会員オフ会ダイジェスト！レジェンドたちと飲みながら語り尽くした夜🐉",
+      "publishedAt": "2026-12-18T03:55:12.000Z",
+      "videoUrl": "https://www.youtube.com/shorts/asPmC8XqyB8",
+      "thumbnailUrl": "https://i2.ytimg.com/vi/asPmC8XqyB8/hqdefault.jpg"
+    },
+    {
+      "id": "famOTszxCJE",
+      "title": "吉田 拓矢選手 KEIRINグランプリへ本音!?「ワクワクさせるレースをします」【GP直前スペシャル】競輪ドラゴン",
+      "publishedAt": "2026-12-18T00:21:54.000Z",
+      "videoUrl": "https://www.youtube.com/watch?v=famOTszxCJE",
+      "thumbnailUrl": "https://i3.ytimg.com/vi/famOTszxCJE/hqdefault.jpg"
+    },
     {
       "id": "BlxGtHtyjPU",
       "title": "佐藤慎太郎選手 本音トーク13連発 辞めたら一番やりたいのは上半身の筋トレ!?【競輪ドラゴン】",
@@ -37,20 +51,6 @@
       "publishedAt": "2026-12-15T11:00:09.000Z",
       "videoUrl": "https://www.youtube.com/shorts/QL13iN66Q3g",
       "thumbnailUrl": "https://i2.ytimg.com/vi/QL13iN66Q3g/hqdefault.jpg"
-    },
-    {
-      "id": "FeOg_IcwgTw",
-      "title": "後閑信一さん「普通断るよ！」GP直前に出演を決めた吉田拓矢選手の「気持ちの器」",
-      "publishedAt": "2026-12-15T10:30:14.000Z",
-      "videoUrl": "https://www.youtube.com/shorts/FeOg_IcwgTw",
-      "thumbnailUrl": "https://i3.ytimg.com/vi/FeOg_IcwgTw/hqdefault.jpg"
-    },
-    {
-      "id": "nx3l-hBLcDA",
-      "title": "芦澤大輔選手の最後のひと言「絶対見てくれよな」 こうちゃん「滑ってましたね 今ね 完全に」",
-      "publishedAt": "2026-12-15T09:00:31.000Z",
-      "videoUrl": "https://www.youtube.com/shorts/nx3l-hBLcDA",
-      "thumbnailUrl": "https://i3.ytimg.com/vi/nx3l-hBLcDA/hqdefault.jpg"
     }
   ]
 }
