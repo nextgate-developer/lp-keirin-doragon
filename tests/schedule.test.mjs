@@ -51,3 +51,18 @@ test('old routes and FAQ anchor work; unknown or external routes are rejected',(
   assert.equal(legacyDestination('#/https://example.com',routes),null);
   assert.equal(legacyDestination('#/unknown.html',routes),null);
 });
+test('January 2027 shift: 5 GⅢ meets, 15 sessions, night 21:00-22:30 and final-day 14:30-16:45, Dec sessions kept',()=>{
+  const jan=topics.filter(t=>t.slug.startsWith('2027-01-'));
+  assert.equal(jan.length,5);
+  const rows=jan.flatMap(t=>t.sessions);
+  assert.equal(rows.length,15);
+  for(const t of jan){
+    assert.equal(t.grade,'GⅢ');assert.equal(t.sessions.length,3);
+    const [a,b,c]=t.sessions.map(displayTime);
+    assert.equal(a,'21:00〜22:30');assert.equal(b,'21:00〜22:30');assert.equal(c,'14:30〜16:45');
+  }
+  assert.deepEqual(jan.flatMap(t=>t.sessions.map(s=>s.startsAt.slice(0,10))),['2027-01-05','2027-01-06','2027-01-07','2027-01-10','2027-01-11','2027-01-12','2027-01-15','2027-01-16','2027-01-17','2027-01-22','2027-01-23','2027-01-24','2027-01-29','2027-01-30','2027-01-31']);
+  assert.ok(topics.some(t=>t.slug==='2026-12-18-kawasaki')&&topics.some(t=>t.slug==='2026-12-27-iwakitaira'));
+  const text=JSON.stringify(jan);
+  for(const w of ['予想','買い目','オンラインサロン','G3','GIII'])assert.ok(!text.includes(w),w);
+});

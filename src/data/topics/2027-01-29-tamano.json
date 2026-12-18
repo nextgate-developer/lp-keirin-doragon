@@ -1,0 +1,40 @@
+{
+  "slug": "2027-01-29-tamano",
+  "title": "玉藻杯争覇戦",
+  "headingSuffix": "夜2回と決勝の日の昼にライブ",
+  "category": "配信予定",
+  "grade": "GⅢ",
+  "venue": "玉野",
+  "teaserTitle": "GⅢ 玉藻杯争覇戦",
+  "shortTitle": "GⅢ 玉藻杯争覇戦",
+  "featuredOrder": 17,
+  "tentative": false,
+  "note": "2027年1月から試験的に、GⅢの2日目・3日目の夜（21:00〜22:30）と決勝の日の昼（14:30〜16:45）に配信します。夜の回のゲストは21:15ごろから登場します。玉野から配信します。",
+  "facts": [],
+  "sessions": [
+    {
+      "startsAt": "2027-01-29T21:00:00+09:00",
+      "endsAt": "2027-01-29T22:30:00+09:00",
+      "approximate": false,
+      "stage": "2日目の夜",
+      "target": "2日目のレース",
+      "guest": "三宅伸さん"
+    },
+    {
+      "startsAt": "2027-01-30T21:00:00+09:00",
+      "endsAt": "2027-01-30T22:30:00+09:00",
+      "approximate": false,
+      "stage": "3日目の夜",
+      "target": "3日目のレース",
+      "guest": "三宅伸さん"
+    },
+    {
+      "startsAt": "2027-01-31T14:30:00+09:00",
+      "endsAt": "2027-01-31T16:45:00+09:00",
+      "approximate": false,
+      "stage": "決勝の日の昼",
+      "target": "決勝",
+      "guest": "三宅伸さん"
+    }
+  ]
+}

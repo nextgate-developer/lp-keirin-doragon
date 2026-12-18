@@ -1,0 +1,40 @@
+{
+  "slug": "2027-01-10-wakayama",
+  "title": "和歌山グランプリ",
+  "headingSuffix": "夜2回と決勝の日の昼にライブ",
+  "category": "配信予定",
+  "grade": "GⅢ",
+  "venue": "和歌山",
+  "teaserTitle": "GⅢ 和歌山グランプリ",
+  "shortTitle": "GⅢ 和歌山グランプリ",
+  "featuredOrder": 14,
+  "tentative": false,
+  "note": "2027年1月から試験的に、GⅢの2日目・3日目の夜（21:00〜22:30）と決勝の日の昼（14:30〜16:45）に配信します。夜の回のゲストは21:15ごろから登場します。",
+  "facts": [],
+  "sessions": [
+    {
+      "startsAt": "2027-01-10T21:00:00+09:00",
+      "endsAt": "2027-01-10T22:30:00+09:00",
+      "approximate": false,
+      "stage": "2日目の夜",
+      "target": "2日目のレース",
+      "guest": "三宅伸さん"
+    },
+    {
+      "startsAt": "2027-01-11T21:00:00+09:00",
+      "endsAt": "2027-01-11T22:30:00+09:00",
+      "approximate": false,
+      "stage": "3日目の夜",
+      "target": "3日目のレース",
+      "guest": "後閑信一さん"
+    },
+    {
+      "startsAt": "2027-01-12T14:30:00+09:00",
+      "endsAt": "2027-01-12T16:45:00+09:00",
+      "approximate": false,
+      "stage": "決勝の日の昼",
+      "target": "決勝",
+      "guest": "後閑信一さん"
+    }
+  ]
+}

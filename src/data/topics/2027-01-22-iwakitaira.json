@@ -1,0 +1,40 @@
+{
+  "slug": "2027-01-22-iwakitaira",
+  "title": "いわき金杯争奪戦",
+  "headingSuffix": "夜2回と決勝の日の昼にライブ",
+  "category": "配信予定",
+  "grade": "GⅢ",
+  "venue": "いわき平",
+  "teaserTitle": "GⅢ いわき金杯争奪戦",
+  "shortTitle": "GⅢ いわき金杯争奪戦",
+  "featuredOrder": 16,
+  "tentative": false,
+  "note": "2027年1月から試験的に、GⅢの2日目・3日目の夜（21:00〜22:30）と決勝の日の昼（14:30〜16:45）に配信します。夜の回のゲストは21:15ごろから登場します。ゲストは調整中です。決まり次第お知らせします。",
+  "facts": [],
+  "sessions": [
+    {
+      "startsAt": "2027-01-22T21:00:00+09:00",
+      "endsAt": "2027-01-22T22:30:00+09:00",
+      "approximate": false,
+      "stage": "2日目の夜",
+      "target": "2日目のレース",
+      "guest": "平原康多さん"
+    },
+    {
+      "startsAt": "2027-01-23T21:00:00+09:00",
+      "endsAt": "2027-01-23T22:30:00+09:00",
+      "approximate": false,
+      "stage": "3日目の夜",
+      "target": "3日目のレース",
+      "guest": "三宅伸さん"
+    },
+    {
+      "startsAt": "2027-01-24T14:30:00+09:00",
+      "endsAt": "2027-01-24T16:45:00+09:00",
+      "approximate": false,
+      "stage": "決勝の日の昼",
+      "target": "決勝",
+      "guest": "調整中"
+    }
+  ]
+}

@@ -24,7 +24,7 @@
       "approximate": false,
       "stage": "初日の前夜祭",
       "target": "初日（12/19）",
-      "guest": "三宅伸"
+      "guest": "三宅伸さん"
     },
     {
       "startsAt": "2026-12-19T21:30:00+09:00",
@@ -32,7 +32,7 @@
       "approximate": false,
       "stage": "2日目の前夜祭",
       "target": "2日目（12/20）",
-      "guest": "平原康多"
+      "guest": "平原康多さん"
     },
     {
       "startsAt": "2026-12-20T21:30:00+09:00",
@@ -40,7 +40,7 @@
       "approximate": false,
       "stage": "準決勝の前夜祭",
       "target": "準決勝（12/21）",
-      "guest": "平原康多"
+      "guest": "平原康多さん"
     },
     {
       "startsAt": "2026-12-21T21:30:00+09:00",
@@ -48,7 +48,7 @@
       "approximate": false,
       "stage": "決勝の前夜祭",
       "target": "決勝（12/22）",
-      "guest": "後閑信一"
+      "guest": "後閑信一さん"
     }
   ]
 }

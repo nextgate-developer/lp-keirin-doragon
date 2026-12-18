@@ -1,0 +1,40 @@
+{
+  "slug": "2027-01-05-tachikawa",
+  "title": "鳳凰賞典レース",
+  "headingSuffix": "夜2回と決勝の日の昼にライブ",
+  "category": "配信予定",
+  "grade": "GⅢ",
+  "venue": "立川",
+  "teaserTitle": "GⅢ 鳳凰賞典レース",
+  "shortTitle": "GⅢ 鳳凰賞典レース",
+  "featuredOrder": 13,
+  "tentative": false,
+  "note": "1/1（金）〜3（日）の配信はお休みです。1/5（火）からスタートします。2027年1月から試験的に、GⅢの2日目・3日目の夜（21:00〜22:30）と決勝の日の昼（14:30〜16:45）に配信します。夜の回のゲストは21:15ごろから登場します。",
+  "facts": [],
+  "sessions": [
+    {
+      "startsAt": "2027-01-05T21:00:00+09:00",
+      "endsAt": "2027-01-05T22:30:00+09:00",
+      "approximate": false,
+      "stage": "2日目の夜",
+      "target": "2日目のレース",
+      "guest": "平原康多さん"
+    },
+    {
+      "startsAt": "2027-01-06T21:00:00+09:00",
+      "endsAt": "2027-01-06T22:30:00+09:00",
+      "approximate": false,
+      "stage": "3日目の夜",
+      "target": "3日目のレース",
+      "guest": "三宅伸さん"
+    },
+    {
+      "startsAt": "2027-01-07T14:30:00+09:00",
+      "endsAt": "2027-01-07T16:45:00+09:00",
+      "approximate": false,
+      "stage": "決勝の日の昼",
+      "target": "決勝",
+      "guest": "後閑信一さん"
+    }
+  ]
+}
