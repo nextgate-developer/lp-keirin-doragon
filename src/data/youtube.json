@@ -1,6 +1,6 @@
 {
   "mode": "rss",
-  "snapshotDate": "2026-12-18",
+  "snapshotDate": "2026-12-19",
   "sourceUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC_O34vySXuFXrXhbSy1Z23g",
   "channelUrl": "https://www.youtube.com/@keirindragon",
   "promotion": {
@@ -10,6 +10,20 @@
     "thumbnailUrl": "https://i.ytimg.com/vi/fiz99QP0YIQ/hq2.jpg"
   },
   "videos": [
+    {
+      "id": "EOnKhcXIc9I",
+      "title": "吉田拓矢選手、眞杉匠選手とGP並び決定の瞬間「前でやらせてくれと…心中するつもりで」",
+      "publishedAt": "2026-12-19T08:00:02.000Z",
+      "videoUrl": "https://www.youtube.com/shorts/EOnKhcXIc9I",
+      "thumbnailUrl": "https://i2.ytimg.com/vi/EOnKhcXIc9I/hqdefault.jpg"
+    },
+    {
+      "id": "hmHLN_l8YBU",
+      "title": "【12/18(金)21:30】桜花賞・海老澤清杯（川崎GⅢ）初日の前夜祭｜第一部を無料配信｜競輪ドラゴン",
+      "publishedAt": "2026-12-19T01:06:20.000Z",
+      "videoUrl": "https://www.youtube.com/watch?v=hmHLN_l8YBU",
+      "thumbnailUrl": "https://i1.ytimg.com/vi/hmHLN_l8YBU/hqdefault.jpg"
+    },
     {
       "id": "asPmC8XqyB8",
       "title": "【神回】競輪ドラゴン初の会員オフ会ダイジェスト！レジェンドたちと飲みながら語り尽くした夜🐉",
@@ -37,20 +51,6 @@
       "publishedAt": "2026-12-16T11:00:08.000Z",
       "videoUrl": "https://www.youtube.com/shorts/jMipI5PCKlY",
       "thumbnailUrl": "https://i3.ytimg.com/vi/jMipI5PCKlY/hqdefault.jpg"
-    },
-    {
-      "id": "vSgBALCBQfc",
-      "title": "三宅伸さん「これ本心ですね」吉田拓矢選手を優勝してほしい選手の一人とGP直前に語る",
-      "publishedAt": "2026-12-16T07:00:22.000Z",
-      "videoUrl": "https://www.youtube.com/shorts/vSgBALCBQfc",
-      "thumbnailUrl": "https://i3.ytimg.com/vi/vSgBALCBQfc/hqdefault.jpg"
-    },
-    {
-      "id": "QL13iN66Q3g",
-      "title": "芦澤大輔選手が人生初パーマで登場 1時間半後に「これが天然パーマです」",
-      "publishedAt": "2026-12-15T11:00:09.000Z",
-      "videoUrl": "https://www.youtube.com/shorts/QL13iN66Q3g",
-      "thumbnailUrl": "https://i2.ytimg.com/vi/QL13iN66Q3g/hqdefault.jpg"
     }
   ]
 }
