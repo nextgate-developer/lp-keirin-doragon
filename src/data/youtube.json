@@ -1,6 +1,6 @@
 {
   "mode": "rss",
-  "snapshotDate": "2026-12-19",
+  "snapshotDate": "2026-12-20",
   "sourceUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC_O34vySXuFXrXhbSy1Z23g",
   "channelUrl": "https://www.youtube.com/@keirindragon",
   "promotion": {
@@ -10,6 +10,13 @@
     "thumbnailUrl": "https://i.ytimg.com/vi/fiz99QP0YIQ/hq2.jpg"
   },
   "videos": [
+    {
+      "id": "JDfcxW07060",
+      "title": "三宅伸さん、ナポリタンにマヨネーズ！？競輪ドラゴン初のオフ会オフショット🍝",
+      "publishedAt": "2026-12-20T07:00:09.000Z",
+      "videoUrl": "https://www.youtube.com/shorts/JDfcxW07060",
+      "thumbnailUrl": "https://i3.ytimg.com/vi/JDfcxW07060/hqdefault.jpg"
+    },
     {
       "id": "SXd8otuL1-M",
       "title": "【12/19(土)21:30】桜花賞・海老澤清杯（川崎GⅢ）2日目の前夜祭｜第一部を無料配信｜競輪ドラゴン",
@@ -44,13 +51,6 @@
       "publishedAt": "2026-12-18T03:55:12.000Z",
       "videoUrl": "https://www.youtube.com/shorts/asPmC8XqyB8",
       "thumbnailUrl": "https://i2.ytimg.com/vi/asPmC8XqyB8/hqdefault.jpg"
-    },
-    {
-      "id": "famOTszxCJE",
-      "title": "吉田 拓矢選手 KEIRINグランプリへ本音!?「ワクワクさせるレースをします」【GP直前スペシャル】競輪ドラゴン",
-      "publishedAt": "2026-12-18T00:21:54.000Z",
-      "videoUrl": "https://www.youtube.com/watch?v=famOTszxCJE",
-      "thumbnailUrl": "https://i3.ytimg.com/vi/famOTszxCJE/hqdefault.jpg"
     }
   ]
 }
