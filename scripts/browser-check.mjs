@@ -255,7 +255,7 @@ try{
     assert.ok(!JSON.stringify(await events()).includes('not-collected'));
     await check('.registration-cta .cta-label','registration_click','bottom_registration','registration','external');
     await check('.live-cta .live-play','live_click','live_section','live','external');
-    await check('.content-card-line .content-card-label','line_click','contents_cards','line','external');
+    await check('.content-card-line .content-card-label','line_click','contents_cards','line','internal');
     await check('.social-link[data-link="line"]','line_click','footer_sns','line','external');
     await check('.social-link[data-link="youtube"]','sns_click','footer_sns','youtube','external');
     await check('.social-link[data-link="x"]','sns_click','footer_sns','x','external');
