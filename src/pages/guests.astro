@@ -1,0 +1,149 @@
+---
+import Base from '../layouts/Base.astro';
+import KdHead from '../components/KdHead.astro';
+import FloatingRegistration from '../components/FloatingRegistration.astro';
+import PageFooter from '../components/PageFooter.astro';
+import guestsData from '../data/guests.json';
+import voicesData from '../data/voices.json';
+
+const voices = Array.isArray(voicesData.items) ? voicesData.items.filter((v) => v && v.body) : [];
+const activeNote = guestsData.associationNote ? `（${guestsData.associationNote}）` : '';
+---
+<Base
+  title="出演者と実績一覧｜競輪ドラゴン"
+  description="競輪ドラゴンに登場した現役選手・レジェンドOB・ガールズケイリンOG・各界特別ゲストの出演実績一覧です。"
+  bodyClass="topics-page service-page kd-page guests-page"
+>
+  <KdHead slot="head"/>
+  <div class="news-shell" data-floating-page>
+    <nav class="breadcrumbs" aria-label="パンくずリスト">
+      <a href="/">トップ</a><span aria-hidden="true">/</span><span>出演者と実績一覧</span>
+    </nav>
+    <header class="news-title">
+      <p class="eyebrow">GUEST LINEUP</p>
+      <h1>出演者と実績一覧</h1>
+      <p>現役トップ選手{activeNote}、GⅠ覇者のレジェンドOB、ガールズケイリンOG、各界の特別ゲストの出演実績をまとめています。</p>
+      <p class="guests-policy">{guestsData.policyNote}</p>
+    </header>
+
+    <main>
+      {guestsData.groups.map((group) => {
+        const badgeText = group.id === 'active' ? (guestsData.associationNote || '') : (group.badge || '');
+        return (
+          <section class={`guests-band guests-band--${group.theme}`} aria-labelledby={`guests-${group.id}`}>
+            <div class="guests-band-head">
+              <h2 id={`guests-${group.id}`}>{group.heading}</h2>
+              {badgeText && <span class="guests-badge">{badgeText}</span>}
+            </div>
+            <p class="guests-band-lead">{group.lead}</p>
+            <ol class="guests-list">
+              {group.items.map((g) => (
+                <li class="guest-card">
+                  <span class="guest-no" aria-hidden="true">{g.no}</span>
+                  <div class="guest-body">
+                    <h3>{g.name}<small>{g.honorific}</small></h3>
+                    <p class="guest-meta">{g.meta}</p>
+                    <p class="guest-appear">{g.appearance}</p>
+                    <p class="guest-summary">{g.summary}</p>
+                    {g.videos.length > 0 && (
+                      <div class="guest-videos">
+                        {g.videos.map((v, idx) => (
+                          <a
+                            class={idx === 0 ? 'guest-yt' : 'guest-yt guest-yt--sub'}
+                            href={v.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            data-track-video-action="external"
+                            data-track-video-id={v.id}
+                            data-track-video-kind="youtube_video"
+                            data-track-video-title={v.title}
+                            data-track-placement="guests_page_video"
+                          >
+                            ▶ {v.label}
+                          </a>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
+        );
+      })}
+
+      {voices.length > 0 && (
+        <section class="guests-band guests-band--voices" aria-labelledby="guests-voices" data-voices-section>
+          <div class="guests-band-head">
+            <h2 id="guests-voices">会員の声</h2>
+            <span class="guests-badge">実際の感想</span>
+          </div>
+          <ul class="voices-list">
+            {voices.map((v) => (
+              <li class="voice-card">
+                <p class="voice-body">{v.body}</p>
+                <p class="voice-author">{v.author}{v.plan ? `（${v.plan}）` : ''}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <section class="service-panel guests-cta-panel" aria-labelledby="guests-cta-title">
+        <h2 id="guests-cta-title">まずは第一部の無料配信、または専用サイトで</h2>
+        <p>Gレース配信や特別配信の第二部は専用サイトでライブ配信中。チャットでゲストに直接質問もできます。</p>
+        <div class="service-trial-offer" data-floating-trigger>
+          <p class="trial-deadline">専用サイトでライブも限定動画もまとめて視聴</p>
+          <a
+            class="service-register"
+            data-link="registration"
+            data-utm-source="lp_guests"
+            data-utm-content="guests_page"
+            data-track-placement="guests_registration"
+          >会員登録へ進む</a>
+          <p class="trial-terms">※20歳以上の方対象。まずは公式LINEから配信案内だけ受け取ることもできます。</p>
+        </div>
+        <p class="guests-sub-links">
+          <a href="/topics.html">今後の配信予定を見る</a>
+          <a href="/line.html?utm_source=lp_guests">公式LINEで配信案内を受け取る</a>
+        </p>
+      </section>
+    </main>
+
+    <PageFooter/>
+  </div>
+  <FloatingRegistration mode="always"/>
+</Base>
+<style>
+  .guests-policy{margin-top:10px;padding:10px 12px;border:2px solid var(--k-ink);border-left:5px solid var(--k-navy);border-radius:8px;background:var(--k-note);color:var(--k-ink);font-size:12.5px;font-weight:700;line-height:1.7}
+  .guests-band{margin:20px -10px 0;padding:20px 10px 24px;border-top:2px solid var(--k-ink)}
+  .guests-band--yellow{background:var(--k-yellow)}
+  .guests-band--navy{background:var(--k-navy);color:#fff}
+  .guests-band--paper{background:#f7f8fb}
+  .guests-band--voices{background:#fff}
+  .guests-band-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
+  .guests-band-head h2{margin:0;padding:2px 10px;background:var(--k-ink);color:#fff;font-family:var(--k-disp);font-weight:400;font-size:18px;line-height:1.5}
+  .guests-band--navy .guests-band-head h2{background:#fff;color:var(--k-navy)}
+  .guests-badge{padding:2px 8px;border:2px solid var(--k-ink);border-radius:4px;background:#fff;color:var(--k-ink);font-size:12px;font-weight:900}
+  .guests-band--navy .guests-badge{background:var(--k-yellow)}
+  .guests-band-lead{margin:0 0 12px;font-size:13px;font-weight:700;line-height:1.65}
+  .guests-band--navy .guests-band-lead{color:var(--k-night-mute)}
+  .guests-list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+  .guest-card{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;padding:13px;border:2px solid var(--k-ink);border-radius:14px;background:#fff;color:var(--k-ink)}
+  .guest-no{display:grid;place-items:center;width:44px;height:44px;border-radius:4px;background:var(--k-navy);color:var(--k-yellow);font-family:var(--k-num);font-size:24px;line-height:1}
+  .guest-body h3{margin:0;font-family:var(--k-disp);font-weight:400;font-size:21px;line-height:1.25}
+  .guest-body h3 small{margin-left:2px;font-size:13px}
+  .guest-meta{margin:4px 0 0;font-size:12.5px;font-weight:900;color:var(--k-navy)}
+  .guest-appear{margin:5px 0 0;font-size:13px;font-weight:900;color:var(--k-ink)}
+  .guest-summary{margin:4px 0 0;font-size:13px;color:var(--k-mute);line-height:1.65}
+  .guest-videos{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .guest-yt{display:inline-flex;align-items:center;min-height:44px;padding:8px 13px;border:2px solid var(--k-ink);border-radius:7px;background:var(--k-yellow);color:var(--k-ink);font-size:13px;font-weight:900;text-decoration:none}
+  .guest-yt--sub{background:#fff}
+  .voices-list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+  .voice-card{padding:12px 14px;border:2px solid var(--k-ink);border-radius:10px;background:#fafbff}
+  .voice-body{margin:0;font-size:14px;line-height:1.75}
+  .voice-author{margin:6px 0 0;font-size:12px;font-weight:700;color:var(--k-mute);text-align:right}
+  .guests-cta-panel{margin:20px 0 8px}
+  .guests-sub-links{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 0;font-size:13.5px;font-weight:900}
+  .guests-sub-links a{display:inline-flex;align-items:center;min-height:44px;padding:8px 2px;color:var(--k-ink);text-decoration:underline;text-underline-offset:4px}
+</style>

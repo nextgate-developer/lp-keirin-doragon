@@ -1,0 +1,189 @@
+{
+  "associationNote": "選手会の了解のもと出演",
+  "policyNote": "出演者の顔写真は掲載せず、公開中のYouTube第一部・ショート実績のみを載せています（会員限定・第二部の内容は非公開）。",
+  "groups": [
+    {
+      "id": "active",
+      "heading": "現役トップ選手",
+      "badge": "選手会の了解のもと出演",
+      "lead": "GⅠ・KEIRINグランプリの舞台を走る現役選手が特別配信に登場",
+      "theme": "yellow",
+      "items": [
+        {
+          "no": "01",
+          "name": "佐藤慎太郎",
+          "honorific": "選手",
+          "meta": "福島・78期／GⅠ覇者",
+          "appearance": "2026/11/16 現役選手初登場スペシャル配信 出演",
+          "summary": "競輪祭（小倉GⅠ）直前の特別配信に出演。第一部の無料配信アーカイブと切り抜きショートを公開中。",
+          "videos": [
+            {
+              "label": "第一部アーカイブを見る",
+              "id": "UmRQVmHDWZA",
+              "url": "https://www.youtube.com/watch?v=UmRQVmHDWZA",
+              "title": "【11/16】現役選手初登場！佐藤慎太郎選手スペシャル配信｜X乗っ取られ騒動の真相も｜競輪祭（小倉GⅠ）前々検日｜競輪ドラゴン"
+            },
+            {
+              "label": "ショートを見る",
+              "id": "AaE4N6HyVrY",
+              "url": "https://www.youtube.com/shorts/AaE4N6HyVrY",
+              "title": "50歳で迎える競輪祭 佐藤慎太郎選手「優勝する気はあるよ」"
+            }
+          ]
+        },
+        {
+          "no": "02",
+          "name": "芦澤大輔",
+          "honorific": "選手",
+          "meta": "茨城・90期",
+          "appearance": "2026/11/28 芦澤大輔選手スペシャル配信 出演",
+          "summary": "競輪祭の振り返りや関東勢の話題を語った特別配信。第一部の無料配信アーカイブを公開中。",
+          "videos": [
+            {
+              "label": "第一部アーカイブを見る",
+              "id": "glpMfPP23Hs",
+              "url": "https://www.youtube.com/watch?v=glpMfPP23Hs",
+              "title": "【11/28】関東追込の跡目問題!? 芦澤大輔選手スペシャル 第2弾｜競輪祭のウラ話｜競輪ドラゴン"
+            }
+          ]
+        },
+        {
+          "no": "03",
+          "name": "吉田拓矢",
+          "honorific": "選手",
+          "meta": "茨城・107期／GⅠ覇者",
+          "appearance": "2026/12/17 GP直前スペシャル配信 出演",
+          "summary": "KEIRINグランプリ2026直前の特別配信に出演。意気込みや普段の素顔を語った第一部とショートを公開中。",
+          "videos": [
+            {
+              "label": "第一部アーカイブを見る",
+              "id": "famOTszxCJE",
+              "url": "https://www.youtube.com/watch?v=famOTszxCJE",
+              "title": "吉田 拓矢選手 KEIRINグランプリへ本音!?「ワクワクさせるレースをします」【GP直前スペシャル】競輪ドラゴン"
+            },
+            {
+              "label": "ショートを見る",
+              "id": "85bUX5ypDfI",
+              "url": "https://www.youtube.com/watch?v=85bUX5ypDfI",
+              "title": "吉田拓矢選手、GP前夜祭の深谷知広選手との裏話「俺単騎でいいの？って直前まで」"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "legends",
+      "heading": "レジェンドOB（GⅠ覇者）",
+      "badge": "GⅠ覇者",
+      "lead": "2026年10〜12月の前夜祭をはじめ、Gレース配信に出演してきた3人の元競輪選手",
+      "theme": "navy",
+      "items": [
+        {
+          "no": "04",
+          "name": "平原康多",
+          "honorific": "さん",
+          "meta": "元競輪選手・GⅠレース9勝",
+          "appearance": "2026年10〜12月 Gレース配信 出演（第二部・専用サイト限定）",
+          "summary": "呼び名「こー様」。元競輪選手・GⅠレース9勝。公開中のショート動画をYouTubeで視聴できます。",
+          "videos": [
+            {
+              "label": "公開ショートを見る",
+              "id": "oM9Fjmbkg3E",
+              "url": "https://www.youtube.com/shorts/oM9Fjmbkg3E",
+              "title": "平原康多さんが驚いた松本貴治選手のメンタル　6着以内でグランプリでも先行"
+            }
+          ]
+        },
+        {
+          "no": "05",
+          "name": "三宅伸",
+          "honorific": "さん",
+          "meta": "元競輪選手・GⅠ覇者",
+          "appearance": "2026年10〜12月 Gレース配信 出演",
+          "summary": "呼び名「伸兄」。明快なトークと人情味あふれる裏話で配信を盛り上げます。",
+          "videos": [
+            {
+              "label": "公開ショートを見る",
+              "id": "5GntkgB0fbM",
+              "url": "https://www.youtube.com/shorts/5GntkgB0fbM",
+              "title": "三宅伸さん「あのクラスならまず受かる」戦力外のプロ野球選手が競輪へ"
+            }
+          ]
+        },
+        {
+          "no": "06",
+          "name": "後閑信一",
+          "honorific": "さん",
+          "meta": "元競輪選手・GⅠ覇者",
+          "appearance": "2026年10〜12月 Gレース配信 出演",
+          "summary": "呼び名「後閑ニキ」。選手心理やラインの駆け引きを熱い言葉で紐解きます。",
+          "videos": [
+            {
+              "label": "公開ショートを見る",
+              "id": "kPR8CYPkbqo",
+              "url": "https://www.youtube.com/shorts/kPR8CYPkbqo",
+              "title": "後閑信一さん「みんな神山さんの税金分しか稼いでない」生涯獲得賞金 約30億の話"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "special",
+      "heading": "ガールズケイリンOG・各界特別ゲスト",
+      "badge": "特別企画",
+      "lead": "競輪祭前夜祭やオープン記念特別対談に登場した多彩なゲスト",
+      "theme": "paper",
+      "items": [
+        {
+          "no": "07",
+          "name": "福田礼佳",
+          "honorific": "さん",
+          "meta": "元ガールズケイリン・108期",
+          "appearance": "2026/11/17・11/19 競輪祭前夜祭 出演",
+          "summary": "競輪祭前夜祭に出演。公開中のショート動画をYouTubeで視聴できます。",
+          "videos": [
+            {
+              "label": "公開ショートを見る",
+              "id": "JkwgQG7ydQI",
+              "url": "https://www.youtube.com/shorts/JkwgQG7ydQI",
+              "title": "ガールズOGの福田礼佳さんが競輪ドラゴンポーズに挑戦「なんか変な汗出た」"
+            }
+          ]
+        },
+        {
+          "no": "08",
+          "name": "岩崎ゆみこ",
+          "honorific": "さん",
+          "meta": "元ガールズケイリン・116期",
+          "appearance": "2026/11/18・11/19 競輪祭前夜祭 出演",
+          "summary": "競輪祭女子王座戦の注目ポイントやガールズ選手の素顔を語りました。",
+          "videos": [
+            {
+              "label": "公開ショートを見る",
+              "id": "WQHO4qhAkxk",
+              "url": "https://www.youtube.com/shorts/WQHO4qhAkxk",
+              "title": "ガールズOGの岩崎ゆみこさんが競輪ドラゴンポーズに挑戦「元気ないですよね すいません」"
+            }
+          ]
+        },
+        {
+          "no": "09",
+          "name": "矢作芳人",
+          "honorific": "調教師",
+          "meta": "JRA調教師",
+          "appearance": "オープン記念特別対談 出演",
+          "summary": "レジェンド陣・アジフライ777さんとの特別対談。競馬と競輪、勝負の世界の共通点を語り合いました。",
+          "videos": [
+            {
+              "label": "対談本編を見る",
+              "id": "YTmaBUCBQaQ",
+              "url": "https://www.youtube.com/watch?v=YTmaBUCBQaQ",
+              "title": "競輪×競馬 夢のコラボ!? アジフライ777と矢作芳人調教師が競輪レジェンドと語る"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { load } from 'cheerio';
 import { topics,faq,site,featured,columns,newsColumns,dataColumns } from '../src/lib/data-node.mjs';
 import { displayTime,sessionDay,allSessions } from '../src/lib/schedule.mjs';
-const routes=['index.html','topics.html','faq.html','archives.html','column.html',...topics.map(t=>'topics/'+t.slug+'.html'),...columns.map(c=>'column/'+c.slug+'.html')];
+const routes=['index.html','topics.html','faq.html','archives.html','guests.html','column.html',...topics.map(t=>'topics/'+t.slug+'.html'),...columns.map(c=>'column/'+c.slug+'.html')];
 {const vg=fs.readFileSync('dist/viewing-guide.html','utf8');assert.ok(vg.includes('https://keirin-dragon.com/')&&vg.includes('noindex'),'viewing-guide.html must forward to the site');}
 for(const route of routes){
   const html=fs.readFileSync('dist/'+route,'utf8'),$=load(html);

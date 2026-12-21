@@ -7,6 +7,7 @@ export function GET() {
     { path: '/topics.html' },
     { path: '/faq.html' },
     { path: '/archives.html' },
+    { path: '/guests.html' },
     { path: '/column.html', lastmod: latestColumnDate },
     ...topics.map((t) => ({ path: `/topics/${t.slug}.html` })),
     ...columns.map((c) => ({ path: `/column/${c.slug}.html`, lastmod: c.dateModifiedIso })),
