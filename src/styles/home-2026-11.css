@@ -99,8 +99,19 @@ body.kd-top .kd-ticker-track .kd-ico:last-child{margin-right:0}
    ふだんは出演者の顔写真を置かず、文字の大きさと色の面で目立たせる（11/16の回だけ社長の判断でゲストの写真を紺の見出しの右に）。
    白いカードの中なのでボタンは赤。data-show-until を過ぎたら hidden になる（scripts/home-special.js） */
 body.kd-top .kd-special{padding:26px 12px 30px;background:var(--k-red) url(/assets/images/rd/bike-tile-ink.webp) 0 0/240px 180px}
-body.kd-top .kd-special[hidden]{display:none}
+body.kd-top .kd-special[hidden],body.kd-top .kd-special-card[hidden]{display:none}
+body.kd-top .kd-special-stack{display:grid;gap:18px}
 body.kd-top .kd-special-card{border:3px solid var(--k-ink);border-radius:10px;background:#fff;color:var(--k-ink);overflow:hidden;container-type:inline-size}
+body.kd-top .kd-special-poster{background:var(--k-ink);border-bottom:3px solid var(--k-ink)}
+body.kd-top .kd-special-poster img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+body.kd-top .kd-special-poster-title{margin:0 0 10px;font-family:var(--k-disp);font-weight:400;font-size:clamp(18px,5.4vw,22px);line-height:1.35;color:var(--k-ink)}
+body.kd-top .kd-special-poster-title>span{display:block}
+body.kd-top .kd-special-poster-title>span+span{color:var(--k-red)}
+body.kd-top .kd-special-actions{display:grid;gap:10px;margin-top:14px}
+body.kd-top .kd-special-cta{text-wrap:balance}
+body.kd-top .kd-special-actions .kd-special-cta{margin-top:0}
+body.kd-top .kd-special-actions a.kd-special-cta--member{background:var(--k-navy)}
+body.kd-top .kd-special-actions a.kd-special-cta--member:hover{background:var(--k-wall)}
 /* 紺の見出し：左に題とゲスト、右にゲストの写真（白いふち付きの切り抜き）。写真は文字の後ろに重ね、文字にかからない位置と大きさにする。
    大きさはカードの幅（cqw）で決めるので、スマホでもPCの柱でも同じ組みになる */
 body.kd-top .kd-special-head{display:grid;background:var(--k-navy) url(/assets/images/rd/bike-tile-white.webp) 0 0/240px 180px;overflow:hidden}

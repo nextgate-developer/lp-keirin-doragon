@@ -52,7 +52,14 @@
 
   /* お知らせカード：左に紺の見出し、右に日付とボタン */
   body.kd-top .kd-special{padding:52px var(--pc-pad) 56px}
+  body.kd-top .kd-special-stack{gap:24px}
   body.kd-top .kd-special-card{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+  body.kd-top .kd-special-card--poster{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+  body.kd-top .kd-special-poster{border-bottom:0;border-right:3px solid var(--k-ink);display:flex;align-items:center}
+  body.kd-top .kd-special-poster img{height:100%}
+  body.kd-top .kd-special-body--poster{display:flex;flex-direction:column;justify-content:center;gap:14px;padding:26px 30px}
+  body.kd-top .kd-special-poster-title{font-size:28px;margin-bottom:8px}
+  body.kd-top .kd-special-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:4px}
   body.kd-top .kd-special-head{align-content:center}
   body.kd-top .kd-special-lead{align-self:center;padding:28px 32px}
   body.kd-top .kd-special-head .kd-special-title{padding:0;font-size:40px;line-height:1.4}
