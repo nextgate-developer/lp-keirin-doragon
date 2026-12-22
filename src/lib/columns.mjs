@@ -174,8 +174,8 @@ export function renderMarkdown(markdown) {
 
     // Highlight "**この記事の答え**" callout block for AIO/readability
     if (para[0] === '**この記事の答え**' && para.length > 1) {
-      const body = para.slice(1).map((l) => renderInline(l)).join('<br/>');
-      html.push(`<aside class="column-answer" aria-label="この記事の答え"><p class="column-answer-label">この記事の答え</p><p>${body}</p></aside>`);
+      const body = para.slice(1).map((l) => `<p>${renderInline(l)}</p>`).join('');
+      html.push(`<aside class="column-answer" aria-label="この記事の答え"><p class="column-answer-label">この記事の答え</p>${body}</aside>`);
     } else {
       html.push(`<p>${para.map((l) => renderInline(l)).join('<br/>')}</p>`);
     }
