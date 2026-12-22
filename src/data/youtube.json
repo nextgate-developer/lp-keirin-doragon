@@ -1,6 +1,6 @@
 {
   "mode": "rss",
-  "snapshotDate": "2026-12-21",
+  "snapshotDate": "2026-12-22",
   "sourceUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC_O34vySXuFXrXhbSy1Z23g",
   "channelUrl": "https://www.youtube.com/@keirindragon",
   "promotion": {
@@ -10,6 +10,20 @@
     "thumbnailUrl": "https://i.ytimg.com/vi/fiz99QP0YIQ/hq2.jpg"
   },
   "videos": [
+    {
+      "id": "JcavuEyNM4E",
+      "title": "吉田拓矢選手、GP前夜祭の取材件数を暴露「一番少ないのが眞杉選手でした」最多は誰？",
+      "publishedAt": "2026-12-22T07:00:28.000Z",
+      "videoUrl": "https://www.youtube.com/shorts/JcavuEyNM4E",
+      "thumbnailUrl": "https://i3.ytimg.com/vi/JcavuEyNM4E/hqdefault.jpg"
+    },
+    {
+      "id": "U7yA_kZkxTk",
+      "title": "【12/21(月)21:30】桜花賞・海老澤清杯（川崎GⅢ）決勝の前夜祭｜第一部を無料配信｜競輪ドラゴン",
+      "publishedAt": "2026-12-22T01:11:46.000Z",
+      "videoUrl": "https://www.youtube.com/watch?v=U7yA_kZkxTk",
+      "thumbnailUrl": "https://i2.ytimg.com/vi/U7yA_kZkxTk/hqdefault.jpg"
+    },
     {
       "id": "Cdy3s2Z3S2k",
       "title": "脇本雄太選手を競馬で例えるとオルフェーヴル＆武豊騎手！？矢作芳人調教師のジャッジが的確すぎた",
@@ -37,20 +51,6 @@
       "publishedAt": "2026-12-21T07:00:23.000Z",
       "videoUrl": "https://www.youtube.com/shorts/2akNFxKlaN0",
       "thumbnailUrl": "https://i3.ytimg.com/vi/2akNFxKlaN0/hqdefault.jpg"
-    },
-    {
-      "id": "QpcLxcjwKHU",
-      "title": "【12/20(日)21:30】桜花賞・海老澤清杯（川崎GⅢ）準決勝の前夜祭｜第一部を無料配信｜競輪ドラゴン",
-      "publishedAt": "2026-12-21T01:15:45.000Z",
-      "videoUrl": "https://www.youtube.com/watch?v=QpcLxcjwKHU",
-      "thumbnailUrl": "https://i2.ytimg.com/vi/QpcLxcjwKHU/hqdefault.jpg"
-    },
-    {
-      "id": "FI3YNC53JdI",
-      "title": "KEIRINグランプリ9人をJRA騎手に例えたら的確すぎた！古性優作選手はあの名騎手！？",
-      "publishedAt": "2026-12-20T11:00:31.000Z",
-      "videoUrl": "https://www.youtube.com/shorts/FI3YNC53JdI",
-      "thumbnailUrl": "https://i3.ytimg.com/vi/FI3YNC53JdI/hqdefault.jpg"
     }
   ]
 }
