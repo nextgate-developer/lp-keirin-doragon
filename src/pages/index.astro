@@ -8,6 +8,7 @@ import LiveClipsPreview from '../components/LiveClipsPreview.astro';
 import PromoVideoPreview from '../components/PromoVideoPreview.astro';
 import { site, topics as allTopics, newsColumns } from '../lib/data.mjs';
 import { loadSiteConfig } from '../lib/site-config.mjs';
+import { buildOrganizationJsonLd, buildWebSiteJsonLd, toJsonLdString } from '../lib/seo-jsonld.mjs';
 import '../styles/home-2026-11.css';
 import '../styles/home-pc.css';
 import hero from '../fragments/home-hero.html?raw';
@@ -39,21 +40,19 @@ const topicNames = JSON.stringify(
 ).replaceAll('<', '\\u003c');
 
 const siteConfig = loadSiteConfig();
-const sameAs = [siteConfig.x, siteConfig.youtube, siteConfig.line].filter(
-  (u) => typeof u === 'string' && /^https:\/\//i.test(u)
+const organizationJsonLd = toJsonLdString(
+  buildOrganizationJsonLd({
+    siteUrl: site.site,
+    logoUrl: new URL('/assets/images/brand-logo-final-0929-640.1ed54c38f5ff.webp', site.site).href,
+    sameAsUrls: [siteConfig.x, siteConfig.youtube, siteConfig.line],
+  })
 );
-const organizationJsonLd = JSON.stringify({
-  '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: '競輪ドラゴン（株式会社ネクストゲート）',
-  url: site.site,
-  logo: new URL('/assets/images/brand-logo-final-0929-640.1ed54c38f5ff.webp', site.site).href,
-  sameAs,
-}).replaceAll('<', '\\u003c');
+const webSiteJsonLd = toJsonLdString(buildWebSiteJsonLd({ siteUrl: site.site }));
 ---
 <Base bodyClass="kd-top">
   <KdHead slot="head"/>
   <script type="application/ld+json" slot="head" is:inline set:html={organizationJsonLd}></script>
+  <script type="application/ld+json" slot="head" is:inline set:html={webSiteJsonLd}></script>
   <div class="kd-asset-bg-sky-background lp-canvas">
     <a class="skip-link" href="#about">サービス紹介へ進む</a>
     <main class="lp" id="top">
