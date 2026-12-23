@@ -1,6 +1,6 @@
 {
   "mode": "rss",
-  "snapshotDate": "2026-12-22",
+  "snapshotDate": "2026-12-23",
   "sourceUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC_O34vySXuFXrXhbSy1Z23g",
   "channelUrl": "https://www.youtube.com/@keirindragon",
   "promotion": {
@@ -10,6 +10,13 @@
     "thumbnailUrl": "https://i.ytimg.com/vi/fiz99QP0YIQ/hq2.jpg"
   },
   "videos": [
+    {
+      "id": "yv_nYjBSy7o",
+      "title": "【GP直前SP】松浦 悠士選手 中四国3番手・6番車を激白｜KEIRINグランプリ2026｜競輪ドラゴン",
+      "publishedAt": "2026-12-23T00:34:54.000Z",
+      "videoUrl": "https://www.youtube.com/watch?v=yv_nYjBSy7o",
+      "thumbnailUrl": "https://i2.ytimg.com/vi/yv_nYjBSy7o/hqdefault.jpg"
+    },
     {
       "id": "JcavuEyNM4E",
       "title": "吉田拓矢選手、GP前夜祭の取材件数を暴露「一番少ないのが眞杉選手でした」最多は誰？",
@@ -37,13 +44,6 @@
       "publishedAt": "2026-12-21T09:00:12.000Z",
       "videoUrl": "https://www.youtube.com/shorts/vuTe4nghTvk",
       "thumbnailUrl": "https://i3.ytimg.com/vi/vuTe4nghTvk/hqdefault.jpg"
-    },
-    {
-      "id": "yv_nYjBSy7o",
-      "title": "【GP直前SP】松浦 悠士選手 中四国3番手・6番車を激白｜KEIRINグランプリ2026｜競輪ドラゴン",
-      "publishedAt": "2026-12-21T08:08:58.000Z",
-      "videoUrl": "https://www.youtube.com/watch?v=yv_nYjBSy7o",
-      "thumbnailUrl": "https://i2.ytimg.com/vi/yv_nYjBSy7o/hqdefault.jpg"
     },
     {
       "id": "2akNFxKlaN0",
