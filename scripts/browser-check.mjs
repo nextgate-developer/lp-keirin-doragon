@@ -55,10 +55,10 @@ try{
     assert.equal(await promotion.getAttribute('data-pr-video-id'),clipsPreview.promotion.id);
     assert.equal(await promotion.locator('iframe').count(),0,'PR player must load only after interaction');
     assert.ok(await page.evaluate(()=>{
-      const hero=document.querySelector('.hero'),pr=document.querySelector('#promo-video'),topics=document.querySelector('#topics');
+      const hero=document.querySelector('.hero'),riders=document.querySelector('#active-riders'),pr=document.querySelector('#promo-video'),topics=document.querySelector('#topics'),people=document.querySelector('#people'),toreca=document.querySelector('#toreca'),reg=document.querySelector('#registration');
       const sections=Array.from(hero.parentElement.children).filter(el=>el.tagName==='SECTION');
-      return sections[sections.indexOf(hero)+1]===pr&&sections[sections.indexOf(pr)+1]===topics;
-    }),'PR belongs immediately after the hero and before TOPICS');
+      return sections[sections.indexOf(hero)+1]===riders&&sections[sections.indexOf(riders)+1]===pr&&sections[sections.indexOf(pr)+1]===topics&&sections[sections.indexOf(people)+1]===toreca&&sections[sections.indexOf(toreca)+1]===reg;
+    }),'active-riders belongs after hero, PR before TOPICS, and toreca before registration');
     await promotion.locator('.promo-poster').focus();await page.keyboard.press('Enter');
     assert.equal(await promotion.locator('iframe').getAttribute('src'),`https://www.youtube-nocookie.com/embed/${clipsPreview.promotion.id}?autoplay=0&rel=0`);
     await open('/');
