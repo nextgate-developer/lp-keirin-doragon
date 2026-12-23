@@ -1,0 +1,133 @@
+{
+  "config": {
+    "hideSponsorLogo": false,
+    "weeklyNextCard": true
+  },
+  "section": {
+    "badge": "GUESTS",
+    "kicker": "DIRECT TALK LIVE ／ 選手会の了解のもと出演",
+    "headingLines": [
+      "現役トップ選手と",
+      "直接話せる！"
+    ],
+    "subTitle": "これまでの出演選手一覧",
+    "lead": "会員限定のZoomライブでは、S級S班のスターや現役トップ選手へ直接質問したり、画面越しにやり取りしたりできます。これまでに登場した豪華メンバーをご紹介！"
+  },
+  "activeRiders": [
+    {
+      "id": "yoshida",
+      "no": "01",
+      "isFeature": true,
+      "rankBadge": "S級S班",
+      "name": "吉田拓矢",
+      "honorific": "選手",
+      "aff": "茨城・107期 ／ GⅠ覇者",
+      "badge": "S級S班・GⅠ覇者",
+      "catch": "関東を牽引する若きエースと直接トーク！素顔と勝負の本音に迫る",
+      "image": "/assets/images/rd/rider-yoshida.webp",
+      "imageTrimmed": "/assets/images/rd/rider-yoshida-trim.webp",
+      "accent": "#1f4fd8",
+      "videoUrl": "https://www.youtube.com/watch?v=famOTszxCJE"
+    },
+    {
+      "id": "matsuura",
+      "no": "02",
+      "isFeature": true,
+      "rankBadge": "S級S班",
+      "name": "松浦悠士",
+      "honorific": "選手",
+      "aff": "広島・98期 ／ GⅠ・GP覇者",
+      "badge": "S級S班・GP覇者",
+      "catch": "中国勢の頭脳派エースに勝負の舞台裏を直接質問！熱いやり取りが実現",
+      "image": "/assets/images/rd/rider-matsuura.webp",
+      "imageTrimmed": "/assets/images/rd/rider-matsuura.webp",
+      "accent": "#0b8a3a",
+      "videoUrl": "/topics/2026-12-22-gp-special-matsuura.html"
+    },
+    {
+      "id": "sato",
+      "no": "03",
+      "isFeature": false,
+      "rankBadge": "GⅠ・GP覇者",
+      "name": "佐藤慎太郎",
+      "honorific": "選手",
+      "aff": "福島・78期",
+      "badge": "GⅠ・GP覇者",
+      "catch": "現役選手初登場！熱い魂の本音トーク",
+      "image": "/assets/images/rd/rider-sato.webp",
+      "imageTrimmed": "/assets/images/rd/rider-sato.webp",
+      "accent": "#d8261f",
+      "videoUrl": "https://www.youtube.com/watch?v=UmRQVmHDWZA"
+    },
+    {
+      "id": "ashizawa",
+      "no": "04",
+      "isFeature": false,
+      "rankBadge": "関東の名マーカー",
+      "name": "芦澤大輔",
+      "honorific": "選手",
+      "aff": "茨城・90期",
+      "badge": "関東の名マーカー",
+      "catch": "ラインの美学と競輪界の裏話を語り尽くす",
+      "image": "/assets/images/rd/rider-ashizawa.webp",
+      "imageTrimmed": "/assets/images/rd/rider-ashizawa.webp",
+      "accent": "#d97706",
+      "videoUrl": "https://www.youtube.com/watch?v=glpMfPP23Hs"
+    }
+  ],
+  "toreca": {
+    "kicker": "DRAGON TRADING CARDS ／ 公式LINEで配信中",
+    "headingLines": [
+      "集めて楽しい！",
+      "限定・選手トレカ"
+    ],
+    "lead": "ライブ配信だけじゃ終わらない！公式LINEでは現役選手のオリジナルトレカを配信中。コレクションを広げながら、競輪をもっと楽しもう！",
+    "cards": [
+      {
+        "no": "001",
+        "name": "東龍之介",
+        "honorific": "選手",
+        "aff": "神奈川・96期",
+        "race": "小田原12R",
+        "image": "/assets/images/rd/toreca-001.webp",
+        "tilt": -4.5
+      },
+      {
+        "no": "002",
+        "name": "野口裕史",
+        "honorific": "選手",
+        "aff": "千葉・111期",
+        "race": "別府7R 7番車",
+        "image": "/assets/images/rd/toreca-002.webp",
+        "tilt": -2.0
+      },
+      {
+        "no": "003",
+        "name": "武藤龍生",
+        "honorific": "選手",
+        "aff": "埼玉・98期",
+        "race": "別府6R 2番車",
+        "image": "/assets/images/rd/toreca-003.webp",
+        "tilt": 1.5
+      },
+      {
+        "no": "010",
+        "name": "吉田有希",
+        "honorific": "選手",
+        "aff": "岐阜・119期",
+        "race": "川崎12R 3番車",
+        "image": "/assets/images/rd/toreca-010.webp",
+        "tilt": -2.5
+      },
+      {
+        "no": "011",
+        "name": "佐々木豪",
+        "honorific": "選手",
+        "aff": "愛媛・109期",
+        "race": "特別配信カード",
+        "image": "/assets/images/rd/toreca-011.webp",
+        "tilt": 4.0
+      }
+    ]
+  }
+}

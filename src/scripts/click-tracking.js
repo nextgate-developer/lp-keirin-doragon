@@ -9,6 +9,7 @@ const trackedPaths = {
   '/faq.html': ['faq_click', 'faq'],
   '/viewing-guide.html': ['viewing_guide_click', 'viewing_guide'],
   '/line.html': ['line_click', 'line'],
+  '/guests.html': ['content_click', 'guests'],
 };
 const mounted = new WeakMap();
 

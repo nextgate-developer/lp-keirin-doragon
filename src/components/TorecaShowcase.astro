@@ -1,0 +1,69 @@
+---
+import showcase from '../data/active-riders-toreca.json';
+
+const { toreca } = showcase;
+---
+<section class="kd-toreca section" id="toreca" aria-labelledby="toreca-title" data-track-placement="toreca_showcase">
+  <div class="kd-toreca-inner">
+    <div class="kd-toreca-head">
+      <p class="kd-toreca-kicker">{toreca.kicker}</p>
+      <h2 id="toreca-title" class="kd-head kd-toreca-heading">
+        <span class="kd-no" aria-hidden="true">SP</span>
+        <span class="kd-band kd-band--condensed">
+          {toreca.headingLines.map((line) => <span>{line}</span>)}
+        </span>
+      </h2>
+      <p class="kd-toreca-lead">{toreca.lead}</p>
+    </div>
+
+    <div class="kd-toreca-stage">
+      <ul class="kd-toreca-deck" aria-label="競輪ドラゴン 選手トレカ一覧">
+        {toreca.cards.map((card, idx) => (
+          <li class={`kd-toreca-item kd-toreca-item--${idx + 1}`} style={`--card-tilt:${card.tilt}deg`}>
+            <a
+              class="kd-toreca-card"
+              href="/line.html?utm_source=lp_toreca"
+              data-track-placement="toreca_showcase"
+              aria-label={`No.${card.no} ${card.name}${card.honorific}（${card.aff}）の選手トレカを公式LINEで見る`}
+            >
+              <span class="kd-toreca-frame">
+                <img
+                  src={card.image}
+                  width="300"
+                  height="484"
+                  alt={`選手トレカ No.${card.no} ${card.name}${card.honorific}（${card.aff}）`}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </span>
+              <span class="kd-toreca-meta">
+                <span class="kd-toreca-no">No.{card.no}</span>
+                <strong class="kd-toreca-name">{card.name}<small>{card.honorific}</small></strong>
+                <span class="kd-toreca-aff">{card.aff}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="kd-toreca-actions" data-track-placement="toreca_showcase">
+      <a
+        class="kd-toreca-btn kd-toreca-btn--line"
+        href="/line.html?utm_source=lp_toreca"
+        data-track-placement="toreca_showcase"
+      >公式LINEで選手トレカを受け取る</a>
+      <a
+        class="kd-toreca-btn kd-toreca-btn--member"
+        data-link="registration"
+        data-coming-soon="registration"
+        data-track-placement="toreca_showcase"
+        role="button"
+        tabindex="0"
+        aria-haspopup="dialog"
+        aria-controls="coming-soon-dialog"
+      >ファンサロン会員登録はこちら</a>
+    </div>
+    <p class="kd-toreca-note">※掲載カードは公式LINEで配信実績のある実在トレカの一部です。新カードも順次追加しています。</p>
+  </div>
+</section>
