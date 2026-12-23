@@ -9,9 +9,9 @@ const {
   hideSponsorLogo = showcase.config.hideSponsorLogo,
 } = Astro.props;
 
-const featuredRiders = showcase.activeRiders.filter((r) => r.isFeature);
-const regularRiders = showcase.activeRiders.filter((r) => !r.isFeature);
-const rem2 = regularRiders.length % 2;
+const riders = showcase.activeRiders;
+const rem2 = riders.length % 2;
+const rem4 = riders.length % 4;
 ---
 <section class="kd-riders-section section" id="active-riders" aria-labelledby="active-riders-title">
   <div class="kd-riders-head">
@@ -26,68 +26,34 @@ const rem2 = regularRiders.length % 2;
     <p class="kd-riders-lead">{showcase.section.lead}</p>
   </div>
 
-  <!-- S級S班 2トップ特大アピール枠 -->
-  <div class="kd-sban-wrap" aria-label="S級S班の出演選手">
-    <div class="kd-sban-bar">
-      <span class="kd-sban-pill">S級S班 TOP STAR</span>
-      <span class="kd-sban-caption">競輪界最高峰のS班選手とライブで直接やり取り！</span>
-    </div>
-    <ol class="kd-rider-grid kd-rider-grid--featured">
-      {featuredRiders.map((r) => {
-        const imgSrc = hideSponsorLogo && r.imageTrimmed ? r.imageTrimmed : r.image;
-        const isTrimmed = hideSponsorLogo && r.imageTrimmed && r.imageTrimmed !== r.image;
-        return (
-          <li class="kd-rider-card kd-rider-card--feature" style={`--rider-accent:${r.accent}`}>
-            <div class={`kd-rider-stage kd-rider-stage--feature${isTrimmed ? ' kd-rider-stage--bust' : ''}`}>
-              <span class="kd-rider-no" aria-hidden="true">{r.no}</span>
-              <img
-                class="kd-rider-photo"
-                src={imgSrc}
-                width="380"
-                height={isTrimmed ? '331' : '591'}
-                alt={`${r.name}${r.honorific}（${r.aff}）`}
-                loading="eager"
-                decoding="async"
-              />
-            </div>
-            <div class="kd-rider-info kd-rider-info--feature">
-              <span class="kd-rider-badge kd-rider-badge--inline kd-rider-badge--sban">{r.badge}</span>
-              <h3 class="kd-rider-name-line kd-rider-name-line--feature">
-                <span class="kd-rider-name-unit">{r.name}<small>{r.honorific}</small></span>
-              </h3>
-              <p class="kd-rider-aff">{r.aff}</p>
-              <p class="kd-rider-catch">{r.catch}</p>
-            </div>
-          </li>
-        );
-      })}
-    </ol>
-  </div>
-
-  <!-- その他の出演現役選手＋NEXT枠 -->
+  <!-- 全員並列グリッド（S級S班優先・知名度順） -->
   <ol
-    class="kd-rider-grid kd-rider-grid--regular"
+    class="kd-rider-grid"
+    data-rider-count={riders.length}
     data-rem2={rem2}
-    aria-label="これまでの出演現役選手"
+    data-rem4={rem4}
+    aria-label="これまでの出演現役選手一覧"
   >
-    {regularRiders.map((r) => {
+    {riders.map((r, idx) => {
       const imgSrc = hideSponsorLogo && r.imageTrimmed ? r.imageTrimmed : r.image;
+      const isTrimmed = hideSponsorLogo && r.imageTrimmed && r.imageTrimmed !== r.image;
+      const num = String(idx + 1).padStart(2, '0');
       return (
-        <li class="kd-rider-card" style={`--rider-accent:${r.accent}`}>
-          <div class="kd-rider-stage">
-            <span class="kd-rider-no" aria-hidden="true">{r.no}</span>
-            <span class="kd-rider-badge">{r.badge}</span>
+        <li class={`kd-rider-card${r.isSClass ? ' kd-rider-card--sban' : ''}`} style={`--rider-accent:${r.accent}`}>
+          <div class={`kd-rider-stage${isTrimmed ? ' kd-rider-stage--bust' : ''}`}>
+            <span class="kd-rider-no" aria-hidden="true">{num}</span>
             <img
               class="kd-rider-photo"
               src={imgSrc}
               width="380"
-              height="580"
+              height={isTrimmed ? '331' : '591'}
               alt={`${r.name}${r.honorific}（${r.aff}）`}
-              loading="lazy"
+              loading={idx < 4 ? 'eager' : 'lazy'}
               decoding="async"
             />
           </div>
           <div class="kd-rider-info">
+            <span class={`kd-rider-badge kd-rider-badge--inline${r.isSClass ? ' kd-rider-badge--sban' : ''}`}>{r.badge}</span>
             <h3 class="kd-rider-name-line">
               <span class="kd-rider-name-unit">{r.name}<small>{r.honorific}</small></span>
             </h3>

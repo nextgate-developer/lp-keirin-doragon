@@ -1,4 +1,4 @@
-/* LPトップ付近「これまでの出演選手一覧（S級S班2トップ特大）」＋LP下部「選手トレカ一覧」
+/* LPトップ付近「これまでの出演選手一覧（全員並列・S級S班優先＆知名度順）」＋LP下部「選手トレカ一覧」
    body.kd-top スコープで既存の home-2026-11.css / home-pc.css と完全に調和させる。 */
 
 /* 長体見出し＋行間詰めの力強いスポーツビジュアル */
@@ -59,43 +59,7 @@ body.kd-top .kd-riders-lead{
   color:var(--k-ink);
 }
 
-/* S級S班 2トップ特大アピール帯 */
-body.kd-top .kd-sban-wrap{
-  margin-bottom:14px;
-  padding:12px 10px 12px;
-  border:2.5px solid var(--k-ink);
-  border-radius:14px;
-  background:linear-gradient(155deg,#08153b 0%,#122b72 58%,#08153b 100%);
-  box-shadow:4px 4px 0 var(--k-ink);
-}
-body.kd-top .kd-sban-bar{
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  gap:6px 10px;
-  margin-bottom:10px;
-}
-body.kd-top .kd-sban-pill{
-  display:inline-block;
-  padding:3px 10px;
-  border:1.5px solid var(--k-ink);
-  border-radius:4px;
-  background:linear-gradient(135deg,#ffe24d 0%,#f5b800 100%);
-  color:var(--k-ink);
-  font-family:var(--k-num);
-  font-size:12px;
-  font-weight:900;
-  letter-spacing:.05em;
-  line-height:1.2;
-}
-body.kd-top .kd-sban-caption{
-  font-size:12.5px;
-  font-weight:900;
-  color:#fff;
-  line-height:1.4;
-}
-
-/* 選手カードグリッド（モバイル：S班は1列ワイド特大、下段は2列） */
+/* 全員並列グリッド（モバイル2列・PC4列。人数が増えても破綻しない） */
 body.kd-top .kd-rider-grid{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
@@ -103,10 +67,6 @@ body.kd-top .kd-rider-grid{
   margin:0;
   padding:0;
   list-style:none;
-}
-body.kd-top .kd-rider-grid--featured{
-  grid-template-columns:1fr;
-  gap:12px;
 }
 body.kd-top .kd-rider-card{
   display:flex;
@@ -118,37 +78,31 @@ body.kd-top .kd-rider-card{
   overflow:hidden;
   box-shadow:3px 3px 0 var(--k-ink);
 }
-body.kd-top .kd-rider-card--feature{
-  display:grid;
-  grid-template-columns:136px minmax(0,1fr);
-  border:2.5px solid #f5c400;
-  box-shadow:0 6px 16px rgba(0,0,0,.38),0 0 0 2px var(--k-ink);
+/* S級S班は並列サイズを揃えつつ、枠とバッジの金色アクセントで上質に差別化 */
+body.kd-top .kd-rider-card--sban{
+  box-shadow:3px 3px 0 var(--k-ink),0 0 0 2px #f5c400;
 }
 
-/* 切り抜き写真枠：IMG-02準拠（胴体まで入れてフレーム下端に必ず接地、上部余白でバッジ接触防止） */
+/* 切り抜き写真枠：IMG-02準拠（胴体まで入れてフレーム下端に必ず接地） */
 body.kd-top .kd-rider-stage{
   position:relative;
   display:flex;
   align-items:flex-end;
   justify-content:center;
-  height:196px;
-  padding:34px 4px 0;
+  height:192px;
+  padding:16px 4px 0;
   background:
     repeating-linear-gradient(-32deg,rgba(255,255,255,.06) 0 10px,transparent 10px 22px),
     radial-gradient(circle at 50% 30%,var(--rider-accent,var(--k-blue)) 0%,var(--k-navy) 74%,#08112e 100%);
   border-bottom:2px solid var(--k-ink);
   overflow:hidden;
 }
-body.kd-top .kd-rider-stage--feature{
-  height:100%;
-  min-height:196px;
-  padding:32px 4px 0;
+body.kd-top .kd-rider-card--sban .kd-rider-stage{
   background:
-    radial-gradient(circle at 50% 20%,rgba(255,226,77,.28) 0%,transparent 52%),
-    repeating-linear-gradient(-32deg,rgba(255,255,255,.08) 0 10px,transparent 10px 22px),
-    radial-gradient(circle at 50% 36%,var(--rider-accent,var(--k-blue)) 0%,#0b1d52 76%,#060d24 100%);
-  border-bottom:0;
-  border-right:2.5px solid #f5c400;
+    radial-gradient(circle at 50% 18%,rgba(255,226,77,.24) 0%,transparent 52%),
+    repeating-linear-gradient(-32deg,rgba(255,255,255,.07) 0 10px,transparent 10px 22px),
+    radial-gradient(circle at 50% 34%,var(--rider-accent,var(--k-blue)) 0%,var(--k-navy) 74%,#08112e 100%);
+  border-bottom-color:#d49e00;
 }
 body.kd-top .kd-rider-stage--bust{
   padding:10px 0 0;
@@ -182,53 +136,34 @@ body.kd-top .kd-rider-no{
   font-size:15px;
   line-height:1.1;
 }
+/* バッジはテキストエリア上部にインライン配置（顔被り・省略切れを物理防止） */
 body.kd-top .kd-rider-badge{
-  position:absolute;
-  top:6px;
-  right:6px;
-  z-index:2;
-  max-width:calc(100% - 46px);
-  padding:2px 6px;
+  display:inline-block;
+  align-self:flex-start;
+  max-width:100%;
+  padding:2px 7px;
   border:1.5px solid var(--k-ink);
   border-radius:4px;
-  background:var(--k-yellow);
-  color:var(--k-ink);
+  background:#eef2ff;
+  color:var(--k-navy);
   font-size:12px;
   font-weight:900;
-  line-height:1.15;
+  line-height:1.2;
   white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
 }
 body.kd-top .kd-rider-badge--sban{
   background:linear-gradient(135deg,#ffef78 0%,#f5b800 100%);
+  color:var(--k-ink);
   border-color:var(--k-ink);
-  box-shadow:0 2px 6px rgba(0,0,0,.22);
-}
-body.kd-top .kd-rider-badge--inline{
-  position:static;
-  align-self:flex-start;
-  max-width:100%;
-  padding:3px 8px;
-  font-size:12px;
-  white-space:nowrap;
-  overflow:visible;
-  text-overflow:clip;
 }
 body.kd-top .kd-rider-info{
   display:flex;
   flex-direction:column;
-  gap:4px;
+  gap:5px;
   padding:10px 9px 12px;
   flex:1;
 }
-body.kd-top .kd-rider-info--feature{
-  justify-content:center;
-  gap:6px;
-  padding:14px 12px;
-  background:linear-gradient(180deg,#fffef6 0%,#ffffff 100%);
-}
-/* 選手名の途中改行分断を物理防止 */
+/* 選手名の途中改行分断を物理防止・Zen Kaku Gothic New 900で画数潰れ防止 */
 body.kd-top .kd-rider-name-line{
   margin:0;
   font-family:"Zen Kaku Gothic New",sans-serif;
@@ -237,11 +172,6 @@ body.kd-top .kd-rider-name-line{
   line-height:1.25;
   color:var(--k-ink);
   overflow:hidden;
-}
-body.kd-top .kd-rider-name-line--feature{
-  font-family:"Zen Kaku Gothic New",sans-serif;
-  font-weight:900;
-  font-size:clamp(21px,5.8vw,26px);
 }
 body.kd-top .kd-rider-name-unit{
   display:inline-block;
@@ -270,13 +200,13 @@ body.kd-top .kd-rider-catch{
   color:var(--k-mute);
 }
 
-/* NEXT PLAYER 枠 */
+/* NEXT PLAYER 枠：端数に応じて自動的に横幅を埋めて空白ゼロにする */
 body.kd-top .kd-rider-next{
   background:linear-gradient(135deg,var(--k-navy) 0%,#14358a 100%);
   color:#fff;
 }
-body.kd-top .kd-rider-grid--regular[data-rem2="0"] .kd-rider-next{grid-column:1/-1}
-body.kd-top .kd-rider-grid--regular[data-rem2="1"] .kd-rider-next{grid-column:span 1}
+body.kd-top .kd-rider-grid[data-rem2="0"] .kd-rider-next{grid-column:1/-1}
+body.kd-top .kd-rider-grid[data-rem2="1"] .kd-rider-next{grid-column:span 1}
 body.kd-top .kd-rider-next-inner{
   display:flex;
   flex-direction:column;
@@ -510,51 +440,47 @@ body.kd-top .kd-toreca-note{
   color:var(--k-night-mute);
 }
 
-/* PC 専用（1100px以上）：S級S班2トップ特大＋下段2名＆NEXT横並び＋トレカ5枚横展開 */
+/* PC 専用（1100px以上）：全員並列4列グリッド＋トレカ5枚横展開 */
 @media (min-width:1100px){
   body.kd-top .kd-riders-section{
     margin-top:52px;
     padding:68px var(--pc-pad) 74px;
   }
   body.kd-top .kd-riders-lead{font-size:17px;max-width:820px}
-  body.kd-top .kd-sban-wrap{
-    margin-bottom:22px;
-    padding:22px 24px 24px;
-  }
-  body.kd-top .kd-sban-pill{font-size:14px;padding:4px 12px}
-  body.kd-top .kd-sban-caption{font-size:16px}
-  body.kd-top .kd-rider-grid--featured{
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:24px;
-  }
-  body.kd-top .kd-rider-card--feature{
-    display:flex;
-    flex-direction:column;
-  }
-  body.kd-top .kd-rider-stage{height:252px;padding:34px 6px 0}
-  body.kd-top .kd-rider-stage--feature{
-    height:344px;
-    padding:36px 6px 0;
-    border-right:0;
-    border-bottom:2.5px solid #f5c400;
-  }
-  body.kd-top .kd-rider-info{padding:14px 14px 16px}
-  body.kd-top .kd-rider-info--feature{padding:18px 20px 20px}
-  body.kd-top .kd-rider-name-line{font-size:23px}
-  body.kd-top .kd-rider-name-line--feature{font-size:30px}
-  body.kd-top .kd-rider-name-unit small{font-size:14px}
-  body.kd-top .kd-rider-name-line--feature .kd-rider-name-unit small{font-size:16px}
-
-  body.kd-top .kd-rider-grid--regular{
-    grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.15fr);
+  body.kd-top .kd-rider-grid{
+    grid-template-columns:repeat(4,minmax(0,1fr));
     gap:20px;
   }
-  body.kd-top .kd-rider-grid--regular[data-rem2="0"] .kd-rider-next{grid-column:auto}
+  body.kd-top .kd-rider-stage{height:270px;padding:18px 6px 0}
+  body.kd-top .kd-rider-info{padding:14px 14px 16px;gap:6px}
+  body.kd-top .kd-rider-name-line{font-size:23px}
+  body.kd-top .kd-rider-name-unit small{font-size:14px}
   body.kd-top .kd-rider-aff{font-size:13.5px}
-  body.kd-top .kd-rider-catch{font-size:14px}
-  body.kd-top .kd-rider-next-inner{padding:24px 26px;gap:12px}
+  body.kd-top .kd-rider-catch{font-size:13.5px}
+
+  /* 4人・8人・12人（余り0）→ NEXT枠は全幅バナー、端数1〜3人→残列スパンで空白ゼロ */
+  body.kd-top .kd-rider-grid[data-rem4="0"] .kd-rider-next{grid-column:1/-1}
+  body.kd-top .kd-rider-grid[data-rem4="1"] .kd-rider-next{grid-column:span 3}
+  body.kd-top .kd-rider-grid[data-rem4="2"] .kd-rider-next{grid-column:span 2}
+  body.kd-top .kd-rider-grid[data-rem4="3"] .kd-rider-next{grid-column:span 1}
+  body.kd-top .kd-rider-grid[data-rem4="0"] .kd-rider-next-inner{
+    flex-direction:row;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    padding:20px 26px;
+    gap:12px 24px;
+  }
+  body.kd-top .kd-rider-grid[data-rem4="1"] .kd-rider-next-inner,
+  body.kd-top .kd-rider-grid[data-rem4="2"] .kd-rider-next-inner{
+    flex-direction:column;
+    align-items:flex-start;
+    justify-content:center;
+    padding:28px 34px;
+    gap:14px;
+  }
   body.kd-top .kd-next-title{font-size:24px}
-  body.kd-top .kd-next-copy{font-size:14.5px}
+  body.kd-top .kd-next-copy{font-size:14.5px;max-width:560px}
 
   body.kd-top .kd-riders-cta-bar{
     grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);

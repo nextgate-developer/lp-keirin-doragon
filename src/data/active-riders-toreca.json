@@ -1,7 +1,8 @@
 {
   "config": {
     "hideSponsorLogo": false,
-    "weeklyNextCard": true
+    "weeklyNextCard": true,
+    "sortPolicy": "S級S班優先＋知名度順（現役選手配信終了ごとに自動追加・高橋さん適宜点検）"
   },
   "section": {
     "badge": "GUESTS",
@@ -17,11 +18,10 @@
     {
       "id": "yoshida",
       "no": "01",
-      "isFeature": true,
-      "rankBadge": "S級S班",
+      "isSClass": true,
       "name": "吉田拓矢",
       "honorific": "選手",
-      "aff": "茨城・107期 ／ GⅠ覇者",
+      "aff": "茨城・107期",
       "badge": "S級S班・GⅠ覇者",
       "catch": "関東を牽引する若きエースと直接トーク！素顔と勝負の本音に迫る",
       "image": "/assets/images/rd/rider-yoshida.webp",
@@ -32,11 +32,10 @@
     {
       "id": "matsuura",
       "no": "02",
-      "isFeature": true,
-      "rankBadge": "S級S班",
+      "isSClass": true,
       "name": "松浦悠士",
       "honorific": "選手",
-      "aff": "広島・98期 ／ GⅠ・GP覇者",
+      "aff": "広島・98期",
       "badge": "S級S班・GP覇者",
       "catch": "中国勢の頭脳派エースに勝負の舞台裏を直接質問！熱いやり取りが実現",
       "image": "/assets/images/rd/rider-matsuura.webp",
@@ -47,8 +46,7 @@
     {
       "id": "sato",
       "no": "03",
-      "isFeature": false,
-      "rankBadge": "GⅠ・GP覇者",
+      "isSClass": false,
       "name": "佐藤慎太郎",
       "honorific": "選手",
       "aff": "福島・78期",
@@ -62,8 +60,7 @@
     {
       "id": "ashizawa",
       "no": "04",
-      "isFeature": false,
-      "rankBadge": "関東の名マーカー",
+      "isSClass": false,
       "name": "芦澤大輔",
       "honorific": "選手",
       "aff": "茨城・90期",
