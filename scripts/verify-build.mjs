@@ -3,8 +3,10 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import { load } from 'cheerio';
 import { topics,faq,site,featured,columns,newsColumns,dataColumns } from '../src/lib/data-node.mjs';
+import guestsData from '../src/data/guests.json' with { type: 'json' };
+import { guestPages } from '../src/lib/guests.mjs';
 import { displayTime,sessionDay,allSessions } from '../src/lib/schedule.mjs';
-const routes=['index.html','topics.html','faq.html','archives.html','guests.html','column.html',...topics.map(t=>'topics/'+t.slug+'.html'),...columns.map(c=>'column/'+c.slug+'.html')];
+const routes=['index.html','topics.html','faq.html','archives.html','guests.html',...guestPages(guestsData).map(g=>'guests/'+g.slug+'.html'),'column.html',...topics.map(t=>'topics/'+t.slug+'.html'),...columns.map(c=>'column/'+c.slug+'.html')];
 {const vg=fs.readFileSync('dist/viewing-guide.html','utf8');assert.ok(vg.includes('https://keirin-dragon.com/')&&vg.includes('noindex'),'viewing-guide.html must forward to the site');}
 for(const route of routes){
   const html=fs.readFileSync('dist/'+route,'utf8'),$=load(html);
@@ -97,6 +99,19 @@ for(const c of columns){
   }else{
     assert.equal(colList(`.column-news-section [data-column-card="${c.slug}"]`).length,1,`news column ${c.slug} must be in column-news-section`);
   }
+}
+// 出演者の個別ページ：一覧からのリンク・パンくず・動画の構造化データ・サイトマップ
+const guestList=load(fs.readFileSync('dist/guests.html','utf8'));
+for(const g of guestPages(guestsData)){
+  const route='/guests/'+g.slug+'.html',gp=load(fs.readFileSync('dist'+route,'utf8'));
+  assert.equal(guestList(`a.guest-more[href="${route}"]`).length,1,`${g.slug}: link missing on guests.html`);
+  const lds=gp('script[type="application/ld+json"]').toArray().map(el=>JSON.parse(gp(el).text()));
+  assert.equal(lds.find(x=>x['@type']==='BreadcrumbList')?.itemListElement?.length,3,`${g.slug}: BreadcrumbList JSON-LD missing`);
+  const videoLd=lds.find(x=>x['@type']==='VideoObject');
+  assert.ok(videoLd?.name&&videoLd.thumbnailUrl&&videoLd.uploadDate,`${g.slug}: VideoObject JSON-LD incomplete`);
+  assert.ok(gp('h1').text().includes(g.name+g.honorific),`${g.slug}: h1 must include the guest name`);
+  assert.equal(gp('.column-body section').length,g.page.sections.length,`${g.slug}: section count mismatch`);
+  assert.ok(sitemapXml.includes(`<loc>${new URL(route,site.site).href}</loc><lastmod>${g.page.updatedAt}</lastmod>`),`sitemap missing ${g.slug}`);
 }
 assert.equal(load(fs.readFileSync('dist/archives.html','utf8'))('.archive-grid').length,1);
 assert.equal(load(fs.readFileSync('dist/404.html','utf8'))('meta[name="robots"]').attr('content'),'noindex,follow');

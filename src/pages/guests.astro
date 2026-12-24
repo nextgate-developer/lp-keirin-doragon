@@ -5,6 +5,7 @@ import FloatingRegistration from '../components/FloatingRegistration.astro';
 import PageFooter from '../components/PageFooter.astro';
 import guestsData from '../data/guests.json';
 import voicesData from '../data/voices.json';
+import { guestPath } from '../lib/guests.mjs';
 
 const voices = Array.isArray(voicesData.items) ? voicesData.items.filter((v) => v && v.body) : [];
 const activeNote = guestsData.associationNote ? `（${guestsData.associationNote}）` : '';
@@ -63,6 +64,9 @@ const activeNote = guestsData.associationNote ? `（${guestsData.associationNote
                           </a>
                         ))}
                       </div>
+                    )}
+                    {g.slug && g.page && (
+                      <a class="guest-more" href={guestPath(g)} data-track-placement="guests_page_detail">{g.name}{g.honorific}が話したことを読む</a>
                     )}
                   </div>
                 </li>
@@ -139,6 +143,7 @@ const activeNote = guestsData.associationNote ? `（${guestsData.associationNote
   .guest-videos{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
   .guest-yt{display:inline-flex;align-items:center;min-height:44px;padding:8px 13px;border:2px solid var(--k-ink);border-radius:7px;background:var(--k-yellow);color:var(--k-ink);font-size:13px;font-weight:900;text-decoration:none}
   .guest-yt--sub{background:#fff}
+  .guest-more{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;color:var(--k-ink);font-size:13.5px;font-weight:900;text-decoration:underline;text-underline-offset:4px}
   .voices-list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
   .voice-card{padding:12px 14px;border:2px solid var(--k-ink);border-radius:10px;background:#fafbff}
   .voice-body{margin:0;font-size:14px;line-height:1.75}

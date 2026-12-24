@@ -1,4 +1,6 @@
+import guestsData from '../data/guests.json';
 import { topics, columns, site } from '../lib/data.mjs';
+import { guestPages, guestPath } from '../lib/guests.mjs';
 
 export function GET() {
   const latestColumnDate = columns.map((c) => c.dateModifiedIso).filter(Boolean).sort().at(-1);
@@ -9,6 +11,7 @@ export function GET() {
     { path: '/archives.html' },
     { path: '/guests.html' },
     { path: '/column.html', lastmod: latestColumnDate },
+    ...guestPages(guestsData).map((g) => ({ path: guestPath(g), lastmod: g.page.updatedAt })),
     ...topics.map((t) => ({ path: `/topics/${t.slug}.html` })),
     ...columns.map((c) => ({ path: `/column/${c.slug}.html`, lastmod: c.dateModifiedIso })),
   ];

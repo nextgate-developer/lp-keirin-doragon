@@ -1,0 +1,199 @@
+---
+import Base from '../../layouts/Base.astro';
+import KdHead from '../../components/KdHead.astro';
+import PageFooter from '../../components/PageFooter.astro';
+import guestsData from '../../data/guests.json';
+import { columns, site } from '../../lib/data.mjs';
+import { cornerName } from '../../lib/columns.mjs';
+import { clockLabel, guestPages, guestPath } from '../../lib/guests.mjs';
+import { toJsonLdString } from '../../lib/seo-jsonld.mjs';
+import { loadSiteConfig, withUtm } from '../../lib/site-config.mjs';
+
+export function getStaticPaths() {
+  return guestPages(guestsData).map((guest) => ({ params: { slug: guest.slug }, props: { guest } }));
+}
+
+const { guest } = Astro.props;
+const { page } = guest;
+const fullName = `${guest.name}${guest.honorific}`;
+const siteConfig = loadSiteConfig();
+const canonicalUrl = new URL(guestPath(guest), site.site).href;
+const watchUrl = `https://www.youtube.com/watch?v=${page.video.id}`;
+const embedUrl = `https://www.youtube-nocookie.com/embed/${page.video.id}?rel=0`;
+const related = page.relatedColumns.map((slug) => columns.find((c) => c.slug === slug)).filter(Boolean);
+const lineHref = withUtm('/line.html', { source: 'guests', content: guest.slug });
+const registrationHref = withUtm(siteConfig.registration || 'https://keirin-dragon.com/', {
+  source: 'guests',
+  content: guest.slug,
+});
+
+const breadcrumbJsonLd = toJsonLdString({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'トップ', item: new URL('/', site.site).href },
+    { '@type': 'ListItem', position: 2, name: '出演者と実績一覧', item: new URL('/guests.html', site.site).href },
+    { '@type': 'ListItem', position: 3, name: fullName, item: canonicalUrl },
+  ],
+});
+const videoJsonLd = toJsonLdString({
+  '@context': 'https://schema.org',
+  '@type': 'VideoObject',
+  name: page.video.title,
+  description: page.video.description,
+  thumbnailUrl: `https://i.ytimg.com/vi/${page.video.id}/hqdefault.jpg`,
+  uploadDate: page.video.publishedAt,
+  duration: page.video.duration,
+  embedUrl: `https://www.youtube.com/embed/${page.video.id}`,
+  url: watchUrl,
+});
+---
+<Base
+  title={`${page.title}｜競輪ドラゴン`}
+  description={page.description}
+  bodyClass="topics-page column-page guest-detail-page kd-page"
+>
+  <KdHead slot="head"/>
+  <script type="application/ld+json" slot="head" is:inline set:html={breadcrumbJsonLd}></script>
+  <script type="application/ld+json" slot="head" is:inline set:html={videoJsonLd}></script>
+  <a class="skip-link" href="#main-content">本文へ進む</a>
+  <div class="news-shell">
+    <main id="main-content">
+      <nav class="breadcrumbs" aria-label="パンくず">
+        <a href="/">トップ</a><span aria-hidden="true">/</span><a href="/guests.html">出演者と実績一覧</a><span aria-hidden="true">/</span><span>{fullName}</span>
+      </nav>
+      <article class="column-article">
+        <header class="column-article-header">
+          <div class="topic-meta">
+            <span class="category">出演者</span>
+            <span>出演 <time datetime={page.appearedOn}>{page.appearedOn}</time></span>
+          </div>
+          <h1>{page.heading}</h1>
+        </header>
+
+        <div class="guest-intro">
+          <img src={page.photo.src} width={page.photo.width} height={page.photo.height} alt={fullName} decoding="async"/>
+          <div>
+            {page.lead.slice(0, 2).map((text) => <p>{text}</p>)}
+          </div>
+        </div>
+        {page.lead.slice(2).map((text) => <p class="guest-lead-rest">{text}</p>)}
+
+        <div class="guest-player">
+          <iframe
+            src={embedUrl}
+            title={page.video.title}
+            loading="lazy"
+            allow="encrypted-media; picture-in-picture; fullscreen"
+            allowfullscreen
+            referrerpolicy="strict-origin-when-cross-origin"
+          ></iframe>
+        </div>
+
+        <div class="column-body">
+          {page.sections.map((section) => (
+            <section>
+              <h2>{section.heading}</h2>
+              {section.paragraphs.map((text) => <p>{text}</p>)}
+              {section.quote && <blockquote class="guest-quote">「{section.quote}」</blockquote>}
+              {(section.after || []).map((text) => <p>{text}</p>)}
+              <p class="guest-jump">
+                <a
+                  href={`${watchUrl}&t=${section.start}s`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-track-video-action="external"
+                  data-track-video-id={page.video.id}
+                  data-track-video-kind="youtube_video"
+                  data-track-video-title={page.video.title}
+                  data-track-placement="guest_detail_video"
+                >動画の{clockLabel(section.start)}から見る</a>
+                {section.short && (
+                  <a
+                    href={`https://www.youtube.com/shorts/${section.short.id}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-track-video-action="external"
+                    data-track-video-id={section.short.id}
+                    data-track-video-kind="youtube_video"
+                    data-track-video-title={section.short.title}
+                    data-track-placement="guest_detail_short"
+                  >{section.short.label}</a>
+                )}
+              </p>
+            </section>
+          ))}
+          <p class="guest-note">{page.note}</p>
+
+          <h2>{fullName}のプロフィール</h2>
+          <div class="column-table-wrap">
+            <table class="column-table guest-profile">
+              <tbody>
+                {page.profile.map((row) => <tr><th scope="row">{row.label}</th><td>{row.value}</td></tr>)}
+              </tbody>
+            </table>
+          </div>
+          <p class="guest-sources">
+            経歴の出どころ：{page.sources.map((s, i) => <Fragment>{i > 0 && '、'}<a href={s.url} target="_blank" rel="noopener noreferrer">{s.label}</a></Fragment>)}
+          </p>
+        </div>
+
+        {related.length > 0 && (
+          <nav class="column-related" aria-label="あわせて読みたい">
+            <p class="column-related-heading">あわせて読みたい</p>
+            <ul class="column-related-list">
+              {related.map((r) => (
+                <li>
+                  <a class="column-related-link" href={`/column/${r.slug}.html`} data-track-placement="guest_detail_related">
+                    <span class="column-related-kind">{cornerName(r.kind)}</span>
+                    <span class="column-related-title">{r.title}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+
+        <section class="column-cta" aria-label="競輪ドラゴンのご案内">
+          <p class="column-cta-heading">{page.cta.heading}</p>
+          <p class="column-cta-lead">{page.cta.lead}</p>
+          <div class="column-cta-buttons">
+            <a class="column-cta-line" href={lineHref} data-track-placement="guest_detail_cta">公式LINEに登録する（無料）</a>
+            <a
+              class="column-cta-register"
+              href={registrationHref}
+              data-link="registration"
+              data-utm-source="guests"
+              data-utm-content={guest.slug}
+              data-track-placement="guest_detail_cta"
+            >会員登録はこちら</a>
+          </div>
+          <p class="column-age-note">車券の購入は20歳から。</p>
+        </section>
+
+        <dl class="column-meta-footer" aria-label="ページの情報">
+          <div><dt>書いた人</dt><dd>競輪ドラゴン編集部（株式会社ネクストゲート）</dd></div>
+          <div><dt>更新日</dt><dd>{page.updatedAt}</dd></div>
+        </dl>
+
+        <a class="back-to-list" href="/guests.html">← 出演者と実績一覧へ戻る</a>
+      </article>
+    </main>
+    <PageFooter/>
+  </div>
+</Base>
+<style>
+  .guest-intro{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;align-items:end;margin:0 0 16px;border-bottom:2px solid var(--k-ink)}
+  .guest-intro img{display:block;width:100%;height:auto}
+  .guest-intro>div{align-self:start}
+  .guest-intro p{margin:0 0 10px;font-size:14px;line-height:1.8;text-wrap:pretty}
+  .guest-lead-rest{margin:0 0 14px;font-size:14px;line-height:1.8}
+  .guest-player{overflow:hidden;border:2px solid var(--k-ink);border-radius:8px;background:var(--k-navy)}
+  .guest-player iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+  .guest-quote{margin:0 0 14px;padding:12px 14px;border:2px solid var(--k-ink);border-radius:8px;background:var(--k-yellow);font-size:16.5px;font-weight:900;line-height:1.65}
+  .guest-jump{display:flex;flex-wrap:wrap;gap:0 18px;font-size:13px}
+  .guest-jump a{display:inline-flex;align-items:center;min-height:44px}
+  .guest-note{margin-top:22px;padding-top:12px;border-top:1px solid var(--k-rule);font-size:13px;color:var(--k-mute)}
+  .guest-profile th{width:7.5em;border-bottom:1px solid var(--k-night-mute);white-space:normal;vertical-align:top}
+  .guest-sources{font-size:12px;line-height:1.8;color:var(--k-mute)}
+</style>
