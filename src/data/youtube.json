@@ -1,6 +1,6 @@
 {
   "mode": "rss",
-  "snapshotDate": "2026-12-23",
+  "snapshotDate": "2026-12-24",
   "sourceUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC_O34vySXuFXrXhbSy1Z23g",
   "channelUrl": "https://www.youtube.com/@keirindragon",
   "promotion": {
@@ -10,6 +10,13 @@
     "thumbnailUrl": "https://i.ytimg.com/vi/fiz99QP0YIQ/hq2.jpg"
   },
   "videos": [
+    {
+      "id": "Ok71uU2_YHA",
+      "title": "吉田拓矢選手、眞杉匠選手との関係を語る「相当ナメられてますよ」「深谷選手に平成の芋」",
+      "publishedAt": "2026-12-24T07:00:15.000Z",
+      "videoUrl": "https://www.youtube.com/shorts/Ok71uU2_YHA",
+      "thumbnailUrl": "https://i4.ytimg.com/vi/Ok71uU2_YHA/hqdefault.jpg"
+    },
     {
       "id": "qscKjBm9sR4",
       "title": "吉田拓矢選手、GP7番車の本音「本当は9番車が良かった」占いで縁起のいい色とは",
@@ -44,13 +51,6 @@
       "publishedAt": "2026-12-21T11:00:38.000Z",
       "videoUrl": "https://www.youtube.com/shorts/Cdy3s2Z3S2k",
       "thumbnailUrl": "https://i4.ytimg.com/vi/Cdy3s2Z3S2k/hqdefault.jpg"
-    },
-    {
-      "id": "vuTe4nghTvk",
-      "title": "【爆笑】山口拳矢選手は岩田望来騎手じゃなく父・岩田康誠騎手似！？矢作芳人調教師の分析に全員大爆笑",
-      "publishedAt": "2026-12-21T09:00:12.000Z",
-      "videoUrl": "https://www.youtube.com/shorts/vuTe4nghTvk",
-      "thumbnailUrl": "https://i3.ytimg.com/vi/vuTe4nghTvk/hqdefault.jpg"
     }
   ]
 }
