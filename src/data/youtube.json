@@ -1,6 +1,6 @@
 {
   "mode": "rss",
-  "snapshotDate": "2026-12-24",
+  "snapshotDate": "2026-12-25",
   "sourceUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC_O34vySXuFXrXhbSy1Z23g",
   "channelUrl": "https://www.youtube.com/@keirindragon",
   "promotion": {
@@ -10,6 +10,20 @@
     "thumbnailUrl": "https://i.ytimg.com/vi/fiz99QP0YIQ/hq2.jpg"
   },
   "videos": [
+    {
+      "id": "dZxta0L1SeQ",
+      "title": "吉田拓矢選手、プライベートでの声かけはOK？「本当に気軽に、嬉しいんで全然」",
+      "publishedAt": "2026-12-25T09:00:27.000Z",
+      "videoUrl": "https://www.youtube.com/shorts/dZxta0L1SeQ",
+      "thumbnailUrl": "https://i1.ytimg.com/vi/dZxta0L1SeQ/hqdefault.jpg"
+    },
+    {
+      "id": "_Gb4pKzsfzo",
+      "title": "松浦悠士選手、GP直前にギラギラ感ゼロ!?「2人と心中なんで」",
+      "publishedAt": "2026-12-25T07:00:31.000Z",
+      "videoUrl": "https://www.youtube.com/shorts/_Gb4pKzsfzo",
+      "thumbnailUrl": "https://i4.ytimg.com/vi/_Gb4pKzsfzo/hqdefault.jpg"
+    },
     {
       "id": "Ok71uU2_YHA",
       "title": "吉田拓矢選手、眞杉匠選手との関係を語る「相当ナメられてますよ」「深谷選手に平成の芋」",
@@ -37,20 +51,6 @@
       "publishedAt": "2026-12-22T07:00:28.000Z",
       "videoUrl": "https://www.youtube.com/shorts/JcavuEyNM4E",
       "thumbnailUrl": "https://i3.ytimg.com/vi/JcavuEyNM4E/hqdefault.jpg"
-    },
-    {
-      "id": "U7yA_kZkxTk",
-      "title": "【12/21(月)21:30】桜花賞・海老澤清杯（川崎GⅢ）決勝の前夜祭｜第一部を無料配信｜競輪ドラゴン",
-      "publishedAt": "2026-12-22T01:11:46.000Z",
-      "videoUrl": "https://www.youtube.com/watch?v=U7yA_kZkxTk",
-      "thumbnailUrl": "https://i2.ytimg.com/vi/U7yA_kZkxTk/hqdefault.jpg"
-    },
-    {
-      "id": "Cdy3s2Z3S2k",
-      "title": "脇本雄太選手を競馬で例えるとオルフェーヴル＆武豊騎手！？矢作芳人調教師のジャッジが的確すぎた",
-      "publishedAt": "2026-12-21T11:00:38.000Z",
-      "videoUrl": "https://www.youtube.com/shorts/Cdy3s2Z3S2k",
-      "thumbnailUrl": "https://i4.ytimg.com/vi/Cdy3s2Z3S2k/hqdefault.jpg"
     }
   ]
 }
