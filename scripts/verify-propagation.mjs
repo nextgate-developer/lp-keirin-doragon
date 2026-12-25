@@ -4,7 +4,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import assert from 'node:assert/strict';
 import { load } from 'cheerio';
-import { topics } from '../src/lib/data-node.mjs';
+import { topics, columns } from '../src/lib/data-node.mjs';
 fs.mkdirSync('test-results',{recursive:true});
 const fixture=fs.mkdtempSync(path.resolve('test-results/propagation-'));
 const data=path.join(fixture,'data'),output=path.join(fixture,'dist');
@@ -18,16 +18,18 @@ topic.sessions[0].endsAt=day+'T21:15:00+09:00';
 topic.sessions[0].guest='日程同期検証ゲスト';
 fs.writeFileSync(path.join(data,'topics',topic.slug+'.json'),JSON.stringify(topic,null,2));
 fs.writeFileSync(path.join(data,'archives.json'),JSON.stringify([{id:'verification-video',title:'公開動画の生成検証',publishedAt:'2026-10-06',videoUrl:'https://www.youtube.com/watch?v=dQw4w9WgXcQ',description:'テスト専用・公開しない'}]));
-// Verify that a 出来事 column appears on the homepage & top of /column.html while a データ column stays off the homepage.
+// Verify that a 出来事 column appears on the homepage (top 3 newsColumns) & top of /column.html even after 3+ real 読み物 columns exist.
+const latestColMs=Math.max(Date.parse('2026-12-08T00:00:00Z'),...columns.map(c=>Date.parse((c.publishedAt||c.updatedAt||c.fileDate||'2026-12-08')+'T00:00:00Z')).filter(Number.isFinite));
+const sampleNewsDate=new Date(latestColMs+86400000).toISOString().slice(0,10);
 fs.mkdirSync(path.join(data,'columns'),{recursive:true});
-fs.writeFileSync(path.join(data,'columns','2026-12-08-sample-news.md'),[
+fs.writeFileSync(path.join(data,'columns',`${sampleNewsDate}-sample-news.md`),[
   '---',
   '種類: 出来事',
   '題: 試しの出来事記事テスト',
   '説明文: トップ表示と一覧表示の切り替えを確認するテスト記事です。',
   '狙う言葉: テスト',
-  '公開日: 2026-12-08',
-  '更新日: 2026-12-08',
+  `公開日: ${sampleNewsDate}`,
+  `更新日: ${sampleNewsDate}`,
   '書いた人: 競輪ドラゴン編集部（株式会社ネクストゲート）',
   '確かめた人: テスト',
   '出どころ: KEIRIN.JP https://keirin.jp/',
@@ -63,7 +65,7 @@ const colListOut=read('column.html');
 assert.equal(colListOut('.column-news-section [data-column-card="sample-news"]').length,1,'出来事 column must appear at top of column list');
 assert.equal(colListOut('.column-data-section [data-column-card="gp-winners"]').length,1,'データ column must appear in data section of column list');
 const sitemapOut=fs.readFileSync(path.join(output,'sitemap.xml'),'utf8');
-assert.ok(sitemapOut.includes('/column/sample-news.html</loc><lastmod>2026-12-08</lastmod>'),'sitemap must include sample-news with lastmod');
+assert.ok(sitemapOut.includes(`/column/sample-news.html</loc><lastmod>${sampleNewsDate}</lastmod>`),'sitemap must include sample-news with lastmod');
 assert.ok(sitemapOut.includes('/column/gp-winners.html</loc><lastmod>'),'sitemap must include gp-winners with lastmod');
 fs.writeFileSync('test-results/propagation-latest.json',JSON.stringify({output}));
 assert.deepEqual(JSON.parse(fs.readFileSync('src/data/topics/'+topic.slug+'.json','utf8')),topics[0]);
