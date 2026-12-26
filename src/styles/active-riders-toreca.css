@@ -424,9 +424,21 @@ body.kd-top .kd-toreca-btn{
   cursor:pointer;
 }
 body.kd-top .kd-toreca-btn--line{
-  background:#06c755;
+  gap:8px;
+  background:var(--k-line);
   color:#fff;
   box-shadow:4px 4px 0 var(--k-ink);
+  text-shadow:0 1px 0 rgba(0,0,0,.18);
+}
+body.kd-top .kd-toreca-btn--line::before{
+  content:"";
+  flex:none;
+  width:24px;
+  height:23px;
+  background:var(--k-line-ico) center/contain no-repeat;
+}
+body.kd-top .kd-toreca-btn--line:hover{
+  background:var(--k-line-press);
 }
 body.kd-top .kd-toreca-btn--member{
   background:var(--k-yellow);
