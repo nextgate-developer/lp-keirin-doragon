@@ -1,0 +1,485 @@
+/* 競輪ドラゴン LP 軽量モーション一式（案A・案B・案C 統合テスト版）
+   - 外部ライブラリゼロ、transform / opacity 中心の GPU 合成のみ（CLS・横溢れゼロ）
+   - JS未実行環境では全要素100%表示（html.kd-motion-ready 時のみスクロール登場を適用）
+   - prefers-reduced-motion: reduce 時は全アニメーションを停止し既存の静止表示へ完全フォールバック */
+
+/* ==========================================================================
+   案A：【ファーストビュー＆CTA】ライブ臨場感＋申し込みボタン視線誘導
+   ========================================================================== */
+
+/* A-1. Zoom枠右上「ZOOM」バッジに赤LIVEランプ鼓動を追加 */
+body.kd-top .kd-zoom-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.18);
+}
+body.kd-top .kd-zoom-live::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ff3b30;
+  box-shadow: 0 0 0 0 rgba(255, 59, 48, 0.75);
+  animation: kd-live-pulse 2s ease-out infinite;
+}
+@keyframes kd-live-pulse {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(255, 59, 48, 0.8);
+  }
+  65% {
+    transform: scale(1.08);
+    box-shadow: 0 0 0 6px rgba(255, 59, 48, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(255, 59, 48, 0);
+  }
+}
+
+/* A-2. Zoomタイル「発話中アクティブ枠」リレー（こうちゃん → 平原さん → 三宅さん → 後閑さん） */
+body.kd-top .kd-tile--main::after,
+body.kd-top .kd-tile--name::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2.5px solid #28c840;
+  box-shadow: inset 0 0 10px rgba(40, 200, 64, 0.28);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+body.kd-top .kd-tile--main::after {
+  animation: kd-speaker-main 9.6s ease-in-out infinite;
+}
+body.kd-top .kd-tile--name:nth-child(1)::after {
+  animation: kd-speaker-sub 9.6s ease-in-out 3.6s infinite;
+}
+body.kd-top .kd-tile--name:nth-child(2)::after {
+  animation: kd-speaker-sub 9.6s ease-in-out 5.6s infinite;
+}
+body.kd-top .kd-tile--name:nth-child(3)::after {
+  animation: kd-speaker-sub 9.6s ease-in-out 7.6s infinite;
+}
+/* こうちゃん切り抜きイラスト：下端接地（IMG-02準拠）のまま語りかける微かな躍動 */
+body.kd-top .kd-tile--main img {
+  transform-origin: 50% 100%;
+  animation: kd-kochan-talk 9.6s ease-in-out infinite;
+}
+@keyframes kd-speaker-main {
+  0%, 4% { opacity: 0; }
+  8%, 33% { opacity: 1; }
+  38%, 100% { opacity: 0; }
+}
+@keyframes kd-speaker-sub {
+  0%, 2% { opacity: 0; }
+  5%, 18% { opacity: 1; }
+  22%, 100% { opacity: 0; }
+}
+@keyframes kd-kochan-talk {
+  0%, 100% { transform: scale(1); }
+  12% { transform: scale(1.024); }
+  24% { transform: scale(1.01); }
+  32% { transform: scale(1.022); }
+  40% { transform: scale(1); }
+}
+
+/* A-3. ファーストビュー「熱く語ろう」マーカーのポップ強調＆龍ワッペン着地・ステッチ回転 */
+body.kd-top .hero h1 mark {
+  display: inline-block;
+  transform-origin: left center;
+  animation: kd-hero-mark-pop 0.65s cubic-bezier(0.22, 1.35, 0.36, 1) 0.12s both;
+}
+@keyframes kd-hero-mark-pop {
+  0% { transform: scale(0.92) rotate(-1.5deg); }
+  65% { transform: scale(1.045) rotate(0.6deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+body.kd-top .kd-patch--hero {
+  animation: kd-patch-drop-hero 0.6s cubic-bezier(0.22, 1.35, 0.36, 1) 0.05s both;
+}
+@keyframes kd-patch-drop-hero {
+  0% { opacity: 0; transform: scale(0.75) rotate(-22deg); }
+  100% { opacity: 1; transform: rotate(-8deg) scale(1); }
+}
+body.kd-top .kd-patch::after {
+  animation: kd-patch-stitch 38s linear infinite;
+}
+@keyframes kd-patch-stitch {
+  to { transform: rotate(360deg); }
+}
+
+/* A-4. 申し込みCTAボタン：4.4秒周期のシャープな斜め光沢スウィープ＋物理スイッチ押下感 */
+body.kd-top :is(
+  .trial-offer .cta,
+  .kd-showcase-cta--primary,
+  .kd-special-cta,
+  .kd-toreca-btn,
+  .floating-registration-cta
+) {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.14s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.14s ease, background-color 0.2s ease;
+}
+body.kd-top :is(
+  .trial-offer .cta,
+  .kd-showcase-cta--primary,
+  .kd-special-cta,
+  .kd-toreca-btn,
+  .floating-registration-cta
+)::after {
+  content: "";
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  left: 0;
+  width: 36%;
+  inset: -10% auto -10% 0;
+  border-radius: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.42) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: translate3d(-160%, 0, 0) skewX(-22deg);
+  animation: kd-cta-sheen 4.4s cubic-bezier(0.25, 0.85, 0.35, 1) 1.1s infinite;
+}
+/* 黄色ボタン上では光沢をさらに明るくして視認性を確保 */
+body.kd-top :is(.trial-offer--final .cta, .kd-toreca-btn--member)::after {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.68) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+@keyframes kd-cta-sheen {
+  0% { transform: translate3d(-160%, 0, 0) skewX(-22deg); }
+  20%, 100% { transform: translate3d(390%, 0, 0) skewX(-22deg); }
+}
+
+body.kd-top :is(.trial-offer .cta, .kd-showcase-cta--primary, .kd-special-cta, .kd-toreca-btn):hover {
+  transform: translateY(-2px);
+}
+body.kd-top :is(.trial-offer .cta, .kd-showcase-cta--primary, .kd-special-cta, .kd-toreca-btn):active {
+  transform: translate(2px, 2px);
+}
+
+/* 下部追従バーのミニ龍アイコンの控えめなリズム感 */
+body.kd-top .floating-dragon-frame {
+  animation: kd-floating-dragon-bob 3.4s ease-in-out infinite;
+}
+@keyframes kd-floating-dragon-bob {
+  0%, 76%, 100% { transform: translateY(0) rotate(0deg); }
+  84% { transform: translateY(-3px) rotate(-5deg); }
+  92% { transform: translateY(0) rotate(3deg); }
+}
+
+/* ==========================================================================
+   案B：【選手トレカ＆S級S班選手】レアカードのキラめき＋扇状デッキ展開
+   ========================================================================== */
+
+/* B-1. 出演現役選手カード：スクロール登場スタッガー＆ホバー時の選手迫り出し */
+html.kd-motion-ready body.kd-top .kd-rider-card {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition:
+    opacity 0.44s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--rider-delay, 0) * 55ms),
+    transform 0.44s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--rider-delay, 0) * 55ms),
+    box-shadow 0.2s ease;
+}
+html.kd-motion-ready body.kd-top .kd-riders-section.is-inview .kd-rider-card {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+body.kd-top .kd-rider-photo {
+  transform-origin: center bottom;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+body.kd-top .kd-rider-card:hover .kd-rider-photo,
+body.kd-top .kd-rider-card:focus-within .kd-rider-photo {
+  transform: scale(1.05);
+}
+
+/* B-2. S級S班カードのゴールドホログラム光沢（ステージ＆S班バッジ） */
+body.kd-top .kd-rider-card--sban .kd-rider-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(
+    118deg,
+    transparent 28%,
+    rgba(255, 240, 150, 0.22) 45%,
+    rgba(255, 255, 255, 0.34) 50%,
+    rgba(245, 196, 0, 0.18) 55%,
+    transparent 72%
+  );
+  transform: translate3d(-130%, 0, 0);
+  animation: kd-sban-foil 5.4s cubic-bezier(0.3, 0.8, 0.3, 1) calc(var(--rider-delay, 0) * 0.45s) infinite;
+}
+@keyframes kd-sban-foil {
+  0% { transform: translate3d(-130%, 0, 0); }
+  26%, 100% { transform: translate3d(135%, 0, 0); }
+}
+
+body.kd-top .kd-rider-badge--sban {
+  position: relative;
+  overflow: hidden;
+}
+body.kd-top .kd-rider-badge--sban::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.65) 50%,
+    transparent 80%
+  );
+  transform: translate3d(-140%, 0, 0);
+  animation: kd-sban-foil 5.4s ease-out calc(var(--rider-delay, 0) * 0.45s + 0.18s) infinite;
+}
+
+/* B-3. 選手トレカ：中央束からの扇状デッキ展開（ディール演出・transition方式でホバー干渉ゼロ） */
+body.kd-top .kd-toreca-item--1 { --deal-x: 42px; --toreca-i: 0; }
+body.kd-top .kd-toreca-item--2 { --deal-x: -36px; --toreca-i: 1; }
+body.kd-top .kd-toreca-item--3 { --deal-x: 32px; --toreca-i: 2; }
+body.kd-top .kd-toreca-item--4 { --deal-x: -32px; --toreca-i: 3; }
+body.kd-top .kd-toreca-item--5 { --deal-x: 0px; --toreca-i: 4; }
+
+@media (min-width: 1100px) {
+  body.kd-top .kd-toreca-item--1 { --deal-x: 160px; }
+  body.kd-top .kd-toreca-item--2 { --deal-x: 80px; }
+  body.kd-top .kd-toreca-item--3 { --deal-x: 0px; }
+  body.kd-top .kd-toreca-item--4 { --deal-x: -80px; }
+  body.kd-top .kd-toreca-item--5 { --deal-x: -160px; }
+}
+
+html.kd-motion-ready body.kd-top .kd-toreca .kd-toreca-item {
+  transition:
+    opacity 0.46s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--toreca-i, 0) * 55ms),
+    transform 0.54s cubic-bezier(0.22, 1.28, 0.36, 1) calc(var(--toreca-i, 0) * 55ms);
+}
+html.kd-motion-ready body.kd-top .kd-toreca.is-inview .kd-toreca-item:hover {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1) 0ms;
+}
+html.kd-motion-ready body.kd-top .kd-toreca:not(.is-inview) .kd-toreca-item {
+  opacity: 0;
+  transform: translate3d(var(--deal-x, 0px), 32px, 0) scale(0.86) rotate(0deg);
+}
+
+/* B-4. トレカ表面のリアル・ホログラム箔光沢＋タップ／3Dチルト追従 */
+body.kd-top .kd-toreca-card {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+  will-change: transform;
+}
+body.kd-top .kd-toreca-card[data-tilting="true"] {
+  transition: box-shadow 0.15s ease;
+  transform:
+    perspective(680px)
+    translateY(-8px)
+    rotateX(var(--rx, 0deg))
+    rotateY(var(--ry, 0deg))
+    scale(1.04);
+  box-shadow: 0 16px 28px rgba(0, 0, 0, 0.48), 4px 4px 0 var(--k-yellow);
+  z-index: 6;
+}
+body.kd-top .kd-toreca-card:active {
+  transform: translateY(-6px) scale(1.03);
+}
+body.kd-top .kd-toreca-frame {
+  position: relative;
+}
+body.kd-top .kd-toreca-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    122deg,
+    rgba(255, 255, 255, 0) 24%,
+    rgba(255, 232, 120, 0.26) 43%,
+    rgba(255, 255, 255, 0.52) 50%,
+    rgba(130, 220, 255, 0.24) 57%,
+    rgba(255, 255, 255, 0) 76%
+  );
+  transform: translate3d(-135%, 0, 0);
+  animation: kd-toreca-holo 4.8s cubic-bezier(0.3, 0.82, 0.3, 1) calc(var(--toreca-i, 0) * 0.55s + 0.6s) infinite;
+}
+body.kd-top .kd-toreca-card[data-tilting="true"] .kd-toreca-frame::after {
+  animation: none;
+  transform: translate3d(var(--glare-shift, 0%), 0, 0);
+  opacity: 0.9;
+}
+@keyframes kd-toreca-holo {
+  0% { transform: translate3d(-135%, 0, 0); }
+  28%, 100% { transform: translate3d(135%, 0, 0); }
+}
+
+/* ==========================================================================
+   案C：【競輪×秘密基地の遊び心】自転車ライン疾走＋「部外秘」スタンプ打刻
+   ========================================================================== */
+
+/* C-1. ファーストビュー直下のストライプ帯を右向き競輪自転車が左→右へバンク疾走！ */
+@media (max-width: 1099px) {
+  /* モバイルで注記テキスト（.kd-cta-note）の下端と自転車の上端が接触しないよう安全余白を確保（IMG-03準拠） */
+  body.kd-top .kd-hazard {
+    margin-top: 34px;
+  }
+}
+body.kd-top .kd-hazard {
+  container-type: inline-size;
+}
+body.kd-top .kd-hazard::after {
+  left: 0;
+  right: auto;
+  will-change: transform;
+  animation: kd-bike-sprint 6.8s cubic-bezier(0.32, 0.08, 0.52, 0.94) infinite;
+}
+@keyframes kd-bike-sprint {
+  0% {
+    transform: translate3d(-68px, 0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate3d(24cqw, -0.6px, 0) rotate(-0.8deg);
+  }
+  50% {
+    transform: translate3d(54cqw, 0, 0) rotate(-1.2deg);
+  }
+  75% {
+    transform: translate3d(84cqw, -0.6px, 0) rotate(-0.8deg);
+  }
+  92%, 100% {
+    transform: translate3d(calc(100cqw + 24px), 0, 0) rotate(0deg);
+  }
+}
+
+/* C-2. フッター上の3車ライン（黄・黒・白・右向き）が左から隊列を組んで滑り込み＆ドラフティング */
+html.kd-motion-ready body.kd-top .footer:not(.is-inview)::before {
+  opacity: 0;
+  transform: translate3d(-180px, 0, 0);
+}
+html.kd-motion-ready body.kd-top .footer.is-inview::before {
+  animation:
+    kd-line-arrive 0.95s cubic-bezier(0.16, 1, 0.3, 1) both,
+    kd-line-draft 2.4s ease-in-out 0.95s infinite;
+}
+@keyframes kd-line-arrive {
+  0% {
+    opacity: 0;
+    transform: translate3d(-180px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+@keyframes kd-line-draft {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-7px, -0.6px, 0); }
+}
+
+/* C-3. 「02 GETできるもの」の『部外秘』赤スタンプが画面突入で「ドン！」と押印される */
+html.kd-motion-ready body.kd-top .kd-get:nth-child(2):not(.is-stamped)::after {
+  opacity: 0;
+  transform: scale(2.35) rotate(-22deg);
+}
+html.kd-motion-ready body.kd-top .kd-get:nth-child(2).is-stamped {
+  animation: kd-card-stamp-jolt 0.32s ease-out 0.14s;
+}
+html.kd-motion-ready body.kd-top .kd-get:nth-child(2).is-stamped::after {
+  animation: kd-secret-stamp 0.36s cubic-bezier(0.18, 0.95, 0.32, 1.22) 0.06s both;
+}
+@keyframes kd-secret-stamp {
+  0% {
+    opacity: 0;
+    transform: scale(2.35) rotate(-22deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(0.92) rotate(-7.5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-9deg);
+  }
+}
+@keyframes kd-card-stamp-jolt {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  35% { transform: translate3d(0, 2px, 0); }
+  70% { transform: translate3d(0, -1px, 0); }
+}
+
+/* セクションワッペン（02・06）も画面に入った瞬間にペタッと着地 */
+html.kd-motion-ready body.kd-top :is(.kd-patch--get, .kd-patch--offer):not(.is-stamped) {
+  opacity: 0;
+  transform: scale(0.72) rotate(20deg);
+}
+html.kd-motion-ready body.kd-top .kd-patch--get.is-stamped {
+  animation: kd-patch-land-get 0.48s cubic-bezier(0.22, 1.35, 0.36, 1) both;
+}
+html.kd-motion-ready body.kd-top .kd-patch--offer.is-stamped {
+  animation: kd-patch-land-offer 0.52s cubic-bezier(0.22, 1.35, 0.36, 1) both;
+}
+@keyframes kd-patch-land-get {
+  0% { opacity: 0; transform: scale(0.72) rotate(20deg); }
+  100% { opacity: 1; transform: scale(1) rotate(6deg); }
+}
+@keyframes kd-patch-land-offer {
+  0% { opacity: 0; transform: scale(0.72) rotate(22deg); }
+  100% { opacity: 1; transform: scale(1) rotate(7deg); }
+}
+
+/* ==========================================================================
+   OS「視差効果を減らす（prefers-reduced-motion: reduce）」時は完全静止保証
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  body.kd-top .kd-zoom-live::before,
+  body.kd-top .kd-tile--main::after,
+  body.kd-top .kd-tile--name::after,
+  body.kd-top .kd-tile--main img,
+  body.kd-top .hero h1 mark,
+  body.kd-top .kd-patch--hero,
+  body.kd-top .kd-patch::after,
+  body.kd-top :is(.trial-offer .cta, .kd-showcase-cta--primary, .kd-special-cta, .kd-toreca-btn, .floating-registration-cta)::after,
+  body.kd-top .floating-dragon-frame,
+  body.kd-top .kd-rider-card--sban .kd-rider-stage::after,
+  body.kd-top .kd-rider-badge--sban::after,
+  body.kd-top .kd-toreca-item,
+  body.kd-top .kd-toreca-frame::after,
+  body.kd-top .kd-hazard::after,
+  body.kd-top .footer::before,
+  body.kd-top .kd-get:nth-child(2),
+  body.kd-top .kd-get:nth-child(2)::after,
+  body.kd-top .kd-patch--get,
+  body.kd-top .kd-patch--offer {
+    animation: none !important;
+    transition: none !important;
+  }
+  body.kd-top .kd-hazard::after {
+    left: auto;
+    right: 20px;
+    transform: none !important;
+  }
+  @media (min-width: 1100px) {
+    body.kd-top .kd-hazard::after {
+      right: var(--pc-pad);
+    }
+  }
+  html.kd-motion-ready body.kd-top .kd-rider-card,
+  html.kd-motion-ready body.kd-top .kd-toreca .kd-toreca-item,
+  html.kd-motion-ready body.kd-top .footer::before,
+  html.kd-motion-ready body.kd-top .kd-get:nth-child(2)::after,
+  html.kd-motion-ready body.kd-top :is(.kd-patch--get, .kd-patch--offer) {
+    opacity: 1 !important;
+  }
+}
