@@ -1,6 +1,6 @@
 {
   "mode": "rss",
-  "snapshotDate": "2026-12-25",
+  "snapshotDate": "2026-12-26",
   "sourceUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC_O34vySXuFXrXhbSy1Z23g",
   "channelUrl": "https://www.youtube.com/@keirindragon",
   "promotion": {
@@ -10,6 +10,13 @@
     "thumbnailUrl": "https://i.ytimg.com/vi/fiz99QP0YIQ/hq2.jpg"
   },
   "videos": [
+    {
+      "id": "UyLa5RnQTY8",
+      "title": "競輪の歌ができました！「嗚呼 競輪ドラゴン」MV【競輪ドラゴン オリジナル曲】",
+      "publishedAt": "2026-12-26T05:00:31.000Z",
+      "videoUrl": "https://www.youtube.com/watch?v=UyLa5RnQTY8",
+      "thumbnailUrl": "https://i2.ytimg.com/vi/UyLa5RnQTY8/hqdefault.jpg"
+    },
     {
       "id": "O92DJjjH8Sc",
       "title": "【競輪if…】もし歴代レジェンド9人が同じバンクで走ったら？夢のKEIRINグランプリ①",
@@ -44,13 +51,6 @@
       "publishedAt": "2026-12-24T07:00:15.000Z",
       "videoUrl": "https://www.youtube.com/shorts/Ok71uU2_YHA",
       "thumbnailUrl": "https://i4.ytimg.com/vi/Ok71uU2_YHA/hqdefault.jpg"
-    },
-    {
-      "id": "qscKjBm9sR4",
-      "title": "吉田拓矢選手、GP7番車の本音「本当は9番車が良かった」占いで縁起のいい色とは",
-      "publishedAt": "2026-12-23T11:00:37.000Z",
-      "videoUrl": "https://www.youtube.com/shorts/qscKjBm9sR4",
-      "thumbnailUrl": "https://i2.ytimg.com/vi/qscKjBm9sR4/hqdefault.jpg"
     }
   ]
 }
