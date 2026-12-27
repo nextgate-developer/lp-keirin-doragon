@@ -1,6 +1,6 @@
 {
   "mode": "rss",
-  "snapshotDate": "2026-12-26",
+  "snapshotDate": "2026-12-27",
   "sourceUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC_O34vySXuFXrXhbSy1Z23g",
   "channelUrl": "https://www.youtube.com/@keirindragon",
   "promotion": {
@@ -10,6 +10,13 @@
     "thumbnailUrl": "https://i.ytimg.com/vi/fiz99QP0YIQ/hq2.jpg"
   },
   "videos": [
+    {
+      "id": "93HjIIAxdOU",
+      "title": "武豊騎手と収録後に2人で消えた夜…ドウデュース有馬の鞭と交換した物 #競輪 #競馬 #松浦悠士",
+      "publishedAt": "2026-12-27T07:00:37.000Z",
+      "videoUrl": "https://www.youtube.com/shorts/93HjIIAxdOU",
+      "thumbnailUrl": "https://i2.ytimg.com/vi/93HjIIAxdOU/hqdefault.jpg"
+    },
     {
       "id": "5v_DQx9rcjU",
       "title": "【12/30(水)13:30】KEIRINグランプリ2026シリーズ（いわき平）最終日・スペシャル配信｜第一部を無料配信｜競輪ドラゴン",
@@ -44,13 +51,6 @@
       "publishedAt": "2026-12-25T12:00:27.000Z",
       "videoUrl": "https://www.youtube.com/shorts/O92DJjjH8Sc",
       "thumbnailUrl": "https://i4.ytimg.com/vi/O92DJjjH8Sc/hqdefault.jpg"
-    },
-    {
-      "id": "U4T_qQN9okk",
-      "title": "芦澤大輔選手、競輪祭の現地で会員さんが叫んだ声援は「ドラゴンっていうワードは聞こえてました」",
-      "publishedAt": "2026-12-25T11:00:28.000Z",
-      "videoUrl": "https://www.youtube.com/shorts/U4T_qQN9okk",
-      "thumbnailUrl": "https://i2.ytimg.com/vi/U4T_qQN9okk/hqdefault.jpg"
     }
   ]
 }
