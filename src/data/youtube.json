@@ -1,6 +1,6 @@
 {
   "mode": "rss",
-  "snapshotDate": "2026-12-27",
+  "snapshotDate": "2026-12-28",
   "sourceUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC_O34vySXuFXrXhbSy1Z23g",
   "channelUrl": "https://www.youtube.com/@keirindragon",
   "promotion": {
@@ -10,6 +10,13 @@
     "thumbnailUrl": "https://i.ytimg.com/vi/fiz99QP0YIQ/hq2.jpg"
   },
   "videos": [
+    {
+      "id": "67yWOcpt2t0",
+      "title": "松浦悠士選手、選手志望者に即答「僕を目指さない方がいい」その理由",
+      "publishedAt": "2026-12-28T07:00:00.000Z",
+      "videoUrl": "https://www.youtube.com/shorts/67yWOcpt2t0",
+      "thumbnailUrl": "https://i3.ytimg.com/vi/67yWOcpt2t0/hqdefault.jpg"
+    },
     {
       "id": "ChGX6PR9i2c",
       "title": "三宅伸さん、昔は選手もその日の相手を朝6時の新聞で知った「そんなの分かるわけない」",
@@ -44,13 +51,6 @@
       "publishedAt": "2026-12-26T11:07:17.000Z",
       "videoUrl": "https://www.youtube.com/shorts/eWiD868_w4I",
       "thumbnailUrl": "https://i2.ytimg.com/vi/eWiD868_w4I/hqdefault.jpg"
-    },
-    {
-      "id": "YRD7m1P6yj0",
-      "title": "吉田拓矢選手、GP前夜祭スーツは平原康多さん紹介「競輪選手は吊るしは着れない」",
-      "publishedAt": "2026-12-26T11:00:11.000Z",
-      "videoUrl": "https://www.youtube.com/shorts/YRD7m1P6yj0",
-      "thumbnailUrl": "https://i2.ytimg.com/vi/YRD7m1P6yj0/hqdefault.jpg"
     }
   ]
 }
