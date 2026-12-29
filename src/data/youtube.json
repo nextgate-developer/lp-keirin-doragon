@@ -1,6 +1,6 @@
 {
   "mode": "rss",
-  "snapshotDate": "2026-12-28",
+  "snapshotDate": "2026-12-29",
   "sourceUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC_O34vySXuFXrXhbSy1Z23g",
   "channelUrl": "https://www.youtube.com/@keirindragon",
   "promotion": {
@@ -10,6 +10,20 @@
     "thumbnailUrl": "https://i.ytimg.com/vi/fiz99QP0YIQ/hq2.jpg"
   },
   "videos": [
+    {
+      "id": "LgpxHMDcXVs",
+      "title": "古性優作選手から「峰竜太勝てる？」松浦悠士選手の答えは「ちょっと厳しい」 #競輪 #ボートレース",
+      "publishedAt": "2026-12-29T09:00:32.000Z",
+      "videoUrl": "https://www.youtube.com/shorts/LgpxHMDcXVs",
+      "thumbnailUrl": "https://i1.ytimg.com/vi/LgpxHMDcXVs/hqdefault.jpg"
+    },
+    {
+      "id": "2xUbfkazmPk",
+      "title": "後閑信一さん、担架の上で「武田さんは？」と聞いた吉澤純平選手に「絶対こいつ実るよ」",
+      "publishedAt": "2026-12-29T07:00:27.000Z",
+      "videoUrl": "https://www.youtube.com/shorts/2xUbfkazmPk",
+      "thumbnailUrl": "https://i3.ytimg.com/vi/2xUbfkazmPk/hqdefault.jpg"
+    },
     {
       "id": "1AFvTHdaGrQ",
       "title": "吉田拓矢選手、GP前夜祭のギャラ事情を明かす「今は全員一律」「昔は1日で帯！？」",
@@ -37,20 +51,6 @@
       "publishedAt": "2026-12-27T11:00:22.000Z",
       "videoUrl": "https://www.youtube.com/shorts/ChGX6PR9i2c",
       "thumbnailUrl": "https://i4.ytimg.com/vi/ChGX6PR9i2c/hqdefault.jpg"
-    },
-    {
-      "id": "1oRzPasjqQc",
-      "title": "【競輪if…】逃げるのはたった1人！ニゲイチ＆番手3車競りの夢のKEIRINグランプリ③",
-      "publishedAt": "2026-12-27T10:07:52.000Z",
-      "videoUrl": "https://www.youtube.com/shorts/1oRzPasjqQc",
-      "thumbnailUrl": "https://i2.ytimg.com/vi/1oRzPasjqQc/hqdefault.jpg"
-    },
-    {
-      "id": "93HjIIAxdOU",
-      "title": "武豊騎手と収録後に2人で消えた夜…ドウデュース有馬の鞭と交換した物 #競輪 #競馬 #松浦悠士",
-      "publishedAt": "2026-12-27T07:00:37.000Z",
-      "videoUrl": "https://www.youtube.com/shorts/93HjIIAxdOU",
-      "thumbnailUrl": "https://i2.ytimg.com/vi/93HjIIAxdOU/hqdefault.jpg"
     }
   ]
 }
