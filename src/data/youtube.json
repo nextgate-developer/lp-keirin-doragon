@@ -1,6 +1,6 @@
 {
   "mode": "rss",
-  "snapshotDate": "2026-12-29",
+  "snapshotDate": "2026-12-30",
   "sourceUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC_O34vySXuFXrXhbSy1Z23g",
   "channelUrl": "https://www.youtube.com/@keirindragon",
   "promotion": {
@@ -10,6 +10,27 @@
     "thumbnailUrl": "https://i.ytimg.com/vi/fiz99QP0YIQ/hq2.jpg"
   },
   "videos": [
+    {
+      "id": "L3q7GoPpXAc",
+      "title": "三宅伸さん、5場所1着がない選手は「もう1着で買わないですね 全部2着か3着で」",
+      "publishedAt": "2026-12-30T07:00:11.000Z",
+      "videoUrl": "https://www.youtube.com/shorts/L3q7GoPpXAc",
+      "thumbnailUrl": "https://i1.ytimg.com/vi/L3q7GoPpXAc/hqdefault.jpg"
+    },
+    {
+      "id": "5dDEqOIxCkk",
+      "title": "年360日競輪を買う矢作芳人調教師×GⅠ王者3人｜競輪×競馬のぶっちゃけトーク【第一部】",
+      "publishedAt": "2026-12-30T00:00:36.000Z",
+      "videoUrl": "https://www.youtube.com/watch?v=5dDEqOIxCkk",
+      "thumbnailUrl": "https://i2.ytimg.com/vi/5dDEqOIxCkk/hqdefault.jpg"
+    },
+    {
+      "id": "9I7Iez91xTk",
+      "title": "【競輪if…】KEIRINグランプリ2026を走る前にシミュレーションしたら？その3 夢のKEIRINグランプリ⑥",
+      "publishedAt": "2026-12-29T23:40:24.000Z",
+      "videoUrl": "https://www.youtube.com/shorts/9I7Iez91xTk",
+      "thumbnailUrl": "https://i2.ytimg.com/vi/9I7Iez91xTk/hqdefault.jpg"
+    },
     {
       "id": "okWimQK7pso",
       "title": "後閑信一さん、会員さんの「今から選手を目指すなら練習の割合は？」に「街道で足を作って8割街道っすね」",
@@ -30,27 +51,6 @@
       "publishedAt": "2026-12-29T09:00:32.000Z",
       "videoUrl": "https://www.youtube.com/shorts/LgpxHMDcXVs",
       "thumbnailUrl": "https://i1.ytimg.com/vi/LgpxHMDcXVs/hqdefault.jpg"
-    },
-    {
-      "id": "2xUbfkazmPk",
-      "title": "後閑信一さん、担架の上で「武田さんは？」と聞いた吉澤純平選手に「絶対こいつ実るよ」",
-      "publishedAt": "2026-12-29T07:00:27.000Z",
-      "videoUrl": "https://www.youtube.com/shorts/2xUbfkazmPk",
-      "thumbnailUrl": "https://i3.ytimg.com/vi/2xUbfkazmPk/hqdefault.jpg"
-    },
-    {
-      "id": "1AFvTHdaGrQ",
-      "title": "吉田拓矢選手、GP前夜祭のギャラ事情を明かす「今は全員一律」「昔は1日で帯！？」",
-      "publishedAt": "2026-12-28T11:00:13.000Z",
-      "videoUrl": "https://www.youtube.com/shorts/1AFvTHdaGrQ",
-      "thumbnailUrl": "https://i2.ytimg.com/vi/1AFvTHdaGrQ/hqdefault.jpg"
-    },
-    {
-      "id": "sn1OB8yu3Ec",
-      "title": "【競輪if…】KEIRINグランプリ2026を走る前にシミュレーションしたら？夢のKEIRINグランプリ④",
-      "publishedAt": "2026-12-28T10:58:41.000Z",
-      "videoUrl": "https://www.youtube.com/shorts/sn1OB8yu3Ec",
-      "thumbnailUrl": "https://i4.ytimg.com/vi/sn1OB8yu3Ec/hqdefault.jpg"
     }
   ]
 }
