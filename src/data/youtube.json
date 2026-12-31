@@ -1,6 +1,6 @@
 {
   "mode": "rss",
-  "snapshotDate": "2026-12-30",
+  "snapshotDate": "2026-12-31",
   "sourceUrl": "https://www.youtube.com/feeds/videos.xml?channel_id=UC_O34vySXuFXrXhbSy1Z23g",
   "channelUrl": "https://www.youtube.com/@keirindragon",
   "promotion": {
@@ -10,6 +10,13 @@
     "thumbnailUrl": "https://i.ytimg.com/vi/fiz99QP0YIQ/hq2.jpg"
   },
   "videos": [
+    {
+      "id": "981b7JT_8WM",
+      "title": "後閑信一さん、賞金が丸裸だった時代の携帯「普通に後閑さんですかって来るんだもん」",
+      "publishedAt": "2026-12-31T07:00:15.000Z",
+      "videoUrl": "https://www.youtube.com/shorts/981b7JT_8WM",
+      "thumbnailUrl": "https://i2.ytimg.com/vi/981b7JT_8WM/hqdefault.jpg"
+    },
     {
       "id": "5v_DQx9rcjU",
       "title": "【12/30(水)13:30】KEIRINグランプリ2026当日スペシャル（いわき平）｜YouTubeは10Rまで・グランプリは会員限定｜競輪ドラゴン",
@@ -44,13 +51,6 @@
       "publishedAt": "2026-12-29T23:40:24.000Z",
       "videoUrl": "https://www.youtube.com/shorts/9I7Iez91xTk",
       "thumbnailUrl": "https://i2.ytimg.com/vi/9I7Iez91xTk/hqdefault.jpg"
-    },
-    {
-      "id": "okWimQK7pso",
-      "title": "後閑信一さん、会員さんの「今から選手を目指すなら練習の割合は？」に「街道で足を作って8割街道っすね」",
-      "publishedAt": "2026-12-29T11:00:20.000Z",
-      "videoUrl": "https://www.youtube.com/shorts/okWimQK7pso",
-      "thumbnailUrl": "https://i4.ytimg.com/vi/okWimQK7pso/hqdefault.jpg"
     }
   ]
 }
